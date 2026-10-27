@@ -34,29 +34,29 @@
 
 /* Begin PBXFileReference section */
 		396B7A1E308C6C8500A84569 /* com.srmist.casewise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = com.srmist.casewise.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		84D0E6243090BCC800FC9FAB /* AnswerFeedbackView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnswerFeedbackView 2.swift"; sourceTree = "<group>"; };
-		84D0E6253090BCC800FC9FAB /* CameraCaptureView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraCaptureView 2.swift"; sourceTree = "<group>"; };
-		84D0E6263090BCC800FC9FAB /* CaseStudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CaseStudyView 2.swift"; sourceTree = "<group>"; };
-		84D0E6273090BCC800FC9FAB /* CaseSummaryView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CaseSummaryView 2.swift"; sourceTree = "<group>"; };
-		84D0E6283090BCC800FC9FAB /* com_srmist_casewiseApp 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "com_srmist_casewiseApp 2.swift"; sourceTree = "<group>"; };
+		84D0E6243090BCC800FC9FAB /* AnswerFeedbackView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/AnswerFeedbackView 2.swift"; sourceTree = "<group>"; };
+		84D0E6253090BCC800FC9FAB /* CameraCaptureView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CameraCaptureView 2.swift"; sourceTree = "<group>"; };
+		84D0E6263090BCC800FC9FAB /* CaseStudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CaseStudyView 2.swift"; sourceTree = "<group>"; };
+		84D0E6273090BCC800FC9FAB /* CaseSummaryView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CaseSummaryView 2.swift"; sourceTree = "<group>"; };
+		84D0E6283090BCC800FC9FAB /* com_srmist_casewiseApp 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/com_srmist_casewiseApp 2.swift"; sourceTree = "<group>"; };
 		84D0E6293090BCC800FC9FAB /* com.srmist.casewise.xcodeproj 2.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = "com.srmist.casewise.xcodeproj 2.zip"; sourceTree = "<group>"; };
-		84D0E62A3090BCC800FC9FAB /* ContentView (1) 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView (1) 2.swift"; sourceTree = "<group>"; };
-		84D0E62B3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CriticalThinkingQuizView 2.swift"; sourceTree = "<group>"; };
-		84D0E62C3090BCC800FC9FAB /* DashboardView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardView 2.swift"; sourceTree = "<group>"; };
-		84D0E62D3090BCC800FC9FAB /* DocumentAnalysisDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DocumentAnalysisDetailView 2.swift"; sourceTree = "<group>"; };
-		84D0E62E3090BCC800FC9FAB /* LatestCasesView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LatestCasesView 2.swift"; sourceTree = "<group>"; };
-		84D0E62F3090BCC800FC9FAB /* PerformanceView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PerformanceView 2.swift"; sourceTree = "<group>"; };
-		84D0E6303090BCC800FC9FAB /* ProfileInformationView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileInformationView 2.swift"; sourceTree = "<group>"; };
-		84D0E6313090BCC800FC9FAB /* ProfileView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileView 2.swift"; sourceTree = "<group>"; };
-		84D0E6323090BCC800FC9FAB /* QuizQuestionsView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuizQuestionsView 2.swift"; sourceTree = "<group>"; };
-		84D0E6333090BCC800FC9FAB /* ReviewSyllabusView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReviewSyllabusView 2.swift"; sourceTree = "<group>"; };
-		84D0E6343090BCC800FC9FAB /* StreakDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StreakDetailView 2.swift"; sourceTree = "<group>"; };
-		84D0E6353090BCC800FC9FAB /* StudyPlannerView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyPlannerView 2.swift"; sourceTree = "<group>"; };
-		84D0E6363090BCC800FC9FAB /* StudyTimeDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyTimeDetailView 2.swift"; sourceTree = "<group>"; };
-		84D0E6373090BCC800FC9FAB /* StudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyView 2.swift"; sourceTree = "<group>"; };
-		84D0E6383090BCC800FC9FAB /* SubjectWiseQuizSelectionView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SubjectWiseQuizSelectionView 2.swift"; sourceTree = "<group>"; };
-		84D0E6393090BCC800FC9FAB /* SyllabusUploadView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SyllabusUploadView 2.swift"; sourceTree = "<group>"; };
-		84D0E63A3090BCC800FC9FAB /* TopicDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TopicDetailView 2.swift"; sourceTree = "<group>"; };
+		84D0E62A3090BCC800FC9FAB /* ContentView (1) 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ContentView (1) 2.swift"; sourceTree = "<group>"; };
+		84D0E62B3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CriticalThinkingQuizView 2.swift"; sourceTree = "<group>"; };
+		84D0E62C3090BCC800FC9FAB /* DashboardView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/DashboardView 2.swift"; sourceTree = "<group>"; };
+		84D0E62D3090BCC800FC9FAB /* DocumentAnalysisDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/DocumentAnalysisDetailView 2.swift"; sourceTree = "<group>"; };
+		84D0E62E3090BCC800FC9FAB /* LatestCasesView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/LatestCasesView 2.swift"; sourceTree = "<group>"; };
+		84D0E62F3090BCC800FC9FAB /* PerformanceView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/PerformanceView 2.swift"; sourceTree = "<group>"; };
+		84D0E6303090BCC800FC9FAB /* ProfileInformationView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ProfileInformationView 2.swift"; sourceTree = "<group>"; };
+		84D0E6313090BCC800FC9FAB /* ProfileView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ProfileView 2.swift"; sourceTree = "<group>"; };
+		84D0E6323090BCC800FC9FAB /* QuizQuestionsView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/QuizQuestionsView 2.swift"; sourceTree = "<group>"; };
+		84D0E6333090BCC800FC9FAB /* ReviewSyllabusView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ReviewSyllabusView 2.swift"; sourceTree = "<group>"; };
+		84D0E6343090BCC800FC9FAB /* StreakDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StreakDetailView 2.swift"; sourceTree = "<group>"; };
+		84D0E6353090BCC800FC9FAB /* StudyPlannerView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StudyPlannerView 2.swift"; sourceTree = "<group>"; };
+		84D0E6363090BCC800FC9FAB /* StudyTimeDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StudyTimeDetailView 2.swift"; sourceTree = "<group>"; };
+		84D0E6373090BCC800FC9FAB /* StudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StudyView 2.swift"; sourceTree = "<group>"; };
+		84D0E6383090BCC800FC9FAB /* SubjectWiseQuizSelectionView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/SubjectWiseQuizSelectionView 2.swift"; sourceTree = "<group>"; };
+		84D0E6393090BCC800FC9FAB /* SyllabusUploadView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/SyllabusUploadView 2.swift"; sourceTree = "<group>"; };
+		84D0E63A3090BCC800FC9FAB /* TopicDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/TopicDetailView 2.swift"; sourceTree = "<group>"; };
 		84D0E6523090BCF200FC9FAB /* com.srmist.casewise.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = com.srmist.casewise.xcodeproj; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
