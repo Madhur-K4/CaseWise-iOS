@@ -33,7 +33,7 @@ The project is currently in the **MVP development stage**. The initial focus is 
 
 ## Project Overview
 
-Legal education involves understanding complex judgments, legal terminology, statutory provisions, and the reasoning behind judicial decisions. CaseWise aims to simplify this process by presenting legal material in a structured, readable, and student-friendly format.
+Legal education that involves understanding complex judgments, legal terminology, statutory provisions and the reasoning behind judicial decisions. CaseWise aims to simplify this process by presenting legal material in a structured, readable, and student friendly format.
 
 Instead of relying exclusively on lengthy textbooks or unstructured online resources, students will be able to explore case studies, understand their legal significance, practise critical thinking, and monitor their learning progress.
 
