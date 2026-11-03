@@ -2,11 +2,12 @@
 //  CaseSummaryView.swift
 //  com.srmist.casewise
 //
-//  Created by user@21 on 25/10/26.
+//  Created by user@21 on 25/10/26. ll
 //
 
 import Foundation
 import SwiftUI
+import UIKit
 
 enum SummaryFramework: String, CaseIterable {
     case irac = "IRAC"
@@ -26,6 +27,7 @@ struct CaseSummaryView: View {
     @State private var selectedFramework: SummaryFramework = .irac
     @State private var isBookmarked = false
     @State private var showCopyAlert = false
+    @Namespace private var toggleNamespace   // WOOSH: lets the pill glide between IRAC and ISAC
     
     var caseTitle: String = "State of Maharashtra v. Salman Khan"
     var courtAndDate: String = "Bombay High Court · 10 December 2015"
@@ -101,13 +103,22 @@ struct CaseSummaryView: View {
         """
     }
     
+    // WOOSH: each framework's cards slide in/out from their own side
+    private func wooshTransition(for framework: SummaryFramework) -> AnyTransition {
+        let edge: Edge = (framework == .isac) ? .trailing : .leading
+        return .asymmetric(
+            insertion: .move(edge: edge).combined(with: .opacity),
+            removal: .move(edge: edge).combined(with: .opacity)
+        )
+    }
+    
     var body: some View {
         ZStack {
             Color(red: 0.95, green: 0.93, blue: 0.88)
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Navigation Bar with Three Dots Options Menu
+                // Navigation Bar: Back · Title · Bookmark
                 HStack {
                     Button(action: {
                         dismiss()
@@ -128,52 +139,22 @@ struct CaseSummaryView: View {
                     
                     Spacer()
                     
-                    // Options Dropdown Menu (Three Dots)
-                    Menu {
-                        // Option 1: Bookmark
-                        Button(action: {
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                                isBookmarked.toggle()
-                            }
-                        }) {
-                            Label(
-                                isBookmarked ? "Remove Bookmark" : "Bookmark Case",
-                                systemImage: isBookmarked ? "bookmark.fill" : "bookmark"
-                            )
+                    // Bookmark button (replaces the three-dots menu)
+                    Button(action: {
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+                            isBookmarked.toggle()
                         }
-                        
-                        // Option 2: Copy Summary
-                        Button(action: {
-                            UIPasteboard.general.string = formattedSummaryText
-                            showCopyAlert = true
-                        }) {
-                            Label("Copy Summary", systemImage: "doc.on.doc")
-                        }
-                        
-                        // Option 3: Share
-                        ShareLink(
-                            item: formattedSummaryText,
-                            subject: Text("\(caseTitle) Summary"),
-                            message: Text(formattedSummaryText)
-                        ) {
-                            Label("Share Summary", systemImage: "square.and.arrow.up")
-                        }
-                        
-                        // Option 4: Export / Download
-                        ShareLink(
-                            item: formattedSummaryText,
-                            preview: SharePreview("\(caseTitle) Summary.txt")
-                        ) {
-                            Label("Download / Save File", systemImage: "arrow.down.doc")
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis")
-                            .font(.system(size: 18, weight: .medium))
+                    }) {
+                        Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                            .font(.system(size: 17, weight: .medium))
                             .foregroundColor(Color(red: 0.15, green: 0.55, blue: 0.98))
+                            .symbolEffect(.bounce, value: isBookmarked)
                             .frame(width: 38, height: 38)
                             .background(Color.black.opacity(0.04))
                             .clipShape(Circle())
                     }
+                    .accessibilityLabel(isBookmarked ? "Remove bookmark" : "Bookmark case")
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
@@ -185,13 +166,17 @@ struct CaseSummaryView: View {
                         let isSelected = selectedFramework == framework
                         
                         Button(action: {
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+                            guard selectedFramework != framework else { return }
+                            UISelectionFeedbackGenerator().selectionChanged()
+                            // WOOSH: bouncy spring drives the pill and the card slide together
+                            withAnimation(.spring(response: 0.5, dampingFraction: 0.72)) {
                                 selectedFramework = framework
                             }
                         }) {
                             Text(framework.rawValue)
                                 .font(.system(size: 14, weight: .bold))
                                 .foregroundColor(isSelected ? Color(red: 0.1, green: 0.1, blue: 0.1) : Color.gray.opacity(0.7))
+                                .scaleEffect(isSelected ? 1.08 : 1.0)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 38)
                                 .background(
@@ -200,6 +185,7 @@ struct CaseSummaryView: View {
                                             RoundedRectangle(cornerRadius: 12)
                                                 .fill(Color.white)
                                                 .shadow(color: Color.black.opacity(0.04), radius: 3, x: 0, y: 1)
+                                                .matchedGeometryEffect(id: "togglePill", in: toggleNamespace)
                                         }
                                     }
                                 )
@@ -216,8 +202,8 @@ struct CaseSummaryView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 20) {
                         
-                        // Case Header
-                        HStack(alignment: .top) {
+                        // Case Header with Copy + Download buttons beside the heading
+                        HStack(alignment: .top, spacing: 12) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(caseTitle)
                                     .font(.system(size: 22, weight: .bold, design: .serif))
@@ -229,16 +215,44 @@ struct CaseSummaryView: View {
                                     .foregroundColor(Color.gray.opacity(0.75))
                             }
                             
-                            Spacer()
+                            Spacer(minLength: 0)
                             
-                            if isBookmarked {
-                                Image(systemName: "bookmark.fill")
-                                    .foregroundColor(Color(red: 0.15, green: 0.55, blue: 0.98))
-                                    .font(.system(size: 18))
+                            HStack(spacing: 8) {
+                                // Copy Summary
+                                Button(action: {
+                                    UIPasteboard.general.string = formattedSummaryText
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    showCopyAlert = true
+                                }) {
+                                    Image(systemName: "doc.on.doc")
+                                        .font(.system(size: 15, weight: .medium))
+                                        .foregroundColor(Color(red: 0.15, green: 0.55, blue: 0.98))
+                                        .frame(width: 36, height: 36)
+                                        .background(Color.white)
+                                        .clipShape(Circle())
+                                        .shadow(color: Color.black.opacity(0.04), radius: 3, x: 0, y: 1)
+                                }
+                                .accessibilityLabel("Copy summary")
+                                
+                                // Download original file (native iOS share sheet)
+                                ShareLink(
+                                    item: formattedSummaryText,
+                                    preview: SharePreview("\(caseTitle) Summary.txt")
+                                ) {
+                                    Image(systemName: "arrow.down.doc")
+                                        .font(.system(size: 15, weight: .medium))
+                                        .foregroundColor(Color(red: 0.15, green: 0.55, blue: 0.98))
+                                        .frame(width: 36, height: 36)
+                                        .background(Color.white)
+                                        .clipShape(Circle())
+                                        .shadow(color: Color.black.opacity(0.04), radius: 3, x: 0, y: 1)
+                                }
+                                .accessibilityLabel("Download original file")
                             }
                         }
                         
-                        // Cards List
+                        // Cards List (WOOSH: slides left/right when the framework changes)
+                        ZStack(alignment: .top) {
                         VStack(spacing: 12) {
                             ForEach(currentSections) { section in
                                 VStack(alignment: .leading, spacing: 10) {
@@ -275,6 +289,9 @@ struct CaseSummaryView: View {
                                 .cornerRadius(16)
                                 .shadow(color: Color.black.opacity(0.02), radius: 6, x: 0, y: 2)
                             }
+                        }
+                        .id(selectedFramework)
+                        .transition(wooshTransition(for: selectedFramework))
                         }
                     }
                     .padding(.horizontal, 20)
