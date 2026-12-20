@@ -1,0 +1,763 @@
+[
+  {
+    "id": "case001",
+    "title": "K. M. Nanavati v. State of Maharashtra",
+    "year": 1962,
+    "topic": "Criminal Law",
+    "facts": "After Sylvia Nanavati told her husband that she had been in a relationship with Prem Ahuja, Nanavati left their home, obtained a revolver and ammunition from the naval ship armory on a stated pretext, went to Ahuja’s flat and shot him. Nanavati claimed the shots were accidental during a struggle; the Court rejected that account on the evidence.",
+    "legalIssue": "Did the evidence establish murder under IPC section 302, and did the facts bring the killing within Exception 1 to IPC section 300 for grave and sudden provocation?",
+    "judgment": "The Supreme Court dismissed Nanavati’s appeal and upheld the Bombay High Court’s conviction under IPC section 302 and sentence of imprisonment for life.",
+    "legalPrinciple": "Exception 1 to IPC section 300 requires that grave and sudden provocation deprive the offender of self-control and that the killing occur while that loss of self-control continues. The time and conduct between provocation and killing are relevant to whether self-control had been regained.",
+    "sourceURL": "https://aphc.gov.in/docs/imp_judgements/K_M_Nanavati_vs_State_Of_Maharashtra.PDF",
+    "court": "Supreme Court of India",
+    "judgmentDate": "24 November 1961",
+    "citation": "1962 AIR 605 · 1962 SCR Supp. (1) 567",
+    "category": "Criminal Law",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 300, Exception 1",
+      "Indian Penal Code, 1860, section 302",
+      "Indian Evidence Act, 1872, section 105"
+    ],
+    "issues": [
+      "Whether the prosecution proved intentional murder under IPC section 302.",
+      "Whether Exception 1 to IPC section 300 applied because of grave and sudden provocation."
+    ],
+    "rule": "Exception 1 to IPC section 300 applies only where grave and sudden provocation actually deprives the accused of self-control and the death is caused while that deprivation continues. Time to cool and the accused’s conduct are assessed from the whole sequence. Under Evidence Act section 105, the accused bears the burden of establishing circumstances bringing the case within an exception; the prosecution retains the burden of proving the offence.",
+    "statute": "IPC section 300, Exception 1 defines the provocation exception to murder; section 302 prescribes punishment for murder. Evidence Act section 105 places the burden of proving circumstances bringing the case within a general exception on the accused, without shifting the prosecution’s burden to prove the offence.",
+    "application": "The Court relied on the sequence established by the evidence: Nanavati left home, obtained and loaded a revolver, went to Ahuja’s office and then his flat. The judgment records about three hours between leaving home and the shooting. The Court held that this interval and the deliberate intervening conduct showed time to regain self-control. It also rejected the accidental-struggle account against the evidence. The provocation exception therefore did not apply.",
+    "conclusion": "The Court held that the murder conviction was correct, found no ground to interfere, and dismissed the appeal; the section 302 conviction and life sentence stood.",
+    "summary": "A Supreme Court appeal concerning the murder conviction of naval officer K. M. Nanavati. The Court considered the evidence, the jury trial reference, the accidental-shooting defence and the grave-and-sudden-provocation exception. It upheld the murder conviction.",
+    "proceduralHistory": "A jury returned a verdict of not guilty. The Sessions Judge made a reference to the Bombay High Court under section 307 of the Code of Criminal Procedure, 1898. The High Court set aside the verdict, convicted Nanavati under IPC section 302 and sentenced him to imprisonment for life. The Supreme Court dismissed his appeal.",
+    "arguments": "The defence challenged the High Court’s authority and the grounds for setting aside the jury verdict, disputed alleged misdirections, argued that the jury verdict was reasonable, and maintained that the shots were accidental during a struggle and/or that grave and sudden provocation applied. The prosecution case was that Nanavati intentionally shot Ahuja. These are summaries of the issues and positions recorded in the judgment.",
+    "courtReasoning": "The Court assessed the full sequence, including the time taken to obtain the revolver and travel to Ahuja’s flat. It concluded that the interval of about three hours gave sufficient time to regain self-control and that the conduct showed a deliberate, calculated act. It rejected the accidental-shooting account on the evidence and held that Exception 1 to section 300 was not established.",
+    "sourceReferences": [
+      "Supreme Court of India judgment dated 24 November 1961, K. M. Nanavati v. State of Maharashtra, 1962 AIR 605; 1962 SCR Supp. (1) 567.",
+      "Judgment discussion of Evidence Act section 105 and the burden relating to exceptions; IPC section 300, Exception 1; final disposition under IPC section 302."
+    ],
+    "caseStatus": "Closed"
+  },
+  {
+    "id": "case002",
+    "title": "State of Andhra Pradesh v. Rayavarapu Punnayya",
+    "year": 1976,
+    "topic": "Criminal Law",
+    "facts": "In the setting of factional conflict in the village, Sarikonda Kotamraju was assaulted with heavy sticks. The judgment describes multiple injuries, including fractures; he died the following morning. Medical evidence attributed death to shock and haemorrhage due to multiple injuries.",
+    "legalIssue": "How should a court distinguish culpable homicide under IPC section 299 from murder under section 300, and did the proved assault fall within section 300, clause Thirdly?",
+    "judgment": "The Supreme Court allowed the State’s appeal, set aside the High Court’s reduction of the conviction to IPC section 304 Part II, and restored the murder conviction under section 302 for the surviving respondent. The appeal as to the other respondent had abated on his death.",
+    "legalPrinciple": "The Court set out a three-stage approach: determine causation of death; decide whether the act is culpable homicide under section 299; then decide whether it falls within section 300, including its exceptions. Murder is the aggravated form of culpable homicide; all murder is culpable homicide, but not all culpable homicide is murder.",
+    "sourceURL": "https://api.sci.gov.in/judgment/judis/5531.pdf",
+    "court": "Supreme Court of India",
+    "judgmentDate": "15 September 1976",
+    "citation": "1977 AIR 45 · 1977 SCR (1) 601 · 1976 SCC (4) 382",
+    "category": "Criminal Law",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 299",
+      "Indian Penal Code, 1860, section 300, clause Thirdly",
+      "Indian Penal Code, 1860, sections 302 and 304 Part II",
+      "Indian Penal Code, 1860, section 34"
+    ],
+    "issues": [
+      "What is the legal test distinguishing culpable homicide from murder under IPC sections 299 and 300?",
+      "Whether the intentional infliction of the proved injuries satisfied section 300, clause Thirdly."
+    ],
+    "rule": "The Court’s three-stage test asks whether the act caused death, whether it amounts to culpable homicide under section 299, and whether it is elevated to murder under section 300. Under section 300, clause Thirdly, murder is established where the accused intentionally inflicts the particular bodily injury and that injury is objectively sufficient in the ordinary course of nature to cause death. The section 299 likelihood threshold is lower than section 300’s ordinary-course sufficiency threshold.",
+    "statute": "IPC section 299 defines culpable homicide. Section 300 sets out when culpable homicide is murder; clause Thirdly concerns an intentionally inflicted bodily injury objectively sufficient in the ordinary course of nature to cause death. Sections 302 and 304 prescribe punishment for murder and culpable homicide not amounting to murder respectively; section 34 addresses acts done with common intention.",
+    "application": "The Supreme Court evaluated the assault and medical evidence, including the multiple injuries and fractures and the doctor’s evidence that death resulted from shock and haemorrhage due to those injuries. It rejected the High Court’s view that the facts supported only section 304 Part II and held the case within section 300, clause Thirdly. The conviction under section 302 was therefore restored for the surviving respondent.",
+    "conclusion": "The State’s appeal was allowed and the section 302 conviction and life sentence were restored for the surviving respondent. The appeal concerning the respondent who died during the proceedings had abated.",
+    "summary": "The Supreme Court explained the relationship between culpable homicide and murder and supplied a three-stage method for classifying homicide. Applying section 300, clause Thirdly, to the proved assault and medical evidence, it restored a murder conviction.",
+    "proceduralHistory": "The trial court convicted the respondents of murder under IPC section 302 (and section 302 read with section 34). The High Court altered the surviving respondent’s conviction to section 304 Part II. The State appealed to the Supreme Court. The appeal against the other respondent abated after his death during the appeal.",
+    "arguments": "The State challenged the High Court’s reduction of the surviving respondent’s conviction, relying on the proved injuries and medical evidence. The Supreme Court judgment records the dispute as whether the facts constituted murder or culpable homicide not amounting to murder; this bundled summary does not reproduce counsel’s full submissions.",
+    "courtReasoning": "The Court emphasized that sections 299 and 300 overlap but set different thresholds. It applied the three-stage classification and examined whether the bodily injuries were intentionally inflicted and objectively sufficient in the ordinary course of nature to cause death. On the evidence, the Court held the section 300, clause Thirdly test satisfied and restored the section 302 conviction.",
+    "sourceReferences": [
+      "Supreme Court of India judgment dated 15 September 1976, State of Andhra Pradesh v. Rayavarapu Punnayya, 1977 AIR 45; 1977 SCR (1) 601; 1976 SCC (4) 382.",
+      "Judgment discussion of IPC sections 299, 300 (clause Thirdly), 302, 304 Part II and section 34; three-stage test and medical evidence."
+    ],
+    "caseStatus": "Closed"
+  },
+  {
+    "id": "case003",
+    "title": "Trimbak v. The State of Madhya Pradesh",
+    "year": 1953,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "12 March 1953",
+    "judges": [
+      "Mahajan"
+    ],
+    "citations": [
+      "AIR 1954 SC 39"
+    ],
+    "caseStatus": "Closed",
+    "summary": "An appeal by special leave against a High Court judgment that had set aside an acquittal and convicted the appellant under section 411 IPC for receiving stolen property, after he had been acquitted of dacoity. The Supreme Court held that the prosecution had not proved possession of the stolen ornaments or knowledge that they were stolen, and restored the acquittal.",
+    "facts": "The prosecution alleged that the appellant and others committed dacoity in the house of Namdeo Motiram on the night of 11-12 December 1950, an offence under section 395 IPC. Ornaments said to belong to the complainant were recovered from a kangi in a field belonging to one Namdeo Ananda, not to the appellant. The magistrate acquitted the appellant and his co-accused: the field was open and accessible to all, the discovery witnesses were interested and not on good terms with the appellant, the search did not inspire confidence, and the evidence of participation in the dacoity was disbelieved. On the State's appeal against acquittal, the High Court agreed that the appellant was not guilty under section 395 but convicted him under section 411 IPC and sentenced him to nine months' rigorous imprisonment.",
+    "legalIssue": "Could the appellant be convicted under section 411 IPC for dishonestly receiving stolen property when the ornaments were recovered from an open field accessible to all and there was no evidence of his knowledge that they were stolen?",
+    "issues": [
+      "What the prosecution must prove to establish an offence under section 411 IPC.",
+      "Whether recovery of stolen ornaments, at the accused's instance, from an open field not belonging to him proves his possession of them.",
+      "Whether the High Court approached the appeal against acquittal correctly."
+    ],
+    "rule": "To bring home guilt under section 411 IPC the prosecution must prove (1) that the stolen property was in the possession of the accused, (2) that some person other than the accused had possession of the property before the accused got possession of it, and (3) that the accused had knowledge that the property was stolen property. The presumption of innocence is reinforced by an order of acquittal, and in an appeal from such an order a heavy onus rests on the prosecution to prove that the order is manifestly erroneous.",
+    "statute": "Section 411 IPC punishes dishonestly receiving or retaining stolen property knowing or having reason to believe it to be stolen; section 410 IPC defines stolen property; section 395 IPC punishes dacoity. The State's appeal against acquittal was brought under section 417 of the Code of Criminal Procedure then in force.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 411",
+      "Indian Penal Code, 1860, section 410",
+      "Indian Penal Code, 1860, section 395",
+      "Code of Criminal Procedure, 1898, section 417"
+    ],
+    "proceduralHistory": "The magistrate acquitted the appellant and the co-accused. The State appealed under section 417 of the Code of Criminal Procedure. The High Court of Judicature at Nagpur, by judgment dated 5 December 1951, upheld the acquittal under section 395 IPC but convicted the appellant under section 411 IPC and sentenced him to nine months' rigorous imprisonment. The Supreme Court granted special leave because the High Court's judgment appeared to disclose a grave miscarriage of justice.",
+    "courtReasoning": "The Court held that the High Court had approached the case as if it were an appeal by a convicted accused rather than an appeal against acquittal. Because the field was open and accessible to all, the recovery was compatible with someone else having placed the ornaments there and the appellant somehow learning of their whereabouts, so the discovery was not conclusive proof of possession. The High Court had itself found it unsafe to infer that the appellant was present at the dacoity, so he could not be held to be the thief, and there was no evidence that the ornaments were in another person's possession before he got them. The inference that he knew the ornaments were stolen merely because he lived in the complainant's village was unsustainable; counsel for the State did not support it.",
+    "application": "Applying the three requirements of section 411 IPC, the Court found no reliable evidence of any of them. Possession was not proved because the ornaments came from an open field belonging to another person. Prior possession by someone else was not shown. Knowledge that the ornaments were stolen could not be inferred from residence in the same village. Having acquitted the appellant of dacoity, the High Court had no valid reason to convict him under section 411.",
+    "judgment": "The Supreme Court allowed the appeal, set aside the judgment of the High Court and restored the magistrate's order acquitting the appellant.",
+    "conclusion": "The acquittal order had been erroneously set aside. The appeal was allowed, the High Court's judgment was set aside, and the appellant's acquittal by the magistrate was restored.",
+    "legalPrinciple": "A conviction under section 411 IPC requires proof of the accused's possession of the stolen property, prior possession by another person, and the accused's knowledge that the property was stolen. Recovery from a place accessible to all does not by itself prove possession, and an appellate court reversing an acquittal must give due weight to the reinforced presumption of innocence.",
+    "sourceURL": "https://indiankanoon.org/doc/858387/",
+    "sourceReferences": [
+      "Supreme Court of India, judgment dated 12 March 1953, delivered by Mahajan, J., in an appeal by special leave from the judgment of the High Court of Judicature at Nagpur dated 5 December 1951.",
+      "Reported as AIR 1954 SC 39 (printed in the source as AIR1954SC39 and AIR 1954 SUPREME COURT 39).",
+      "Text consulted: Indian Kanoon document 858387 (copy of the judgment supplied as Trimbak_vs_The_State_Of_Madhya_Pradesh_on_12_March_1953.PDF)."
+    ],
+    "legalTopics": [
+      "Receiving stolen property",
+      "Stolen property",
+      "Possession",
+      "Knowledge of stolen property",
+      "Appeal against acquittal",
+      "Presumption of innocence",
+      "Recovery of property"
+    ]
+  },
+  {
+    "id": "case004",
+    "title": "K. N. Mehra v. The State of Rajasthan",
+    "year": 1957,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "11 February 1957",
+    "judges": [
+      "B. Jagannadhadas",
+      "Syed Jaffer Imam",
+      "P. Govinda Menon"
+    ],
+    "counsel": [
+      "Jai Gopal Sethi (for the appellant)",
+      "B. S. Narula (for the appellant)",
+      "R. Ganpathy Iyer (for the respondent)",
+      "Porus A. Mehta (for the respondent)",
+      "B. H. Dhebar (for the respondent)"
+    ],
+    "citations": [
+      "1957 AIR 369",
+      "1957 SCR 623",
+      "1957 SCC 192"
+    ],
+    "caseStatus": "Closed",
+    "summary": "A cadet at the Indian Air Force Academy, Jodhpur, took off without authorisation in a Harvard aircraft with a discharged cadet and landed in Pakistan. The Supreme Court upheld his conviction for theft, explaining that under the Indian Penal Code a temporary retention or temporary keeping out of property can amount to wrongful gain or loss, unlike larceny in English law.",
+    "facts": "The appellant, K. N. Mehra, and M. Z. Phillips were cadets on training at the Indian Air Force Academy, Jodhpur; Phillips had been discharged for misconduct on 13 May 1952. On 14 May 1952 Mehra was due for a flight in a Dakota with another cadet. Instead, at about 5 a.m., before the authorised time and without authorisation or any of the prescribed formalities, Mehra and Phillips took off in a Harvard H.T. 822 aircraft. Mehra started the engine after telling the duty mechanic that he had the Section Officer's permission. Radio signals to return were not heeded. The same forenoon they landed in Pakistan about 100 miles beyond the border. On 16 May 1952 they contacted the Military Adviser to the Indian High Commissioner at Karachi, said they had lost their way and force-landed, and asked to be sent to Delhi. While returning on 17 May 1952 they were arrested at Jodhpur. The courts below found that the flight to Pakistan was intentional.",
+    "legalIssue": "Did the unauthorised flight of an Air Force aircraft to Pakistan by a cadet constitute theft under section 378 IPC, having regard to the elements of absence of consent and dishonest intention at the time the property was moved?",
+    "issues": [
+      "Whether the flight to Pakistan was intentional rather than accidental.",
+      "Whether there was implied consent to moving the aircraft because the appellant was a cadet entitled to fly for training.",
+      "Whether a dishonest intention existed, and existed when the aircraft was taken.",
+      "Whether a temporary deprivation of property can amount to wrongful gain or loss under sections 23 and 24 IPC."
+    ],
+    "rule": "Under section 378 IPC theft consists in moving movable property out of a person's possession without that person's consent, the moving being in order to take it dishonestly; absence of consent and dishonest intention at the time of moving are the essential ingredients. Under section 24 IPC a person acts dishonestly if he intends to cause wrongful gain to one person or wrongful loss to another, and under section 23 wrongful gain and loss include wrongful retention and wrongfully keeping a person out of property. The gain or loss need not be total or permanent: a temporary retention or temporary keeping out is enough, which distinguishes theft under the Code from larceny in English law.",
+    "statute": "Section 378 IPC defines theft and section 379 punishes it. Section 24 IPC defines 'dishonestly' by reference to wrongful gain or wrongful loss, and section 23 defines wrongful gain and wrongful loss, including wrongful retention and wrongfully keeping a person out of property.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 378",
+      "Indian Penal Code, 1860, section 379",
+      "Indian Penal Code, 1860, section 24",
+      "Indian Penal Code, 1860, section 23",
+      "Code of Criminal Procedure, 1898, section 342"
+    ],
+    "proceduralHistory": "The trial Magistrate convicted Mehra and Phillips under section 379 IPC and sentenced each to eighteen months' simple imprisonment and a fine of Rs. 750, with four months' simple imprisonment in default. The conviction and sentence were confirmed on appeal by the Sessions Judge, Jodhpur (judgment dated 18 May 1953, Criminal Appeal No. 31 of 1953) and on revision by the Rajasthan High Court at Jodhpur (judgment dated 22 October 1953, Criminal Revision No. 88 of 1953). Mehra alone appealed by special leave (Criminal Appeal No. 51 of 1955).",
+    "arguments": "The appellant characterised the incident as a thoughtless prank, and argued that as a cadet he was entitled to fly an aircraft for training, so that at most there was an unauthorised flight in which he lost his way because of bad weather; that there was implied consent to moving the aircraft; and that no dishonest intention was proved, much less at the start of the flight. He also urged that the courts below had treated absence of consent as proof of dishonesty, and that the sentence was excessive.",
+    "courtReasoning": "The Court accepted the concurrent finding that the flight to Pakistan was intentional: a different aircraft from the one scheduled was taken before the prescribed time, without authorisation, by misrepresentation to the mechanic, with a discharged cadet who knew flying, and signals to return were ignored, while the aircraft was proved airworthy. Consent could not be implied because the flight had no relation to training. The unauthorised flight gave the appellant the temporary use of the aircraft for his own purpose and temporarily deprived the Government of its use that day, which was wrongful gain and wrongful loss by unlawful means. Because the regulations were breached at the outset in order to fly to Pakistan, the dishonest intention existed from the very start; the intention was a legitimate inference from the facts, not a presumption.",
+    "application": "On the facts found, there was no consent to moving the aircraft, and the appellant's temporary use of it for an unauthorised flight to Pakistan caused wrongful gain to him and wrongful loss to the Government. That gain and loss were intended, and the intention existed when the aircraft was taken. The facts therefore constituted theft under section 378 and the conviction under section 379 was right.",
+    "judgment": "The Supreme Court maintained the appellant's conviction under section 379 IPC but reduced the sentence of imprisonment to the period already undergone; the sentence of fine and the default sentence stood. With that modification the appeal was dismissed.",
+    "conclusion": "The facts proved constituted theft. The conviction under section 379 IPC was upheld. Since the appellant had already served 11 months and 27 days and about four years had passed since the offence, the sentence of imprisonment was reduced to the period already undergone, and the appeal was otherwise dismissed.",
+    "legalPrinciple": "For theft under section 378 IPC, absence of consent and dishonest intention at the time of moving the property are distinct essential ingredients. Wrongful gain or loss under sections 23 and 24 IPC need not be permanent; a temporary retention of property, or temporarily keeping the owner out of it, can satisfy dishonest intention.",
+    "sourceURL": "https://indiankanoon.org/doc/684379/",
+    "sourceReferences": [
+      "Supreme Court of India, Criminal Appeal No. 51 of 1955, judgment dated 11 February 1957, delivered by Jagannadhadas, J. (Bench: B. Jagannadhadas, Syed Jaffer Imam, P. Govinda Menon, JJ.).",
+      "Reported as 1957 AIR 369; 1957 SCR 623; 1957 SCC 192.",
+      "Text consulted: Indian Kanoon document 684379 (copy of the judgment supplied as K_N_Mehra_vs_The_State_Of_Rajasthan_on_11_February_1957.PDF)."
+    ],
+    "legalTopics": [
+      "Theft",
+      "Dishonest intention",
+      "Wrongful gain",
+      "Wrongful loss",
+      "Consent",
+      "Temporary deprivation",
+      "Movable property"
+    ]
+  },
+  {
+    "id": "case005",
+    "title": "Dr. Vimla v. Delhi Administration",
+    "year": 1962,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "29 November 1962",
+    "judges": [
+      "K. Subba Rao",
+      "Syed Jaffer Imam",
+      "N. Rajagopala Ayyangar",
+      "J. R. Mudholkar"
+    ],
+    "counsel": [
+      "H. L. Anand (for the appellant)",
+      "K. Baldev Mehta (for the appellant)",
+      "V. D. Mahajan (for the respondent)",
+      "P. D. Menon (for the respondent)"
+    ],
+    "citations": [
+      "1963 AIR 1572",
+      "1963 SCR Supl. (2) 585"
+    ],
+    "caseStatus": "Closed",
+    "summary": "The appellant bought a car with her own money in the name of her six-month-old daughter and signed insurance documents, claim forms and receipts in the daughter's name; the claims were true claims. The Supreme Court explained the meaning of 'fraudulently' in section 464 IPC and held that, because the deceit secured her no advantage and caused the insurer no injury, she was not guilty of forgery under sections 467 and 468 IPC.",
+    "facts": "On 20 January 1953 Dr. Vimla purchased an Austin car in the name of her minor daughter Nalini, then about six months old, paying the price herself. The transfer was notified in Nalini's name. The existing insurance policy was transferred to Nalini's name, Dr. Vimla signing the proposal form as Nalini. She later made two claims for accidents to the car, signing the claim forms and the receipts for the compensation as Nalini. The courts found that the claims were true claims and that the transactions were in substance her own, Nalini being either a benamidar for her or her name being used for luck or sentimental reasons. Neither did she gain any advantage nor did the insurance company suffer any loss by dealing with her in Nalini's name; the company would not have acted differently had the car stood in her own name.",
+    "legalIssue": "Does a person act 'fraudulently' within section 464 IPC, so as to commit forgery, when she signs documents in another's name by way of deceit but secures no advantage and causes no injury to the person deceived?",
+    "issues": [
+      "What 'fraudulently' means in section 464 IPC and how it differs from 'dishonestly'.",
+      "Whether an intent to defraud requires, besides deceit, an advantage to the deceiver or injury to the deceived.",
+      "Whether the appellant was guilty under sections 467 and 468 IPC on the facts found."
+    ],
+    "rule": "The definitions of 'false document' in section 464 and 'forgery' in section 463 IPC must be read together; the relevant ingredients are fraudulently signing a document with the intention of causing it to be believed that it was signed by another, and making it with intent to commit fraud. 'Dishonestly' (section 24) and 'fraudulently' (section 25) have different meanings. To 'defraud' involves two elements: deceit, and injury to the person deceived. The injury is something other than economic loss and includes any harm caused to a person in body, mind, reputation or the like. A benefit or advantage to the deceiver will almost always cause loss to the deceived, and even where there is a benefit to the deceiver without a corresponding loss to the deceived, the second element is satisfied.",
+    "statute": "Section 463 IPC defines forgery; section 464 defines making a false document, using the words 'dishonestly or fraudulently'. Section 24 defines 'dishonestly' by reference to wrongful gain or wrongful loss, and section 25 defines 'fraudulently' as acting with intent to defraud. Sections 467 and 468 IPC punish forgery of a valuable security and forgery for the purpose of cheating. Section 44 IPC defines 'injury'.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 463",
+      "Indian Penal Code, 1860, section 464",
+      "Indian Penal Code, 1860, section 467",
+      "Indian Penal Code, 1860, section 468",
+      "Indian Penal Code, 1860, section 24",
+      "Indian Penal Code, 1860, section 25",
+      "Indian Penal Code, 1860, section 44"
+    ],
+    "proceduralHistory": "On a complaint by the insurance company, Dr. Vimla and her husband were committed to Sessions under sections 120-B, 419, 467 and 468 IPC. The Sessions Judge acquitted both. On the State's appeal, a Division Bench of the Punjab High Court (Circuit Bench), Delhi, by judgment dated 24 March 1960 in Criminal Appeal No. 41-D of 1958, confirmed the husband's acquittal and Dr. Vimla's acquittal under section 419, but convicted her under sections 467 and 468 and sentenced her to imprisonment till the rising of the court and a fine of Rs. 100, with two weeks' simple imprisonment in default. She appealed by special leave (Criminal Appeal No. 213 of 1960).",
+    "arguments": "Counsel for the appellant contended that a person does not act fraudulently within section 464 unless, besides deceit, there is an intention to cause injury to the person deceived, and that since the appellant never intended to cause, and did not cause, injury to the insurance company, she was not guilty of forgery.",
+    "courtReasoning": "Reviewing Stephen's History of the Criminal Law, Kenny, English decisions including Haycraft v. Creasy, In re London and Globe Finance Corporation Ltd. and R. v. Welham, and Indian decisions of the Madras, Calcutta, Bombay and Lahore High Courts, the Court concluded that fraud requires both deceit and injury, that the injury need not be economic, and that a non-economic advantage to the deceiver suffices even without a corresponding loss to the deceived. Dr. Vimla was certainly guilty of deceit in signing as Nalini, but the deceit neither secured her an advantage nor caused any non-economic loss or injury to the insurance company. The charge disclosed no such advantage or injury and there was no evidence of it; the suggestion that the purchase in Nalini's name was useful for income-tax purposes was neither in the charge nor in the evidence.",
+    "application": "The appellant deceived the insurance company by signing as Nalini, satisfying the first element. The second element was absent: the claims were true, the transaction was hers in substance, she gained nothing, and the company suffered no loss of any kind and would have paid the same had the car stood in her name. She therefore did not act fraudulently and did not make a false document, so the offences of forgery under sections 467 and 468 were not made out.",
+    "judgment": "The Supreme Court allowed the appeal, held that the appellant was not guilty of the offences under sections 467 and 468 IPC, set aside the conviction and sentence, and directed that the fine, if paid, be refunded.",
+    "conclusion": "On the evidence, the appellant neither benefited nor caused the insurance company any loss. The appeal was allowed and her conviction and sentence under sections 467 and 468 IPC were set aside.",
+    "legalPrinciple": "An act is done 'fraudulently' under sections 25 and 464 IPC only if there is deceit together with an intended advantage to the deceiver or injury to the deceived; the injury may be non-economic, and an advantage to the deceiver suffices even without corresponding loss. Deceit alone, securing no advantage and causing no injury, is not forgery.",
+    "sourceURL": "https://indiankanoon.org/doc/1035719/",
+    "sourceReferences": [
+      "Supreme Court of India, Criminal Appeal No. 213 of 1960, judgment dated 29 November 1962, delivered by Subba Rao, J. (Bench: K. Subba Rao, Syed Jaffer Imam, N. Rajagopala Ayyangar, J. R. Mudholkar, JJ.).",
+      "Appeal by special leave from the Punjab High Court (Circuit Bench), Delhi, judgment dated 24 March 1960 in Criminal Appeal No. 41-D of 1958.",
+      "Reported as 1963 AIR 1572; 1963 SCR Supl. (2) 585.",
+      "Text consulted: Indian Kanoon document 1035719 (copy of the judgment supplied as Dr_Vimla_vs_Delhi_Administration_on_29_November_1962.PDF)."
+    ],
+    "legalTopics": [
+      "Forgery",
+      "False document",
+      "Fraudulently",
+      "Dishonestly",
+      "Intent to defraud",
+      "Deceit",
+      "Injury"
+    ]
+  },
+  {
+    "id": "case006",
+    "title": "Tuka Ram and Anr. v. State of Maharashtra",
+    "year": 1978,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "15 September 1978",
+    "judges": [
+      "A. D. Koshal",
+      "Jaswant Singh",
+      "P. S. Kailasam"
+    ],
+    "counsel": [
+      "M. N. Phadke (for the appellants)",
+      "S. V. Deshpande (for the appellants)",
+      "V. M. Phadke (for the appellants)",
+      "N. M. Ghatate (for the appellants)",
+      "H. R. Khanna (for the respondent)",
+      "M. N. Shroff (for the respondent)"
+    ],
+    "citations": [
+      "1979 AIR 185",
+      "1979 SCR (1) 810",
+      "1979 SCC (2) 143"
+    ],
+    "caseStatus": "Closed",
+    "summary": "Two police officers were convicted by the High Court for sexual offences against a young woman at a police station, reversing their acquittal by the Sessions Judge. The Supreme Court allowed their appeal, holding that the prosecution had not proved that consent was absent, or that it was obtained by putting her in fear of death or hurt as clause Thirdly of section 375 IPC (as it then stood) required, and that the remaining allegation against the second appellant was not proved.",
+    "facts": "The appellants were a Head Constable (appellant No. 1, Tukaram) and a constable (appellant No. 2, Ganpat) at the Desai Gunj police station. On 26 March 1972 the prosecutrix's brother lodged a report alleging that she had been kidnapped; she and the persons complained against were brought to the police station and statements were recorded until about 10.30 p.m. As the prosecutrix, her brother and others were leaving, the appellants asked her to wait and told the others to move out. The prosecution case was that Ganpat then took her to a latrine and to the rear verandah and had sexual intercourse with her despite resistance, and that Tukaram fondled her. The medical examination the next evening found no injuries. Semen was not found in the samples taken from her person but was detected on her clothes and on Ganpat's pyjama. The Sessions Judge found no satisfactory evidence that she was below sixteen years of age. He observed that the farthest one could go was to conclude that she had sexual intercourse at the police station, in all probability with Ganpat, but held that rape had not been proved, and acquitted both appellants.",
+    "legalIssue": "Was the sexual intercourse proved to be without consent, or with consent obtained by putting the prosecutrix in fear of death or hurt within clause Thirdly of section 375 IPC as it then stood, so as to amount to rape?",
+    "issues": [
+      "Whether the High Court was right to treat the prosecutrix's submission as 'passive submission' induced by fear and therefore not consent.",
+      "Whether the prosecution proved every ingredient of section 375 IPC, including the kind of fear required by clause Thirdly.",
+      "Whether the allegation of fondling against Tukaram, on which he was convicted under section 354 IPC, was proved."
+    ],
+    "rule": "The onus is always on the prosecution to prove affirmatively each ingredient of the offence it seeks to establish, and that onus never shifts. Under section 375 IPC as quoted in the judgment, intercourse with consent is rape only in the circumstances stated in the section; clause Thirdly applies where consent is obtained by putting the woman in fear of death or of hurt, so a finding of fear must be a finding of fear of death or hurt. Circumstantial evidence used to prove an ingredient of an offence must lead to no reasonable inference other than that of guilt.",
+    "statute": "Section 375 IPC, in the form quoted by the Court, defined rape by five descriptions, including intercourse against the woman's will, without her consent, and with consent obtained by putting her in fear of death or of hurt (clause Thirdly). Section 376 punished rape and section 354 punished assault or criminal force with intent to outrage modesty. The original charge was under section 376 read with section 34 IPC.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 375 (as quoted in the judgment, prior to later amendments)",
+      "Indian Penal Code, 1860, section 376",
+      "Indian Penal Code, 1860, section 354",
+      "Indian Penal Code, 1860, section 34"
+    ],
+    "proceduralHistory": "The Sessions Judge, Chandrapur, acquitted both appellants of the offence under section 376 read with section 34 IPC on 1 June 1974. The High Court of Judicature at Bombay (Nagpur Bench), in Criminal Appeal No. 193 of 1974, reversed the acquittal, convicting Tukaram under section 354 IPC (rigorous imprisonment for one year) and Ganpat under section 376 IPC (rigorous imprisonment for five years). The appellants appealed by special leave (Criminal Appeal No. 64 of 1977).",
+    "arguments": "The appellants contended that, there being no direct evidence about the nature of the prosecutrix's consent, it had to be inferred from the circumstances, and that the circumstances did not show that she was under any fear or compulsion such as would justify an inference of 'passive submission'.",
+    "courtReasoning": "The Court found the contention well-based. No injuries were found, which indicated that the story of stiff resistance was false, and the Sessions Judge, the High Court and the Supreme Court agreed that her account of shouting for help was untrue. The High Court had relied on her being alone in a police station with persons in authority, but it overlooked her own admission that she was caught as she was leaving through the entrance door with her brother and others nearby; in that situation her natural impulse would have been to resist and call for help, and her failure to appeal to her companions showed that the consent could not be brushed aside as passive submission. Further, the High Court had not found that any fear was fear of death or hurt, so clause Thirdly was not established, and the circumstances were capable of an interpretation different from the High Court's. As to Tukaram, the prosecutrix had made serious allegations against him in the first information report and abandoned them at trial, attributing those acts to Ganpat, so her word about him could not be relied on; his presence at the police station was not inculpatory.",
+    "application": "The ingredients of rape were not proved against Ganpat: absence of consent was not established, and no finding was made, or could be made on the evidence, that her consent was obtained by fear of death or hurt. The only allegation found against Tukaram, of fondling, rested on testimony that had shifted materially between the first information report and the trial, and the charge against him remained wholly unproved.",
+    "judgment": "The Supreme Court allowed the appeal, reversed the judgment of the High Court and set aside the convictions recorded against, and the sentences imposed on, both appellants.",
+    "conclusion": "The sexual intercourse was not proved to amount to rape, no offence was brought home to Ganpat, and the charge against Tukaram remained unproved. The appeal was allowed and both appellants' convictions and sentences were set aside.",
+    "legalPrinciple": "The prosecution must prove every ingredient of an offence, and the onus never shifts. Under the version of section 375 IPC applied in the judgment, a consent is vitiated under clause Thirdly only where it is shown to have been obtained by putting the woman in fear of death or hurt, and circumstantial evidence must exclude every reasonable inference other than guilt.",
+    "sourceURL": "https://indiankanoon.org/doc/1092711/",
+    "sourceReferences": [
+      "Supreme Court of India, Criminal Appeal No. 64 of 1977, judgment dated 15 September 1978, delivered by Koshal, J. (Bench: A. D. Koshal, Jaswant Singh, P. S. Kailasam, JJ.).",
+      "Appeal by special leave from the High Court of Judicature at Bombay (Nagpur Bench), Criminal Appeal No. 193 of 1974.",
+      "Reported as 1979 AIR 185; 1979 SCR (1) 810; 1979 SCC (2) 143.",
+      "Text consulted: Indian Kanoon document 1092711 (copy of the judgment supplied as Tuka_Ram_And_Anr_vs_State_Of_Maharashtra_on_15_September_1978.PDF)."
+    ],
+    "legalTopics": [
+      "Rape",
+      "Consent",
+      "Passive submission",
+      "Fear of death or hurt",
+      "Burden of proof",
+      "Outraging modesty",
+      "Custodial sexual offence",
+      "Circumstantial evidence"
+    ]
+  },
+  {
+    "id": "case007",
+    "title": "Mrs. Rupan Deol Bajaj and Anr. v. Kanwar Pal Singh Gill and Anr.",
+    "year": 1995,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "12 October 1995",
+    "judges": [
+      "M. K. Mukherjee",
+      "A. S. Anand"
+    ],
+    "counsel": [
+      "Indira Jaisingh (for the appellants)",
+      "Mr. Tulsi, Additional Solicitor General (for K. P. S. Gill)",
+      "Mr. Sanghi (for the Chandigarh Administration)"
+    ],
+    "citations": [
+      "1996 AIR 309",
+      "1995 SCC (6) 194",
+      "JT 1995 (7) 299",
+      "1995 SCALE (5) 670"
+    ],
+    "summary": "A senior IAS officer alleged that the Director General of Police, Punjab, had behaved indecently towards her at a dinner party, ending by slapping her on the posterior in the presence of other guests. The High Court quashed the FIR and her husband's complaint. The Supreme Court set that order aside, holding that the allegations prima facie disclosed offences under sections 354 and 509 IPC, that section 95 IPC did not apply, and that the High Court could not assess the probability of the allegations at the quashing stage; it directed the Chief Judicial Magistrate, Chandigarh, to take cognizance and try the case.",
+    "facts": "On 29 July 1988 Mrs. Rupan Deol Bajaj, an IAS officer of the Punjab cadre then working as Special Secretary, Finance, lodged a complaint with the Inspector General of Police, Chandigarh, alleging offences under sections 341, 342, 352, 354 and 509 IPC by Mr. K.P.S. Gill, Director General of Police, Punjab, at a dinner party on 18 July 1988. According to the FIR, at about 10 p.m. Mr. Gill sat in the ladies' circle, called her to sit near him and twice pulled her chair close to his; she returned to her seat. About ten minutes later he stood so close in front of her that his legs were about four inches from her knees, beckoned with his finger and twice ordered her to get up and come with him despite her objection; as she drew her chair back and turned to leave, he slapped her on the posterior in the presence of the ladies and guests. The case was registered by the Central Police Station, Sector 17, Chandigarh. On 22 November 1988 her husband, Mr. B.R. Bajaj, also an IAS officer, filed a complaint for the same offences before the Chief Judicial Magistrate, alleging that the police were not investigating fairly.",
+    "legalIssue": "Did the allegations in the FIR, taken at face value, prima facie disclose cognizable offences so that the High Court was wrong to quash the FIR and the complaint under section 482 CrPC?",
+    "issues": [
+      "Whether the FIR, taken at face value, disclosed offences under sections 354 and 509 IPC, and whether offences under sections 341, 342 and 352 were made out.",
+      "What constitutes outraging the modesty of a woman, and whether the required intention or knowledge could be inferred.",
+      "Whether section 95 IPC (acts causing slight harm) applied.",
+      "Whether the High Court could quash the FIR because the allegations seemed improbable.",
+      "Whether a Magistrate may accept a police closure report over the complainant's objections without recording reasons."
+    ],
+    "rule": "Following State of Haryana v. Bhajan Lal, an FIR or complaint may be quashed under section 482 CrPC or Article 226 in defined categories, including where the allegations taken at face value disclose no offence or are so absurd and inherently improbable that no prudent person could find sufficient ground to proceed; but the power is to be exercised sparingly, and the court cannot inquire into the reliability or genuineness of the allegations. The ultimate test for outraging modesty is whether the act of the offender could be perceived as capable of shocking the sense of decency of a woman; intention or knowledge, being states of mind, may be inferred from the circumstances. Whether harm is so slight that section 95 IPC applies depends on the nature of the injury, the position of the parties, the knowledge or intention with which the act is done and other circumstances. Where the complainant objects to acceptance of a police report recommending closure and the court overrules the objections, it should record reasons.",
+    "statute": "Section 354 IPC punishes assault or criminal force to a woman with intent to outrage, or knowledge that it is likely to outrage, her modesty; section 509 punishes words, gestures or acts intended to insult the modesty of a woman. Section 95 IPC excludes acts causing harm so slight that no person of ordinary sense and temper would complain. Section 482 CrPC preserves the High Court's inherent powers; sections 173, 190 and 210 CrPC govern police reports, cognizance and complaints where an investigation is pending.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 354",
+      "Indian Penal Code, 1860, section 509",
+      "Indian Penal Code, 1860, section 95",
+      "Indian Penal Code, 1860, sections 339, 341, 342 and 352",
+      "Code of Criminal Procedure, 1973, section 482",
+      "Code of Criminal Procedure, 1973, sections 155(2), 156(1) and 157",
+      "Code of Criminal Procedure, 1973, sections 173, 190(1)(b) and 210",
+      "Indian Evidence Act, 1872, sections 123 and 124",
+      "Constitution of India, Article 226"
+    ],
+    "proceduralHistory": "Mr. Gill petitioned the High Court under section 482 CrPC on 16 December 1988 to quash the FIR and the complaint; investigation on the FIR was stayed, but the complaint case proceeded. When the Magistrate rejected a claim of privilege under sections 123 and 124 of the Evidence Act for certain documents, the State's revision was allowed by the High Court on 24 January 1989. By order dated 29 May 1989 the High Court allowed Mr. Gill's petition and quashed both the FIR and the complaint. Meanwhile the police had filed a final report treating the case as untraced, which a Magistrate accepted without recording reasons. Mr. and Mrs. Bajaj appealed by special leave against the quashing order (Criminal Appeal No. 1183 of 1995) and against the privilege order (Criminal Appeal No. 1184 of 1995).",
+    "arguments": "For the appellants it was argued that the High Court should not have interfered with the statutory power of the police to investigate when the FIR disclosed cognizable offences; that section 95 IPC cannot apply where a woman's modesty is involved; that the account was neither improbable nor unreliable; and that a delay of 11 days, explained in the FIR, could not justify quashing. For Mr. Gill, the Additional Solicitor General supported the High Court's findings that no cognizable offence was disclosed, that section 95 applied and that the allegations were improbable, but conceded that the High Court's last two reasons (about the investigating officer and the delay) could not be sustained; he also argued that the intention required by section 354 was lacking.",
+    "courtReasoning": "Applying the dictionary meaning of 'modesty' and State of Punjab v. Major Singh, the Court held that slapping Mrs. Bajaj on the posterior, in the circumstances alleged, amounted to outraging her modesty, being an affront both to the normal sense of feminine decency and to her dignity. Because the slap was the finale to earlier overtures, the requisite intention could be inferred prima facie, and in any event knowledge must be attributed since it was done before a gathering; words and gestures intended to insult her modesty also attracted section 509. Section 352 was subsumed in section 354, there was no material for section 342, and standing in front of her did not amount to wrongful restraint under section 341. Applying Veeda Menezes v. Yusuf Khan, section 95 IPC could not apply to the conduct alleged. The High Court had also flagrantly disregarded the settled principle that the probability of allegations cannot be examined at the quashing stage. Finally, the Magistrate's order accepting the untraced report was set aside because it gave no reasons despite the complainant's objections, and the Court noted that the Chief Judicial Magistrate who first dealt with the report had earlier, as Legal Remembrancer, advised that the accusations were not substantiated.",
+    "application": "Taking the FIR at face value, the conduct alleged met the test for outraging modesty, and the surrounding circumstances supported a prima facie inference of the necessary intention or knowledge; the words and gesture alleged were intended to insult her modesty. The harm alleged could not be called so slight that a person of ordinary sense and temper would not complain, given the conduct and the position of the parties. None of the Bhajan Lal categories relied on applied, so the quashing could not stand. Having examined the police report and its accompaniments, the Court found sufficient material to take cognizance of offences under sections 354 and 509 IPC.",
+    "judgment": "The Supreme Court set aside the High Court's judgment and dismissed Mr. Gill's petition under section 482 CrPC; set aside the Magistrate's order accepting the police report treating the case as untraced; and directed the Chief Judicial Magistrate, Chandigarh, to take cognizance on the police report of offences under sections 354 and 509 IPC and to try the case himself, preferably within six months, without being influenced by the Court's observations on the facts. Criminal Appeal No. 1183 of 1995 was allowed and Criminal Appeal No. 1184 of 1995 was dismissed as infructuous.",
+    "conclusion": "The High Court committed a gross error of law in quashing the FIR and the complaint. The FIR prima facie disclosed offences under sections 354 and 509 IPC; the case was sent for trial before the Chief Judicial Magistrate, Chandigarh. The complaint case filed by Mr. Bajaj lost its independent existence under section 210(2) CrPC, making the second appeal redundant, although the Court observed, prima facie, that the claim of privilege was not sustainable.",
+    "legalPrinciple": "At the stage of quashing an FIR, the court takes the allegations at face value and may not inquire into their probability or reliability unless they are so absurd and inherently improbable that no prudent person could proceed on them. The test for outraging modesty is whether the act could be perceived as capable of shocking a woman's sense of decency, and section 95 IPC does not shelter such conduct merely because physical harm is slight.",
+    "sourceURL": "https://indiankanoon.org/doc/579822/",
+    "sourceReferences": [
+      "Supreme Court of India, Criminal Appeal No. 1183 of 1995 (arising out of SLP (Crl.) No. 2358 of 1989) with Criminal Appeal No. 1184 of 1995 (arising out of SLP (Crl.) No. 1361 of 1989), judgment dated 12 October 1995, delivered by M. K. Mukherjee, J. (Bench: M. K. Mukherjee, A. S. Anand, JJ.).",
+      "Reported as 1996 AIR 309; 1995 SCC (6) 194; JT 1995 (7) 299; 1995 SCALE (5) 670.",
+      "Text consulted: Indian Kanoon document 579822 (copy of the judgment supplied as Mrs_Rupan_Deol_Bajaj_Anr_vs_Kanwar_Pal_Singh_Gill_Anr_on_12_October_1995.PDF)."
+    ],
+    "legalTopics": [
+      "Outraging modesty of a woman",
+      "Insulting modesty of a woman",
+      "Quashing of FIR",
+      "Inherent powers of the High Court",
+      "Trifling acts (section 95 IPC)",
+      "Police closure report",
+      "Cognizance by Magistrate",
+      "Sexual harassment"
+    ]
+  },
+  {
+    "id": "case008",
+    "title": "The State of Punjab v. Gurmit Singh & Ors.",
+    "year": 1996,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "16 January 1996",
+    "judges": [
+      "A. S. Anand",
+      "Saghir S. Ahmad"
+    ],
+    "citations": [
+      "1996 AIR 1393",
+      "1996 SCC (2) 384",
+      "1996 (1) SCR 532",
+      "JT 1996 (1) 298",
+      "1996 SCALE (1) 309"
+    ],
+    "caseStatus": "Closed",
+    "summary": "The Special Court acquitted three men of abducting a schoolgirl below sixteen years of age and raping her, disbelieving her and casting aspersions on her character. On the State's appeal, the Supreme Court held the trial court's appreciation of evidence perverse, convicted the respondents, and laid down guidance on evaluating the testimony of victims of sexual offences, delay in lodging FIRs, in camera trials under section 327 CrPC, and protecting the victim's anonymity.",
+    "facts": "The prosecutrix, a girl below sixteen years of age, was a class X student taking her matriculation examinations at a centre in the Boys High School, Pakhowal. On 30 March 1984, after her examination, she was walking towards a relative's house when a car stopped near her; according to her testimony the respondents pushed her into it, one held his hand over her mouth and another threatened to kill her if she raised an alarm. She was taken to the kotha of a tubewell belonging to respondent Ranjit Singh, where she was forced to consume liquor and was raped by each of the three respondents, including again during the night, under threat. Next morning she was left near the school, took her examination and then told her mother. After an attempt by the village panchayats to settle the matter failed, she and her father went to report to the police; her statement was recorded on the way and an FIR was registered. The medical examination on 2 April 1984 found her hymen lacerated with fine radiate tears, swollen and painful, and the chemical examiner found semen on the vaginal smear slides. She led the investigating officer to the tubewell kotha. The respondents were charged under sections 363, 366, 368 and 376 IPC.",
+    "legalIssue": "Was the trial court justified in acquitting the respondents by disbelieving the prosecutrix for want of corroboration and on the grounds it gave, and how should courts appreciate the testimony of a victim of a sexual offence?",
+    "issues": [
+      "Whether the reasons given by the trial court for disbelieving the prosecutrix were sustainable.",
+      "Whether the testimony of a victim of rape requires corroboration before a conviction can be based on it.",
+      "Whether delay in lodging the FIR, and the absence of an alarm or immediate complaint, discredited her.",
+      "Whether the prosecutrix was below sixteen years of age.",
+      "What safeguards courts should apply in trials of sexual offences, including in camera trial under section 327(2) and (3) CrPC."
+    ],
+    "rule": "The testimony of a victim of sexual assault is vital; where it inspires confidence and is found reliable, a court may convict on it alone, and insisting on corroboration as a rule amounts to adding insult to injury. Corroboration is not a requirement of law but a guidance of prudence; a victim is not an accomplice, and her evidence stands almost at par with that of an injured witness. If the court hesitates to rely on her testimony it may look for evidence lending assurance, short of the corroboration required for an accomplice. Delay in lodging an FIR in sexual offences may be due to reluctance to approach the police because of the victim's reputation and family honour, and must be assessed in that light. Even a woman with past sexual experience has the right to refuse intercourse, and no inference of 'loose character' may be drawn from such a circumstance alone. Under section 327(2) and (3) CrPC trials of rape must be held in camera, and courts should avoid disclosing the prosecutrix's name.",
+    "statute": "Sections 363, 366 and 368 IPC deal with kidnapping or abduction and wrongful concealment of a kidnapped or abducted person, and section 376 IPC punishes rape. Section 327(2) and (3) CrPC, added by the Criminal Law (Amendment) Act, 1983, require inquiries into and trials of rape to be conducted in camera and restrict publication. The appeal lay under section 14 of the Terrorist Affected Areas (Special Courts) Act, 1984.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 363",
+      "Indian Penal Code, 1860, section 366",
+      "Indian Penal Code, 1860, section 368",
+      "Indian Penal Code, 1860, section 376",
+      "Code of Criminal Procedure, 1973, section 327(2) and (3)",
+      "Code of Criminal Procedure, 1973, section 313",
+      "Indian Evidence Act, 1872, section 118",
+      "Indian Evidence Act, 1872, section 114-A",
+      "Criminal Law (Amendment) Act, 1983 (Act 43 of 1983)",
+      "Terrorist Affected Areas (Special Courts) Act, 1984, section 14"
+    ],
+    "proceduralHistory": "The Additional Judge, Special Court, Ludhiana, by judgment dated 1 June 1985, acquitted the respondents of abduction and rape. The State of Punjab appealed to the Supreme Court under section 14 of the Terrorist Affected Areas (Special Courts) Act, 1984.",
+    "arguments": "In their statements under section 313 CrPC the respondents denied the allegations and claimed false implication: one attributed it to enmity with the Sarpanch of village Pakhowal over his marriage, another to alleged litigation and a quarrel between his family and the prosecutrix's father, and the third gave no reason.",
+    "courtReasoning": "The Court found every ground on which the trial court disbelieved the prosecutrix unsound. Her inability to distinguish makes of cars, the investigating officer's failure to trace the car or driver, and her not raising an alarm while being threatened did not affect her credibility. The delay in the FIR was explained by the panchayat's attempt at settlement and the family's natural deliberation, and her telling only her mother after returning home accorded with natural conduct. The medical evidence and the chemical examiner's report, which the trial court ignored, corroborated her, as did the fact that she led the police to a kotha she had no reason to know. The alleged enmities were unproved and could not explain a father putting forward a false rape charge involving his minor daughter. The birth certificate, school leaving certificate and medical evidence established that she was below sixteen. The Court strongly disapproved of the trial court's characterisation of her as a girl of 'loose character', which was based on no evidence.",
+    "application": "The prosecutrix was found to be a reliable and truthful witness whose testimony could be acted on without corroboration, though ample corroboration existed. Her evidence established that she was abducted and forcibly subjected to sexual intercourse by the three respondents without her consent and against her will, and she was below sixteen. The trial court's appreciation of evidence was unreasonable and perverse and its view was not a possible view.",
+    "judgment": "The Supreme Court set aside the acquittal and convicted all three respondents under sections 363, 366, 368 and 376 IPC. Under section 376 each was sentenced to five years' rigorous imprisonment and a fine of Rs. 5,000, with one year's rigorous imprisonment in default; under section 363 to three years' rigorous imprisonment; no separate sentence was imposed under sections 366 and 368, and the sentences were to run concurrently. The Court declined to award compensation in addition to the fine.",
+    "conclusion": "The prosecution established its case beyond reasonable doubt and the respondents were convicted and sentenced. In fixing the sentence the Court took into account that the occurrence was more than eleven years old, that the respondents were aged 21 to 24 at the time and that they were not reported to have been involved in any other offence since their acquittal. It also urged that trials of rape be held in camera under section 327(2) and (3) CrPC as the rule, that the victim's anonymity be preserved, and, wherever possible, that such cases be tried by women judges.",
+    "legalPrinciple": "A conviction for rape can rest on the testimony of the prosecutrix alone if it inspires confidence; corroboration is a rule of prudence, not of law, and minor discrepancies should not defeat an otherwise reliable case. Courts must handle sexual-offence trials with sensitivity, hold them in camera under section 327(2) and (3) CrPC, protect the victim's identity, and must not cast unwarranted aspersions on her character.",
+    "sourceURL": "https://indiankanoon.org/doc/1046545/",
+    "sourceReferences": [
+      "Supreme Court of India, judgment dated 16 January 1996, delivered by Dr. A. S. Anand, J. (Bench: A. S. Anand, Saghir S. Ahmad, JJ.), in an appeal under section 14 of the Terrorist Affected Areas (Special Courts) Act, 1984 against the judgment of the Additional Judge, Special Court, Ludhiana dated 1 June 1985.",
+      "Reported as 1996 AIR 1393; 1996 SCC (2) 384; 1996 (1) SCR 532; JT 1996 (1) 298; 1996 SCALE (1) 309.",
+      "Text consulted: Indian Kanoon document 1046545 (copy of the judgment supplied as The_State_Of_Punjab_vs_Gurmit_Singh_Ors_on_16_January_1996.PDF)."
+    ],
+    "legalTopics": [
+      "Rape",
+      "Abduction",
+      "Testimony of prosecutrix",
+      "Corroboration",
+      "Delay in FIR",
+      "In camera trial",
+      "Anonymity of victim",
+      "Appreciation of evidence"
+    ]
+  },
+  {
+    "id": "case009",
+    "title": "Sushil Kumar Sharma v. Union of India and Ors.",
+    "year": 2005,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "19 July 2005",
+    "judges": [
+      "Arijit Pasayat",
+      "H. K. Sema"
+    ],
+    "citations": [
+      "AIR 2005 SC 3100",
+      "2005 (6) SCC 281",
+      "2005 SCC (Cri) 1473",
+      "(2005) 6 JT 266 (SC)",
+      "2005 (5) SCALE 523"
+    ],
+    "caseStatus": "Closed",
+    "summary": "A writ petition under Article 32 sought a declaration that section 498A IPC was unconstitutional, or guidelines to prevent its misuse. The Supreme Court held that the mere possibility of abuse does not invalidate an otherwise valid provision and found no substance in the challenge, while observing that misuse must be guarded against by courts and investigating agencies within the existing framework and that dealing with frivolous complaints is a matter for the legislature.",
+    "facts": "The petitioner filed a writ petition under Article 32 of the Constitution praying that section 498A IPC be declared unconstitutional and ultra vires or, alternatively, that guidelines be framed to protect innocent persons from false accusations, and that stringent action be taken against persons making unfounded allegations. He cited instances of section 498A being invoked with oblique motives to harass husbands and their relatives, and relied on a Delhi High Court decision in Savitri Devi v. Ramesh Chand expressing concern about false allegations. He also sought an investigation by the Central Bureau of Investigation in certain matters in which he was an accused.",
+    "legalIssue": "Is section 498A IPC liable to be struck down as unconstitutional because it is open to misuse through false complaints?",
+    "issues": [
+      "Whether section 498A IPC is unconstitutional or lacks legal foundation because it can be misused.",
+      "Whether the Court should frame guidelines or direct action against makers of false complaints.",
+      "Whether a CBI investigation should be directed in matters in which the petitioner was an accused."
+    ],
+    "rule": "Mere possibility of abuse of a provision of law does not per se invalidate legislation; if a statutory provision is otherwise intra vires, constitutional and valid, the possibility of abuse in a given case makes the 'action', not the 'section', vulnerable, and the court may set aside the action while upholding the provision. In interpreting a provision the court only interprets the law and cannot legislate; if a provision is misused, it is for the legislature to amend, modify or repeal it.",
+    "statute": "Section 498A IPC, in Chapter XXA, punishes a husband or relative of the husband who subjects a woman to cruelty, defined to include wilful conduct likely to drive her to suicide or cause grave injury or danger to life, limb or health, and harassment to coerce her or her relatives to meet unlawful demands for property or valuable security. Section 113-B of the Evidence Act raises a presumption as to dowry death. Both were inserted by the Criminal Law (Second Amendment) Act, 1983. The Court distinguished sections 498A, 304-B and 306 IPC.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 498A",
+      "Indian Penal Code, 1860, section 304-B",
+      "Indian Penal Code, 1860, section 306",
+      "Indian Evidence Act, 1872, section 113-B",
+      "Criminal Law (Second Amendment) Act, 1983 (Act 46 of 1983)",
+      "Constitution of India, Articles 14 and 32"
+    ],
+    "proceduralHistory": "Writ Petition (Civil) No. 141 of 2005 was filed directly in the Supreme Court under Article 32 of the Constitution.",
+    "arguments": "The petitioner contended that complaints under section 498A IPC were frequently made with oblique motives to harass husbands, in-laws and relatives, that such cases amounted to persecution rather than prosecution, and that investigating agencies and courts start with a presumption that the accused are guilty.",
+    "courtReasoning": "The Court set out the object of section 498A, introduced to combat dowry deaths and cruelty to married women, and explained that sections 304-B and 498A deal with distinct offences, while section 306 differs from section 498A in requiring intention. Relying on decisions including A. Thangal Kunju Musaliar, Budhan Choudhry, Mafatlal Industries, Collector of Customs v. Nathella Sampathu Chetty and State of Rajasthan v. Union of India, it held that possible misuse does not render a provision unconstitutional. It noted its own earlier disapproval of generalised observations in the Delhi High Court's judgment in Savitri Devi. It recognised that many complaints were not bona fide and that acquittal may not wipe out the ignominy suffered, observing that the provision was intended to be used as a shield and not an assassin's weapon, that the legislature may need to find ways to deal with makers of frivolous complaints, and that until then courts must take care within the existing framework. It described the role of investigating agencies and courts as that of a watchdog and not a bloodhound. The petitioner's general claim that agencies and courts presume guilt was too wide a statement.",
+    "application": "Section 498A IPC being otherwise valid, the possibility that it could be misused by unscrupulous persons did not furnish a ground to strike it down; misuse could be addressed in individual cases and by the legislature. The plea for a CBI investigation lacked substance because the petitioner could prove his innocence at trial, if held.",
+    "judgment": "The Supreme Court found no substance in the plea that section 498A IPC has no legal or constitutional foundation, rejected the prayer for a CBI investigation, and disposed of the writ petition.",
+    "conclusion": "Section 498A IPC was upheld against the challenge. The Court observed that it may become necessary for the legislature to find ways of dealing with makers of frivolous complaints and that, until then, courts must take care of the situation within the existing framework. The writ petition was disposed of.",
+    "legalPrinciple": "The mere possibility that a provision may be abused does not make it unconstitutional; abuse renders the particular action vulnerable, not the section. Remedying misuse of a valid penal provision is for the legislature, while courts and investigating agencies must guard against misuse in individual cases.",
+    "sourceURL": "https://indiankanoon.org/doc/1172674/",
+    "sourceReferences": [
+      "Supreme Court of India, Writ Petition (Civil) No. 141 of 2005, judgment dated 19 July 2005, delivered by Arijit Pasayat, J. (Bench: Arijit Pasayat, H. K. Sema, JJ.).",
+      "Reported as AIR 2005 SC 3100; 2005 (6) SCC 281; 2005 SCC (Cri) 1473; (2005) 6 JT 266 (SC); 2005 (5) SCALE 523.",
+      "Text consulted: Indian Kanoon document 1172674 (copy of the judgment supplied as Sushil_Kumar_Sharma_vs_Union_Of_India_And_Ors_on_19_July_2005.PDF)."
+    ],
+    "legalTopics": [
+      "Cruelty by husband or relatives",
+      "Dowry",
+      "Dowry death",
+      "Abetment of suicide",
+      "Constitutional validity",
+      "Misuse of law",
+      "Presumption as to dowry death"
+    ]
+  },
+  {
+    "id": "case010",
+    "title": "Mohd. Mustaq v. The State (NCT of Delhi)",
+    "year": 2013,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "High Court of Delhi",
+    "courtType": "High Court",
+    "judgmentDate": "24 January 2013",
+    "judges": [
+      "Sanjiv Khanna",
+      "S. P. Garg"
+    ],
+    "counsel": [
+      "Bhupesh Narula, Advocate (for the appellant)",
+      "Sanjay Lao, APP (for the State)"
+    ],
+    "summary": "The appellant had been convicted of the murder of a woman and robbery at her home, largely on her husband's identification of him as one of two men who had rented a room the previous evening and on recoveries. The Delhi High Court found the identification unreliable and the circumstantial evidence incomplete, gave the appellant the benefit of doubt and acquitted him.",
+    "facts": "On 1 September 2006 Manju was stabbed to death in her home in Sita Puri, New Delhi, between about 8.30 a.m. and 11.30 a.m., and cash and gold jewellery were taken; the homicidal death was undisputed. Her husband (PW-1) had, the previous evening, let a room to two young men, one of whom gave his name as Mohd. Rustam, and in the FIR he suspected them, describing the unnamed second man as about 24-25 years old. The appellant was not named in the FIR. Police traced a mobile number given by the tenants to a subscriber, Laxmikant Srivastava (PW-7), who said it was used by one Mehtab; PW-7 led police to the appellant, who was arrested on 10 September 2006. Mehtab and Habibullah were charge-sheeted but absconded and were declared proclaimed offenders. PW-1 identified the appellant in court as the second tenant; the appellant had refused a Test Identification Parade, saying he had been shown to the complainant at the police station. No cash or jewellery was recovered from him; a shirt said to belong to PW-1 and blood-stained clothes said to have been worn by him were recovered.",
+    "legalIssue": "Did the prosecution prove beyond reasonable doubt, on circumstantial evidence and the in-court identification by the deceased's husband, that the appellant was one of the perpetrators of the murder and robbery?",
+    "issues": [
+      "Whether PW-1's identification of the appellant as the second tenant was reliable.",
+      "Whether the recoveries of a shirt and of blood-stained clothes corroborated the prosecution case.",
+      "Whether the circumstantial evidence formed a complete chain excluding the involvement of another person, namely the proclaimed offender Habibullah."
+    ],
+    "rule": "In a case of circumstantial evidence, the circumstances from which guilt is inferred must be cogently and firmly established and, taken cumulatively, must form a chain so complete that there is no escape from the conclusion that within all human probability the crime was committed by the accused and no one else. Following Sharad Birdhichand Sarda v. State of Maharashtra, the circumstances must be fully established, consistent only with the hypothesis of guilt, of a conclusive nature and tendency, exclusive of every hypothesis but the one to be proved, and must leave no reasonable ground for a conclusion consistent with innocence. Proof beyond reasonable doubt does not require meticulous perfection.",
+    "statute": "Section 302 IPC punishes murder and section 392 IPC punishes robbery; both were read with section 34 IPC (common intention). Section 161 CrPC governs police examination of witnesses and section 313 CrPC the examination of the accused.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 302 read with section 34",
+      "Indian Penal Code, 1860, section 392 read with section 34",
+      "Code of Criminal Procedure, 1973, section 161",
+      "Code of Criminal Procedure, 1973, section 313"
+    ],
+    "proceduralHistory": "By judgment dated 20 October 2010 the trial court convicted the appellant under sections 302 and 392 IPC, and by order on sentence dated 27 October 2010 sentenced him to imprisonment for life with a fine of Rs. 10,000 under section 302/34, and to ten years' rigorous imprisonment with a fine of Rs. 7,000 under section 392/34. He appealed to the High Court of Delhi (Criminal Appeal No. 199 of 2011), which reserved judgment on 6 December 2012.",
+    "courtReasoning": "The Court found PW-1's identification unreliable. The FIR described the second tenant as about 24-25 years old, whereas the appellant was about 35. The supplementary statement giving an age of 30-35 and the telephone number did not appear to have been recorded on the date of occurrence, since inquiries about the number began only on 4 September. The arrest form recorded a black beard and moustache and a mole on the neck, which did not match PW-1's description of a mole on the cheek. No jewellery or cash was recovered from the appellant, the chance fingerprints from the almirah were not his, and he did not abscond, whereas Mehtab and Habibullah did. The recovery of PW-1's shirt, mentioned only in the later statement, did not by itself justify accepting PW-1's stand. The recovery of blood-stained clothes kept intact in polythene in bushes ten days later was doubtful, and the witness to it could not describe how it was made. There remained a considerable possibility that Habibullah was the second tenant and that the appellant had been implicated because Habibullah could not be found.",
+    "application": "Applying the tests for circumstantial evidence, the facts established did not show an unerring tendency pointing to the appellant's guilt or rule out the involvement of a third person, Habibullah. The prosecution had not dispelled that doubt, so the case did not meet the parameters required for a conviction based on circumstantial evidence.",
+    "judgment": "The High Court extended the benefit of doubt to the appellant and acquitted him, directing his immediate release unless required in any other case. The appeal was disposed of accordingly.",
+    "conclusion": "The prosecution failed to prove the appellant's involvement beyond reasonable doubt. His convictions under sections 302/34 and 392/34 IPC were set aside and he was acquitted.",
+    "legalPrinciple": "A conviction on circumstantial evidence requires a complete chain of fully established circumstances consistent only with the accused's guilt and excluding every other reasonable hypothesis, including the involvement of another person; an in-court identification contradicted by earlier descriptions and unsupported by recoveries may not satisfy that standard.",
+    "sourceURL": "https://indiankanoon.org/doc/66194488/",
+    "sourceReferences": [
+      "High Court of Delhi at New Delhi, Criminal Appeal No. 199 of 2011, reserved on 6 December 2012, decided on 24 January 2013; judgment by Sanjiv Khanna, J. (Coram: Sanjiv Khanna and S. P. Garg, JJ.).",
+      "Text consulted: copy of the judgment supplied as Mohd_Mustaq_vs_The_State_Nct_Of_Delhi_on_24_January_2013.PDF (no source URL printed)."
+    ],
+    "legalTopics": [
+      "Murder",
+      "Robbery",
+      "Circumstantial evidence",
+      "Identification of accused",
+      "Test Identification Parade",
+      "Benefit of doubt",
+      "Recovery of articles",
+      "Common intention"
+    ]
+  },
+  {
+    "id": "case011",
+    "title": "Arnesh Kumar v. State of Bihar & Anr.",
+    "year": 2014,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "Supreme Court of India",
+    "courtType": "Supreme Court",
+    "judgmentDate": "2 July 2014",
+    "judges": [
+      "Pinaki Chandra Ghose",
+      "Chandramauli Kr. Prasad"
+    ],
+    "citations": [
+      "AIR 2014 SC 2756",
+      "2014 (8) SCC 273",
+      "2014 (3) SCC (Cri) 449",
+      "2014 (8) SCALE 250"
+    ],
+    "summary": "A husband who apprehended arrest under section 498-A IPC and section 4 of the Dowry Prohibition Act appealed after his anticipatory bail was refused. The Supreme Court held that police must not arrest automatically in offences punishable with imprisonment up to seven years, but must be satisfied of the necessity for arrest under section 41 CrPC, and that Magistrates must not authorise detention mechanically. It issued binding directions, including a checklist and notice of appearance under section 41A CrPC, and made the appellant's provisional bail absolute.",
+    "facts": "The appellant's wife alleged that her parents-in-law demanded Rs. 8 lakh, a Maruti car, an air-conditioner, a television set and other items, that the appellant supported his mother and threatened to marry another woman, and that she was driven out of the matrimonial home for non-fulfilment of the dowry demand. The marriage had been solemnised on 1 July 2007. The appellant, apprehending arrest in a case under section 498-A IPC and section 4 of the Dowry Prohibition Act, 1961, applied for anticipatory bail, which was rejected by the Sessions Judge and then by the High Court. He approached the Supreme Court by special leave petition; on 31 October 2013 the Court granted him provisional bail on conditions.",
+    "legalIssue": "In what circumstances may the police arrest, and a Magistrate authorise detention of, a person accused of an offence punishable with imprisonment up to seven years, such as section 498-A IPC, under sections 41 and 41A CrPC?",
+    "issues": [
+      "Whether police may arrest a person accused under section 498-A IPC merely because the offence is cognizable and non-bailable.",
+      "What satisfaction section 41(1)(b) CrPC requires before arrest for offences punishable with imprisonment up to seven years.",
+      "What a Magistrate must examine before authorising detention under section 167 CrPC.",
+      "How section 41A CrPC (notice of appearance) should operate."
+    ],
+    "rule": "For an offence punishable with imprisonment which may be less than seven years or may extend to seven years, section 41(1)(b) CrPC permits arrest without warrant only if the police officer has reason to believe, on information and material, that the person committed the offence and is further satisfied that arrest is necessary for one or more of the purposes in clause (1)(b)(ii) — such as preventing further offences, proper investigation, preventing tampering with evidence or inducement of witnesses, or securing presence in court — and records reasons in writing; reasons must also be recorded for not arresting. Where arrest is not required, section 41A requires a notice of appearance, and a person who complies is not to be arrested unless, for recorded reasons, the officer considers arrest necessary. Before authorising detention under section 167, the Magistrate must be satisfied, on the facts, reasons and materials furnished by the police, that the conditions for arrest under section 41 are met, and must record that satisfaction.",
+    "statute": "Section 498-A IPC punishes cruelty by a husband or his relatives, with a maximum of three years' imprisonment and fine; section 4 of the Dowry Prohibition Act, 1961 carries a maximum of two years and fine. Section 41(1)(b) CrPC governs arrest without warrant for offences punishable with imprisonment up to seven years; section 41A, inserted by the Code of Criminal Procedure (Amendment) Act, 2008 (Act 5 of 2009), provides for notice of appearance. Article 22(2) of the Constitution and section 57 CrPC require production before a Magistrate within 24 hours, and section 167 CrPC governs detention beyond that period.",
+    "relevantStatutes": [
+      "Indian Penal Code, 1860, section 498-A",
+      "Dowry Prohibition Act, 1961, section 4",
+      "Code of Criminal Procedure, 1973, section 41(1)(b)",
+      "Code of Criminal Procedure, 1973, section 41A",
+      "Code of Criminal Procedure, 1973, section 57",
+      "Code of Criminal Procedure, 1973, section 167",
+      "Constitution of India, Article 22(2)"
+    ],
+    "proceduralHistory": "The appellant's applications for anticipatory bail were rejected by the Sessions Judge and the High Court. He filed Special Leave Petition (Crl.) No. 9127 of 2013; by order dated 31 October 2013 the Supreme Court granted provisional bail on conditions. Leave was granted and the matter was numbered Criminal Appeal No. 1277 of 2014.",
+    "courtReasoning": "The Court observed that section 498-A was introduced to combat harassment of women by husbands and relatives but, being cognizable and non-bailable, was being used as a weapon, and referred to National Crime Records Bureau figures for 2012 showing large numbers of arrests, a high charge-sheeting rate and a low conviction rate. Arrest curtails freedom, brings humiliation and casts lasting scars; the existence of the power to arrest is one thing and the justification for exercising it is another. Section 41 CrPC, enacted on the recommendation of the Law Commission's 177th Report, embodies proportionality: the officer must ask why arrest is needed and what purpose it serves. Magistrates often authorise detention in a routine, casual and cavalier manner, and must instead scrutinise the reasons recorded. The practice of mechanically reproducing the reasons in section 41 in case diaries should be discontinued.",
+    "application": "Because the offences alleged against the appellant were punishable with imprisonment of less than seven years, arrest could be justified only by the necessity tests in section 41(1)(b)(ii), and section 41A notice was the proper course where arrest was not necessary. To ensure that police do not arrest unnecessarily and Magistrates do not authorise detention mechanically, the Court issued general directions: State Governments to instruct police not to arrest automatically in section 498-A cases; police to use a checklist of the sub-clauses of section 41(1)(b)(ii) and forward it with reasons and materials when producing the accused; Magistrates to authorise detention only after perusing that report and recording satisfaction; a decision not to arrest to be forwarded to the Magistrate within two weeks of institution; section 41A notice to be served within two weeks, extendable by the Superintendent of Police for recorded reasons; non-compliance by police to attract departmental action and contempt, and by Magistrates departmental action. The directions apply to all offences punishable with imprisonment up to seven years.",
+    "judgment": "The Supreme Court allowed the appeal, made absolute its order dated 31 October 2013 granting provisional bail to the appellant, and issued the directions set out in the judgment, directing that copies be sent to the Chief Secretaries and Directors General of Police of all States and Union Territories and to the Registrars General of all High Courts for compliance.",
+    "conclusion": "Arrest must not be automatic in offences punishable with imprisonment up to seven years; the police must satisfy themselves of its necessity under section 41 CrPC and Magistrates must scrutinise it before authorising detention. The appellant's provisional bail was made absolute and the appeal was allowed with the directions issued.",
+    "legalPrinciple": "The power to arrest without warrant for offences punishable with imprisonment up to seven years may be exercised only when the police officer has reason to believe the offence was committed and is satisfied, for recorded reasons, that arrest is necessary under section 41(1)(b)(ii) CrPC; otherwise notice under section 41A must issue. A Magistrate authorising detention must independently record satisfaction that these conditions are met.",
+    "sourceURL": "https://indiankanoon.org/doc/2982624/",
+    "sourceReferences": [
+      "Supreme Court of India, Criminal Appellate Jurisdiction, Criminal Appeal No. 1277 of 2014 (arising out of SLP (Crl.) No. 9127 of 2013), judgment dated 2 July 2014, delivered by Chandramauli Kr. Prasad, J. (Bench: Chandramauli Kr. Prasad, Pinaki Chandra Ghose, JJ.). Marked 'Reportable'.",
+      "Reported as AIR 2014 SC 2756; 2014 (8) SCC 273; 2014 (3) SCC (Cri) 449; 2014 (8) SCALE 250.",
+      "Text consulted: Indian Kanoon document 2982624 (copy of the judgment supplied as Arnesh_Kumar_vs_State_Of_Bihar_Anr_on_2_July_2014.PDF)."
+    ],
+    "legalTopics": [
+      "Arrest without warrant",
+      "Necessity of arrest",
+      "Notice of appearance",
+      "Authorisation of detention",
+      "Anticipatory bail",
+      "Cruelty by husband or relatives",
+      "Dowry",
+      "Personal liberty"
+    ]
+  },
+  {
+    "id": "case012",
+    "title": "Ekambaram v. The State of Tamilnadu rep. by the Inspector of Police and Anr.",
+    "year": 2025,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "High Court of Judicature at Madras",
+    "courtType": "High Court",
+    "judgmentDate": "14 November 2025",
+    "judges": [
+      "A. D. Jagadish Chandira"
+    ],
+    "counsel": [
+      "J. Ravichandran (for the petitioner)",
+      "R. Vinothraja, Government Advocate (Crl. Side) (for respondent 1)",
+      "S. Thiruvengadam (for respondent 2)"
+    ],
+    "summary": "The petitioner, described in the order as the father-in-law of the de facto complainant, was accused of assaulting the de facto complainant with an iron rod during a family dispute, and sought quashing of the FIR on the basis of a compromise. Applying Supreme Court guidance on quashing non-compoundable offences, the Madras High Court held that the offences were purely individual in nature with no overriding public interest, and quashed the FIR against the petitioner subject to payment of costs.",
+    "facts": "An FIR was registered against the petitioner by the T-4 Shankar Nagar Police Station, Chennai, for offences under sections 296(b) and 118(1) of the Bharatiya Nyaya Sanhita, 2023. The prosecution case was that the petitioner, the father-in-law of the de facto complainant, assaulted the de facto complainant with an iron rod during a family dispute, causing injury. The petitioner stated that it was a counter case and that the parties had compromised; a Memo of Compromise dated 28 October 2025 was filed. Both parties appeared before the Court, were identified, and the Court was satisfied that they had amicably settled. The Government Advocate submitted that the Court must consider whether such offences could be quashed on compromise, having regard to their seriousness.",
+    "legalIssue": "Can the High Court, in exercise of its inherent jurisdiction under section 482 CrPC / section 528 BNSS, quash criminal proceedings involving non-compoundable offences on the basis of a compromise between the parties?",
+    "issues": [
+      "Whether non-compoundable offences may be quashed on the basis of a settlement between the parties.",
+      "Whether the offences alleged were purely individual in nature or offences against society with overriding public interest."
+    ],
+    "rule": "Following Parbatbhai Aahir v. State of Gujarat and State of Madhya Pradesh v. Dhruv Gurjar, as relied on by the Court, when considering quashing of non-compoundable offences on compromise the court must examine whether the crime is purely individual in nature or a crime against society with overriding public interest; offences against society with overriding public interest cannot be quashed even if settled. Following K. Bharathi Devi v. State of Telangana (printed as 'K.Bharthi Devi v. State of Telengana'), offences that overwhelmingly and predominantly bear a civil flavour, where the wrong is basically to the victim and the parties have settled, can be quashed under section 482 CrPC.",
+    "statute": "The offences alleged were under sections 296(b) and 118(1) of the Bharatiya Nyaya Sanhita, 2023. The petition invoked the High Court's inherent jurisdiction, referred to in the order as section 482 of the Code of Criminal Procedure / section 528 of the Bharatiya Nagarik Suraksha Sanhita, 2023.",
+    "relevantStatutes": [
+      "Bharatiya Nyaya Sanhita, 2023, section 296(b)",
+      "Bharatiya Nyaya Sanhita, 2023, section 118(1)",
+      "Bharatiya Nagarik Suraksha Sanhita, 2023, section 528",
+      "Code of Criminal Procedure, 1973, section 482"
+    ],
+    "proceduralHistory": "The petitioner filed Crl.O.P. No. 31230 of 2025 (with Crl.M.P. No. 21487 of 2025) before the High Court of Judicature at Madras to call for the records and quash the FIR on the file of the Inspector of Police, T-4 Shankar Nagar Police Station.",
+    "courtReasoning": "The Court found that the offences were purely individual or personal in nature, involving a dispute between the petitioner and the de facto complainant, that quashing would not affect any overriding public interest, and that no useful purpose would be served by continuing the proceedings. It relied on the Supreme Court's guidelines in Parbatbhai Aahir and Dhruv Gurjar and on K. Bharathi Devi.",
+    "application": "Since the dispute was a private family dispute that the parties had settled, with both appearing in person and the Court satisfied of the settlement, the test of individual versus public-interest offences favoured quashing.",
+    "judgment": "The High Court allowed the Criminal Original Petition and quashed the FIR as against the petitioner, subject to the petitioner paying costs of Rs. 5,000 to the credit of the Tamil Nadu State Legal Services Authority on or before 28 November 2025. The Memo of Compromise was made part of the record, the connected miscellaneous petition was closed, and the matter was posted on 1 December 2025 for reporting compliance.",
+    "conclusion": "The offences being purely individual and settled between the parties, the FIR was quashed against the petitioner on condition of payment of Rs. 5,000 costs to the Tamil Nadu State Legal Services Authority.",
+    "legalPrinciple": "When asked to quash non-compoundable offences on the basis of a settlement, the High Court asks whether the offence is purely individual in nature or one against society with overriding public interest; private disputes that have been genuinely settled may be quashed where continuing the prosecution would serve no useful purpose.",
+    "sourceURL": "https://www.mhc.tn.gov.in/judis",
+    "sourceReferences": [
+      "High Court of Judicature at Madras, Crl.O.P. No. 31230 of 2025 and Crl.M.P. No. 21487 of 2025, order dated 14 November 2025, A. D. Jagadish Chandira, J.",
+      "Court copy marked as uploaded on 18 November 2025 to https://www.mhc.tn.gov.in/judis.",
+      "Text consulted: Indian Kanoon document 136595685 (copy of the order supplied as Ekambaram_vs_The_State_Of_Tamilnadu_Rep_By_on_14_November_2025.PDF)."
+    ],
+    "legalTopics": [
+      "Quashing of FIR",
+      "Compromise",
+      "Non-compoundable offences",
+      "Inherent powers of the High Court",
+      "Settlement of criminal proceedings",
+      "Family dispute"
+    ]
+  },
+  {
+    "id": "case013",
+    "title": "Selvi @ Saroja v. The State of Tamilnadu, Rep. by the Inspector of Police, Kovilpatti East Police Station",
+    "year": 2026,
+    "topic": "Criminal Law",
+    "category": "Criminal Law",
+    "court": "High Court of Judicature at Madras",
+    "courtType": "High Court",
+    "judgmentDate": "21 April 2026",
+    "judges": [
+      "L. Victoria Gowri"
+    ],
+    "counsel": [
+      "Karuppasamy Pandian, for D. Rajaboopathy (for the petitioner)",
+      "S. Ravi, Additional Public Prosecutor (for the respondent)"
+    ],
+    "summary": "In a long-pending theft trial, the Magistrate allowed the prosecution to recall the Investigating Officer under section 311 CrPC to mark an omitted portion of the accused's confession said to have led to recovery. The Madurai Bench of the Madras High Court refused to interfere, holding that delay alone does not bar recall under section 311, that the order only permits re-examination, and that objections to admissibility under section 27 of the Evidence Act remain open before the trial court.",
+    "facts": "An FIR for theft (Crime No. 670/2009, Kovilpatti East Police Station) was registered on 25 May 2009; the final report was filed in 2012 and the case was taken on file as C.C. No. 111 of 2013 before the Judicial Magistrate No. I, Kovilpatti. The prosecution examined ten witnesses; the Investigating Officer, P.W.10, was examined on 22 April 2021, and the case was later posted for arguments. The prosecution then filed Crl.M.P. No. 1603 of 2025 under section 311 CrPC to recall P.W.10 to mark a specific portion of the confession of Accused No. 1, which had allegedly led to the identification of persons to whom stolen jewels were sold and to their recovery, and which was said to have been omitted by inadvertence. The Magistrate allowed the petition on 15 December 2025, finding the portion relevant and that no prejudice would be caused since the accused could cross-examine. Accused No. 1 challenged that order.",
+    "legalIssue": "Should the High Court interfere, under section 528 BNSS, with a Magistrate's order permitting recall and re-examination of the Investigating Officer under section 311 CrPC at a belated stage to mark a portion of the accused's confession?",
+    "issues": [
+      "Whether the order permitting recall of P.W.10 under section 311 CrPC warranted interference under section 528 BNSS.",
+      "Whether delay in seeking recall bars the exercise of power under section 311 CrPC.",
+      "Whether the admissibility of the portion of the confession under section 27 of the Evidence Act should be decided at the stage of recall."
+    ],
+    "rule": "Section 311 CrPC empowers a criminal court to summon, recall or re-examine any witness at any stage if the evidence is essential to the just decision of the case; the power is wide and aimed at discovering the truth. It cannot be exercised casually or merely to fill lacunae in the prosecution case, but it cannot be denied merely because the application is late if the evidence is relevant and necessary. Interference under section 528 BNSS with such an order is justified only where it is patently without jurisdiction, manifestly perverse or demonstrably results in a miscarriage of justice.",
+    "statute": "Section 311 of the Code of Criminal Procedure, 1973 provides the power to summon, recall or re-examine witnesses. Section 27 of the Indian Evidence Act, 1872 permits proof of so much of information received from an accused in custody as distinctly relates to a fact thereby discovered. The petition invoked section 528 of the Bharatiya Nagarik Suraksha Sanhita, 2023.",
+    "relevantStatutes": [
+      "Code of Criminal Procedure, 1973, section 311",
+      "Indian Evidence Act, 1872, section 27",
+      "Bharatiya Nagarik Suraksha Sanhita, 2023, section 528"
+    ],
+    "proceduralHistory": "The Judicial Magistrate No. I, Kovilpatti, by order dated 15 December 2025 in Crl.M.P. No. 1603 of 2025 in C.C. No. 111 of 2013, allowed the prosecution's petition to recall P.W.10. Accused No. 1 filed Crl.O.P.(MD) No. 2085 of 2026 (with Crl.M.P.(MD) No. 2354 of 2026) before the Madurai Bench of the Madras High Court; judgment was reserved on 27 February 2026 and pronounced on 21 April 2026.",
+    "arguments": "The petitioner contended that recall was sought about four and a half years after P.W.10's examination, at the stage of arguments, to fill lacunae; that the portion sought to be marked was wholly inculpatory and inadmissible, disclosing neither where the stolen articles were kept nor with whom they were entrusted, relying on Murugan v. State, 2019 (2) LW (Crl.) 877; that the jewellery was recovered from one Muthukumar, who was neither an accused nor a witness and was not named in the portion; and that the Magistrate's order was unreasoned. The State argued that section 311 may be exercised at any stage in the interest of a just decision, relying on Mohanlal Shamji Soni v. Union of India, 1991 Supp (1) SCC 271 and Varsha Garg v. State of Madhya Pradesh, 2023 (19) SCC 646; that only the portion leading to discovery was sought to be marked; that admissibility could be tested in cross-examination; and that the delay was due to the petitioner having absconded.",
+    "courtReasoning": "The Court held that the impugned order was interlocutory and merely permitted recall and re-examination; it did not amount to proof or acceptance of the statement's evidentiary value, and the accused remained free to object, cross-examine and contest admissibility. Whether the portion was admissible under section 27, wholly or in part, depended on its exact context and the recovery said to follow, and was for the trial court at the stage of appreciation of evidence; Murugan was not of decisive assistance at this stage. Paragraph 8 of the Magistrate's order showed application of mind. Delay, though not without substance, could not be an absolute bar when the statute permits recall 'at any stage'. The points about Muthukumar went to the ultimate appreciation of evidence, not the legality of recall.",
+    "application": "No infirmity of the kind justifying interference under section 528 BNSS was shown: the Magistrate acted on relevant considerations, and recall would give both sides a fuller opportunity, with the defence retaining every objection to admissibility and relevance.",
+    "judgment": "The High Court dismissed the Criminal Original Petition and confirmed the Magistrate's order dated 15 December 2025, leaving all contentions on admissibility, evidentiary value and the applicability of section 27 of the Evidence Act open to be raised before the trial court, which is to decide them uninfluenced by the High Court's observations. The connected miscellaneous petition was closed.",
+    "conclusion": "Recall of the Investigating Officer for limited re-examination under section 311 CrPC was upheld; delay alone does not vitiate such an order, and questions of admissibility are for the trial court after the witness is recalled.",
+    "legalPrinciple": "The power under section 311 CrPC to recall a witness may be exercised at any stage where the evidence is essential to a just decision; delay is relevant but not an absolute bar, and an order merely permitting recall does not decide the admissibility or weight of the evidence, which remain open to challenge at trial.",
+    "sourceURL": "https://www.mhc.tn.gov.in/judis",
+    "sourceReferences": [
+      "Madras High Court, Madurai Bench, Crl.O.P.(MD) No. 2085 of 2026 and Crl.M.P.(MD) No. 2354 of 2026, reserved on 27 February 2026, pronounced on 21 April 2026; order by L. Victoria Gowri, J. (as stated in the coram and signature).",
+      "Court copy marked with https://www.mhc.tn.gov.in/judis.",
+      "Text consulted: copy of the order supplied as Selvi_Saroja_vs_State_Of_Tamilnadu_Rep_By_Inspector_Of_on_21_April_2026.PDF."
+    ],
+    "legalTopics": [
+      "Recall of witness",
+      "Re-examination",
+      "Confession leading to discovery",
+      "Admissibility of evidence",
+      "Delay in criminal trial",
+      "Inherent powers of the High Court",
+      "Theft"
+    ]
+  }
+]

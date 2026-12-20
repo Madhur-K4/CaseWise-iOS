@@ -1,0 +1,738 @@
+{
+  "generatedOn": "2026-11-16",
+  "sourceFolder": "Legal Judgements",
+  "intendedJudgments": 12,
+  "pdfsFound": 11,
+  "missing": [
+    "One of the 12 intended judgments was not present in the Legal Judgements folder; its identity is unknown."
+  ],
+  "fieldProvenanceNote": "facts, issues, rule, courtReasoning, judgment and conclusion restate the court's own findings and orders; summary, legalPrinciple, application and legalTopics are explanatory restatements written for students from the cited pages and should be reviewed by a legal editor.",
+  "cases": [
+    {
+      "caseID": "case003",
+      "sourcePDF": "Trimbak_vs_The_State_Of_Madhya_Pradesh_on_12_March_1953.PDF",
+      "pageCount": 2,
+      "indianKanoonURL": "https://indiankanoon.org/doc/858387/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          1
+        ],
+        "proceduralHistory": [
+          1
+        ],
+        "issues": [
+          1,
+          2
+        ],
+        "rule": [
+          1,
+          2
+        ],
+        "courtReasoning": [
+          1,
+          2
+        ],
+        "application": [
+          2
+        ],
+        "outcome": [
+          2
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "AIR1954SC39",
+        "AIR 1954 SUPREME COURT 39"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "Full bench composition is not printed; only the author (Mahajan, J.) appears.",
+        "Supreme Court appeal number is not printed.",
+        "Date of the dacoity is printed as 11-12-1950; read as the night of 11-12 December 1950."
+      ]
+    },
+    {
+      "caseID": "case004",
+      "sourcePDF": "K_N_Mehra_vs_The_State_Of_Rajasthan_on_11_February_1957.PDF",
+      "pageCount": 8,
+      "indianKanoonURL": "https://indiankanoon.org/doc/684379/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          2,
+          3
+        ],
+        "proceduralHistory": [
+          2,
+          3
+        ],
+        "arguments": [
+          3,
+          4,
+          6
+        ],
+        "issues": [
+          4,
+          6
+        ],
+        "rule": [
+          6,
+          7
+        ],
+        "courtReasoning": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "application": [
+          7,
+          8
+        ],
+        "outcome": [
+          8
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "1957 AIR 369",
+        "1957 SCR 623",
+        "AIR 1957 SUPREME COURT 369",
+        "1957 SCC 192",
+        "1957 ALL. L. J. 669",
+        "(1957) 1 MADLJ(CRI) 308",
+        "1957 S C R 623",
+        "1957 S C J 386"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "The judgment does not name the trial Magistrate or give the trial court's case number or date."
+      ]
+    },
+    {
+      "caseID": "case005",
+      "sourcePDF": "Dr_Vimla_vs_Delhi_Administration_on_29_November_1962.PDF",
+      "pageCount": 10,
+      "indianKanoonURL": "https://indiankanoon.org/doc/1035719/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "proceduralHistory": [
+          2,
+          3
+        ],
+        "arguments": [
+          4
+        ],
+        "issues": [
+          3,
+          4
+        ],
+        "rule": [
+          2,
+          4,
+          5,
+          9
+        ],
+        "courtReasoning": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "application": [
+          9,
+          10
+        ],
+        "outcome": [
+          10
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "1963 AIR 1572",
+        "1963 SCR SUPL. (2) 585",
+        "AIR 1963 SUPREME COURT 1572",
+        "1963 ALL. L. J. 999",
+        "1963 2 SCJ 559",
+        "1963 SCD 802",
+        "1963 33 COM CAS 279"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "Indian Kanoon's 'Bench' line omits Subba Rao, J., whereas the judgment's bench list includes him and records that he delivered the judgment; the judgment's own bench list was used.",
+        "The headnote printed on page 2 reads 'convicted Dr. Vimla under s. 467 and of the Indian Penal Code' (text missing); the judgment body (page 3) states sections 467 and 468, which was used."
+      ]
+    },
+    {
+      "caseID": "case006",
+      "sourcePDF": "Tuka_Ram_And_Anr_vs_State_Of_Maharashtra_on_15_September_1978.PDF",
+      "pageCount": 10,
+      "indianKanoonURL": "https://indiankanoon.org/doc/1092711/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          4,
+          5
+        ],
+        "proceduralHistory": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "arguments": [
+          7
+        ],
+        "issues": [
+          7,
+          8,
+          9
+        ],
+        "rule": [
+          8,
+          9
+        ],
+        "courtReasoning": [
+          7,
+          8,
+          9
+        ],
+        "application": [
+          9
+        ],
+        "outcome": [
+          9,
+          10
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "1979 AIR 185",
+        "1979 SCR (1) 810",
+        "1979 SCC (2) 143 (CITATION block)"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "Conflicting High Court judgment dates in the PDF: the cause-title paragraph (page 4) says '12th/13th December, 1978' (after the Supreme Court's own judgment date), while the judgment body (page 4) says 12 October 1976. No date for the High Court judgment was included in the record.",
+        "The headnote (pages 1-3) describes 'Ganpat, appellant No. 1', contradicting the judgment body, which identifies Tukaram as appellant No. 1 (Head Constable) and Ganpat as appellant No. 2; the judgment body was used.",
+        "The prosecutrix and her relatives are named in the judgment; names were deliberately omitted from the record (see section 228A IPC and the anonymity directions in State of Punjab v. Gurmit Singh, case008)."
+      ]
+    },
+    {
+      "caseID": "case007",
+      "sourcePDF": "Mrs_Rupan_Deol_Bajaj_Anr_vs_Kanwar_Pal_Singh_Gill_Anr_on_12_October_1995.PDF",
+      "pageCount": 14,
+      "indianKanoonURL": "https://indiankanoon.org/doc/579822/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1,
+          2
+        ],
+        "facts": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "proceduralHistory": [
+          2,
+          3,
+          11,
+          12
+        ],
+        "arguments": [
+          3,
+          4,
+          8
+        ],
+        "issues": [
+          3,
+          5
+        ],
+        "rule": [
+          4,
+          5,
+          8,
+          10,
+          13
+        ],
+        "courtReasoning": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "application": [
+          9,
+          10,
+          14
+        ],
+        "outcome": [
+          11,
+          14
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "1996 AIR 309",
+        "1995 SCC (6) 194",
+        "AIR 1996 SUPREME COURT 309",
+        "1995 (6) SCC 194",
+        "1995 AIR SCW 4100",
+        "(1995) 34 DRJ 426",
+        "(1995) 58 DLT 339",
+        "1995 SCC(CRI) 1059",
+        "(1995) 7 JT 299 (SC)",
+        "(1995) 3 SCJ 518",
+        "and further reporters listed on page 1"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "caseStatus omitted: the judgment remitted the matter for trial before the Chief Judicial Magistrate, Chandigarh; the outcome of that trial is not in the PDF.",
+        "Indian Kanoon's 'Bench' line lists only M.K. Mukherjee, J.; the judgment's bench list includes A.S. Anand, J., which was used.",
+        "The High Court is not named in the judgment beyond 'the High Court'; it was not given a court name in the record."
+      ]
+    },
+    {
+      "caseID": "case008",
+      "sourcePDF": "The_State_Of_Punjab_vs_Gurmit_Singh_Ors_on_16_January_1996.PDF",
+      "pageCount": 15,
+      "indianKanoonURL": "https://indiankanoon.org/doc/1046545/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          2,
+          3
+        ],
+        "proceduralHistory": [
+          1,
+          3
+        ],
+        "arguments": [
+          3,
+          4
+        ],
+        "issues": [
+          4,
+          5,
+          6
+        ],
+        "rule": [
+          6,
+          7,
+          8,
+          12,
+          14,
+          15
+        ],
+        "courtReasoning": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "application": [
+          9,
+          11,
+          13
+        ],
+        "outcome": [
+          13
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "1996 AIR 1393",
+        "1996 SCC (2) 384",
+        "(1996) 1 SCJ 566",
+        "AIR 1996 SUPREME COURT 1393",
+        "1996 (2) SCC 384",
+        "1996 AIR SCW 998",
+        "1996 (1) JT 298",
+        "1996 SCC(CRI) 316",
+        "1996 (1) SCR 532",
+        "JT 1996 (1) 298",
+        "1996 SCALE (1)309",
+        "and further reporters listed on page 1"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "The Supreme Court appeal number is not printed in the PDF.",
+        "The judgment withholds the prosecutrix's name and directs that anonymity be maintained; the record omits her name and her parents' names."
+      ]
+    },
+    {
+      "caseID": "case009",
+      "sourcePDF": "Sushil_Kumar_Sharma_vs_Union_Of_India_And_Ors_on_19_July_2005.PDF",
+      "pageCount": 6,
+      "indianKanoonURL": "https://indiankanoon.org/doc/1172674/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          1,
+          2,
+          6
+        ],
+        "proceduralHistory": [
+          1
+        ],
+        "arguments": [
+          1,
+          2,
+          5
+        ],
+        "issues": [
+          1,
+          2,
+          6
+        ],
+        "rule": [
+          3,
+          4
+        ],
+        "courtReasoning": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "application": [
+          5,
+          6
+        ],
+        "outcome": [
+          5,
+          6
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "AIR 2005 SUPREME COURT 3100",
+        "2005 (6) SCC 281",
+        "2005 AIR SCW 3569",
+        "(2005) 6 JT 266 (SC)",
+        "2005 (6) JT 266",
+        "2005 (5) SCALE 523",
+        "2005 SCC(CRI) 1473",
+        "(2005) 5 SCALE 523",
+        "and further reporters listed on page 1"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "Citation formatting normalised for display: 'AIR 2005 SUPREME COURT 3100' shown as 'AIR 2005 SC 3100' and '2005 SCC(CRI) 1473' as '2005 SCC (Cri) 1473'. The printed forms are listed above."
+      ]
+    },
+    {
+      "caseID": "case010",
+      "sourcePDF": "Mohd_Mustaq_vs_The_State_Nct_Of_Delhi_on_24_January_2013.PDF",
+      "pageCount": 8,
+      "indianKanoonURL": null,
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "proceduralHistory": [
+          1
+        ],
+        "issues": [
+          3,
+          7
+        ],
+        "rule": [
+          7,
+          8
+        ],
+        "courtReasoning": [
+          5,
+          6,
+          7
+        ],
+        "application": [
+          7
+        ],
+        "outcome": [
+          8
+        ]
+      },
+      "equivalentCitationsAsPrinted": [],
+      "unresolved": [
+        "CORRECTED 16 November 2026: the Indian Kanoon URL indiankanoon.org/doc/66194488 is printed in the footer of all 8 pages (the earlier note that no URL was printed was wrong). sourceURL now points to the Indian Kanoon copy; no official Delhi High Court URL is printed.",
+        "No reported citation is printed in the PDF; citations omitted.",
+        "caseStatus omitted: whether the acquittal was challenged further is not shown in the PDF.",
+        "The trial court is not named in the judgment.",
+        "Paragraph 14 states the prosecution chose 'to prosecute against three- Mustaq, Habibullah and the appellant', apparently meaning Mehtab; the text was not relied on for that point.",
+        "The PDF refers to the investigating officer as PW-28 and, in paragraph 10, as PW-27; the record does not depend on the number."
+      ]
+    },
+    {
+      "caseID": "case011",
+      "sourcePDF": "Arnesh_Kumar_vs_State_Of_Bihar_Anr_on_2_July_2014.PDF",
+      "pageCount": 7,
+      "indianKanoonURL": "https://indiankanoon.org/doc/2982624/",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          1,
+          2
+        ],
+        "proceduralHistory": [
+          1,
+          2,
+          7
+        ],
+        "issues": [
+          2,
+          3
+        ],
+        "rule": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "courtReasoning": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "application": [
+          6,
+          7
+        ],
+        "outcome": [
+          7
+        ]
+      },
+      "equivalentCitationsAsPrinted": [
+        "AIR 2014 SUPREME COURT 2756",
+        "2014 AIR SCW 3930",
+        "2014 (3) SCC (CRI) 449",
+        "2014 (8) SCALE 250",
+        "2014 (8) SCC 273",
+        "(2014) 8 SCALE 250",
+        "and further reporters listed on page 1"
+      ],
+      "unresolved": [
+        "Official court source URL not present in the PDF; sourceURL points to the Indian Kanoon copy.",
+        "caseStatus omitted: the appeal concerned arrest and anticipatory bail; the outcome of the underlying criminal case is not in the PDF.",
+        "The judgment states that the offence 'provides for a maximum punishment of imprisonment which may extend to seven years', while also stating the maximum under section 498-A is three years; the record states the three-year maximum and explains that the directions cover offences punishable up to seven years.",
+        "Citation formatting normalised for display: 'AIR 2014 SUPREME COURT 2756' shown as 'AIR 2014 SC 2756' and '2014 (3) SCC (CRI) 449' as '2014 (3) SCC (Cri) 449'."
+      ]
+    },
+    {
+      "caseID": "case012",
+      "sourcePDF": "Ekambaram_vs_The_State_Of_Tamilnadu_Rep_By_on_14_November_2025.PDF",
+      "pageCount": 3,
+      "indianKanoonURL": "https://indiankanoon.org/doc/136595685/",
+      "officialPortalPrintedInPDF": "https://www.mhc.tn.gov.in/judis",
+      "pageReferences": {
+        "titleDateCitations": [
+          1
+        ],
+        "facts": [
+          1,
+          2
+        ],
+        "proceduralHistory": [
+          1
+        ],
+        "issues": [
+          2
+        ],
+        "rule": [
+          2,
+          3
+        ],
+        "courtReasoning": [
+          2,
+          3
+        ],
+        "application": [
+          2,
+          3
+        ],
+        "outcome": [
+          3
+        ]
+      },
+      "equivalentCitationsAsPrinted": [],
+      "unresolved": [
+        "sourceURL is the Madras High Court judgment portal printed on the order (https://www.mhc.tn.gov.in/judis), not a document-specific link.",
+        "No reported or neutral citation is printed (the order shows 'Neutral Citation : Yes / No'); citations omitted.",
+        "caseStatus omitted: the matter was posted on 1 December 2025 for reporting compliance with the costs condition; compliance is not shown.",
+        "FIR details are inconsistent and partly truncated in the PDF: 'Crime No.625 of 2024' alongside 'dated 15.09.2025'. The record does not state the crime number or FIR date.",
+        "The prayer refers to 'Section 528 of B.N.S.'; the order body refers to section 482 Cr.P.C. / 528 BNSS. The record uses BNSS, 2023, section 528.",
+        "The case names are given as printed in the order ('Parbathbhai Aahir', 'K.Bharthi Devi v. State of Telengana'); the summary uses the commonly reported spellings Parbatbhai Aahir and K. Bharathi Devi v. State of Telangana. Their citations as printed: 2017 9 SCC 641; (2019) 2 MLJ Crl 10; (2024) 10 SCC 384.",
+        "The order does not state the gender or name of the de facto complainant beyond 'N.Ajaykumar' as second respondent, nor describe the elements of BNS sections 296(b) and 118(1); the record does not characterise those offences beyond citing the sections."
+      ]
+    },
+    {
+      "caseID": "case013",
+      "sourcePDF": "Selvi_Saroja_vs_State_Of_Tamilnadu_Rep_By_Inspector_Of_on_21_April_2026.PDF",
+      "pageCount": 9,
+      "indianKanoonURL": null,
+      "officialPortalPrintedInPDF": "https://www.mhc.tn.gov.in/judis",
+      "pageReferences": {
+        "titleDateCitations": [
+          1,
+          8,
+          9
+        ],
+        "facts": [
+          2,
+          3
+        ],
+        "proceduralHistory": [
+          1,
+          2,
+          3
+        ],
+        "arguments": [
+          3,
+          4,
+          5
+        ],
+        "issues": [
+          6
+        ],
+        "rule": [
+          6,
+          7
+        ],
+        "courtReasoning": [
+          6,
+          7
+        ],
+        "application": [
+          7,
+          8
+        ],
+        "outcome": [
+          8
+        ]
+      },
+      "equivalentCitationsAsPrinted": [],
+      "unresolved": [
+        "sourceURL is the Madras High Court judgment portal printed on the order, not a document-specific link.",
+        "Judge discrepancy: the PDF's metadata lines read 'Author: G.R.Swaminathan' and 'Bench: G.R.Swaminathan', but the coram (page 1) and signature (page 9) name L. Victoria Gowri, J. The record follows the coram and signature; this should be confirmed from the official court copy.",
+        "No reported or neutral citation is printed (the order shows 'NCC : Yes / No'); citations omitted.",
+        "caseStatus omitted: the High Court petition was dismissed, but the trial in C.C. No. 111 of 2013 remains pending.",
+        "The Tamil text of the confession portion (page 3, paragraph 8) is not readable in the extracted text because of the PDF's font encoding; it was not used.",
+        "The petitioner's sex is inferred only from the order's own reference to 'she' (page 5)."
+      ]
+    }
+  ],
+  "validation": {
+    "duplicateIDs": [],
+    "records": [
+      {
+        "id": "case003",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case004",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case005",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case006",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case007",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case008",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case009",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case010",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case011",
+        "errors": [],
+        "warnings": [
+          "sourceURL is an Indian Kanoon copy, not an official court URL"
+        ]
+      },
+      {
+        "id": "case012",
+        "errors": [],
+        "warnings": [
+          "sourceURL is the court's judgment portal, not a document-specific link"
+        ]
+      },
+      {
+        "id": "case013",
+        "errors": [],
+        "warnings": [
+          "sourceURL is the court's judgment portal, not a document-specific link"
+        ]
+      }
+    ]
+  }
+}

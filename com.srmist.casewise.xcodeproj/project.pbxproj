@@ -7,7 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		84D0E63B3090BCC800FC9FAB /* com.srmist.casewise.xcodeproj 2.zip in Resources */ = {isa = PBXBuildFile; fileRef = 84D0E6293090BCC800FC9FAB /* com.srmist.casewise.xcodeproj 2.zip */; };
+		68B3BB16979842B8B209FB14 /* Progressstore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8428E22A3093693A00223427 /* Progressstore.swift */; };
+		8428E22C30936A5100223427 /* Quizzes.json in Resources */ = {isa = PBXBuildFile; fileRef = 8428E228309368C800223427 /* Quizzes.json */; };
+		8428E22D30936A5100223427 /* Cases.json in Resources */ = {isa = PBXBuildFile; fileRef = 8428E227309368B300223427 /* Cases.json */; };
+		8428E22F3094566A00223427 /* CaseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8428E22E3094566500223427 /* CaseDetailView.swift */; };
+		8428E2313094569300223427 /* CaseListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8428E2303094568A00223427 /* CaseListView.swift */; };
+		8428E2323094582D00223427 /* LegalCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8428E2253093684400223427 /* LegalCases.swift */; };
+		8428E2333094583C00223427 /* Caserepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8428E2293093692100223427 /* Caserepository.swift */; };
+		8428E235309458AB00223427 /* Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8428E2263093686200223427 /* Quiz.swift */; };
 		84D0E63C3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D0E62B3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift */; };
 		84D0E63D3090BCC800FC9FAB /* DashboardView 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D0E62C3090BCC800FC9FAB /* DashboardView 2.swift */; };
 		84D0E63E3090BCC800FC9FAB /* ProfileView 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D0E6313090BCC800FC9FAB /* ProfileView 2.swift */; };
@@ -30,40 +37,130 @@
 		84D0E64F3090BCC800FC9FAB /* ProfileInformationView 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D0E6303090BCC800FC9FAB /* ProfileInformationView 2.swift */; };
 		84D0E6503090BCC800FC9FAB /* AnswerFeedbackView 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D0E6243090BCC800FC9FAB /* AnswerFeedbackView 2.swift */; };
 		84D0E6513090BCC800FC9FAB /* CameraCaptureView 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D0E6253090BCC800FC9FAB /* CameraCaptureView 2.swift */; };
+		C5E1C0000000000000000007 /* CaseWiseWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C5E1C0000000000000000002 /* CaseWiseWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C5E1A0000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 396B7A16308C6C8400A84569 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 396B7A1D308C6C8400A84569;
+			remoteInfo = com.srmist.casewise;
+		};
+		C5E1B0000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 396B7A16308C6C8400A84569 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 396B7A1D308C6C8400A84569;
+			remoteInfo = com.srmist.casewise;
+		};
+		C5E1C0000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 396B7A16308C6C8400A84569 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C5E1C0000000000000000010;
+			remoteInfo = CaseWiseWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C5E1C0000000000000000008 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C5E1C0000000000000000007 /* CaseWiseWidgetExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		396B7A1E308C6C8500A84569 /* com.srmist.casewise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = com.srmist.casewise.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		84D0E6243090BCC800FC9FAB /* AnswerFeedbackView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/AnswerFeedbackView 2.swift"; sourceTree = "<group>"; };
-		84D0E6253090BCC800FC9FAB /* CameraCaptureView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CameraCaptureView 2.swift"; sourceTree = "<group>"; };
-		84D0E6263090BCC800FC9FAB /* CaseStudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CaseStudyView 2.swift"; sourceTree = "<group>"; };
-		84D0E6273090BCC800FC9FAB /* CaseSummaryView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CaseSummaryView 2.swift"; sourceTree = "<group>"; };
-		84D0E6283090BCC800FC9FAB /* com_srmist_casewiseApp 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/com_srmist_casewiseApp 2.swift"; sourceTree = "<group>"; };
-		84D0E6293090BCC800FC9FAB /* com.srmist.casewise.xcodeproj 2.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = "com.srmist.casewise.xcodeproj 2.zip"; sourceTree = "<group>"; };
-		84D0E62A3090BCC800FC9FAB /* ContentView (1) 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ContentView (1) 2.swift"; sourceTree = "<group>"; };
-		84D0E62B3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/CriticalThinkingQuizView 2.swift"; sourceTree = "<group>"; };
-		84D0E62C3090BCC800FC9FAB /* DashboardView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/DashboardView 2.swift"; sourceTree = "<group>"; };
-		84D0E62D3090BCC800FC9FAB /* DocumentAnalysisDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/DocumentAnalysisDetailView 2.swift"; sourceTree = "<group>"; };
-		84D0E62E3090BCC800FC9FAB /* LatestCasesView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/LatestCasesView 2.swift"; sourceTree = "<group>"; };
-		84D0E62F3090BCC800FC9FAB /* PerformanceView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/PerformanceView 2.swift"; sourceTree = "<group>"; };
-		84D0E6303090BCC800FC9FAB /* ProfileInformationView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ProfileInformationView 2.swift"; sourceTree = "<group>"; };
-		84D0E6313090BCC800FC9FAB /* ProfileView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ProfileView 2.swift"; sourceTree = "<group>"; };
-		84D0E6323090BCC800FC9FAB /* QuizQuestionsView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/QuizQuestionsView 2.swift"; sourceTree = "<group>"; };
-		84D0E6333090BCC800FC9FAB /* ReviewSyllabusView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/ReviewSyllabusView 2.swift"; sourceTree = "<group>"; };
-		84D0E6343090BCC800FC9FAB /* StreakDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StreakDetailView 2.swift"; sourceTree = "<group>"; };
-		84D0E6353090BCC800FC9FAB /* StudyPlannerView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StudyPlannerView 2.swift"; sourceTree = "<group>"; };
-		84D0E6363090BCC800FC9FAB /* StudyTimeDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StudyTimeDetailView 2.swift"; sourceTree = "<group>"; };
-		84D0E6373090BCC800FC9FAB /* StudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/StudyView 2.swift"; sourceTree = "<group>"; };
-		84D0E6383090BCC800FC9FAB /* SubjectWiseQuizSelectionView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/SubjectWiseQuizSelectionView 2.swift"; sourceTree = "<group>"; };
-		84D0E6393090BCC800FC9FAB /* SyllabusUploadView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/SyllabusUploadView 2.swift"; sourceTree = "<group>"; };
-		84D0E63A3090BCC800FC9FAB /* TopicDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI/TopicDetailView 2.swift"; sourceTree = "<group>"; };
+		8428E2253093684400223427 /* LegalCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalCases.swift; sourceTree = "<group>"; };
+		8428E2263093686200223427 /* Quiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quiz.swift; sourceTree = "<group>"; };
+		8428E227309368B300223427 /* Cases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Cases.json; sourceTree = "<group>"; };
+		8428E228309368C800223427 /* Quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Quizzes.json; sourceTree = "<group>"; };
+		8428E2293093692100223427 /* Caserepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Caserepository.swift; sourceTree = "<group>"; };
+		8428E22A3093693A00223427 /* Progressstore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progressstore.swift; sourceTree = "<group>"; };
+		8428E22E3094566500223427 /* CaseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseDetailView.swift; sourceTree = "<group>"; };
+		8428E2303094568A00223427 /* CaseListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseListView.swift; sourceTree = "<group>"; };
+		84D0E6243090BCC800FC9FAB /* AnswerFeedbackView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnswerFeedbackView 2.swift"; sourceTree = "<group>"; };
+		84D0E6253090BCC800FC9FAB /* CameraCaptureView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraCaptureView 2.swift"; sourceTree = "<group>"; };
+		84D0E6263090BCC800FC9FAB /* CaseStudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CaseStudyView 2.swift"; sourceTree = "<group>"; };
+		84D0E6273090BCC800FC9FAB /* CaseSummaryView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CaseSummaryView 2.swift"; sourceTree = "<group>"; };
+		84D0E6283090BCC800FC9FAB /* com_srmist_casewiseApp 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "com_srmist_casewiseApp 2.swift"; sourceTree = "<group>"; };
+		84D0E62A3090BCC800FC9FAB /* ContentView (1) 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView (1) 2.swift"; sourceTree = "<group>"; };
+		84D0E62B3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CriticalThinkingQuizView 2.swift"; sourceTree = "<group>"; };
+		84D0E62C3090BCC800FC9FAB /* DashboardView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardView 2.swift"; sourceTree = "<group>"; };
+		84D0E62D3090BCC800FC9FAB /* DocumentAnalysisDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DocumentAnalysisDetailView 2.swift"; sourceTree = "<group>"; };
+		84D0E62E3090BCC800FC9FAB /* LatestCasesView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LatestCasesView 2.swift"; sourceTree = "<group>"; };
+		84D0E62F3090BCC800FC9FAB /* PerformanceView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PerformanceView 2.swift"; sourceTree = "<group>"; };
+		84D0E6303090BCC800FC9FAB /* ProfileInformationView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileInformationView 2.swift"; sourceTree = "<group>"; };
+		84D0E6313090BCC800FC9FAB /* ProfileView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileView 2.swift"; sourceTree = "<group>"; };
+		84D0E6323090BCC800FC9FAB /* QuizQuestionsView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuizQuestionsView 2.swift"; sourceTree = "<group>"; };
+		84D0E6333090BCC800FC9FAB /* ReviewSyllabusView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReviewSyllabusView 2.swift"; sourceTree = "<group>"; };
+		84D0E6343090BCC800FC9FAB /* StreakDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StreakDetailView 2.swift"; sourceTree = "<group>"; };
+		84D0E6353090BCC800FC9FAB /* StudyPlannerView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyPlannerView 2.swift"; sourceTree = "<group>"; };
+		84D0E6363090BCC800FC9FAB /* StudyTimeDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyTimeDetailView 2.swift"; sourceTree = "<group>"; };
+		84D0E6373090BCC800FC9FAB /* StudyView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyView 2.swift"; sourceTree = "<group>"; };
+		84D0E6383090BCC800FC9FAB /* SubjectWiseQuizSelectionView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SubjectWiseQuizSelectionView 2.swift"; sourceTree = "<group>"; };
+		84D0E6393090BCC800FC9FAB /* SyllabusUploadView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SyllabusUploadView 2.swift"; sourceTree = "<group>"; };
+		84D0E63A3090BCC800FC9FAB /* TopicDetailView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TopicDetailView 2.swift"; sourceTree = "<group>"; };
 		84D0E6523090BCF200FC9FAB /* com.srmist.casewise.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = com.srmist.casewise.xcodeproj; sourceTree = SOURCE_ROOT; };
+		C5E1A0000000000000000002 /* CaseWiseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CaseWiseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5E1B0000000000000000002 /* CaseWiseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CaseWiseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5E1C0000000000000000002 /* CaseWiseWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CaseWiseWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5E1C0000000000000000021 /* CaseWise.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CaseWise.entitlements; sourceTree = "<group>"; };
+		C5E1C0000000000000000022 /* CaseWiseWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CaseWiseWidgetExtension.entitlements; sourceTree = "<group>"; };
+		C5E1C0000000000000000023 /* CaseWise-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CaseWise-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C5E1C0000000000000000009 /* Exceptions for "CaseWiseWidgetExtension" folder in "CaseWiseWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C5E1C0000000000000000010 /* CaseWiseWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		27A7F1A930AA46960065C677 /* Legal Judgements */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Legal Judgements";
+			sourceTree = "<group>";
+		};
 		396B7A20308C6C8500A84569 /* com.srmist.casewise */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = com.srmist.casewise;
+			sourceTree = "<group>";
+		};
+		C5E1A0000000000000000003 /* CaseWiseTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CaseWiseTests;
+			sourceTree = "<group>";
+		};
+		C5E1B0000000000000000003 /* CaseWiseUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CaseWiseUITests;
+			sourceTree = "<group>";
+		};
+		C5E1C0000000000000000003 /* CaseWiseWidgetExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C5E1C0000000000000000009 /* Exceptions for "CaseWiseWidgetExtension" folder in "CaseWiseWidgetExtension" target */,
+			);
+			path = CaseWiseWidgetExtension;
+			sourceTree = "<group>";
+		};
+		C5E1C0000000000000000020 /* CaseWiseShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CaseWiseShared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -76,18 +173,44 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C5E1A0000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5E1B0000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5E1C0000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		396B7A15308C6C8400A84569 = {
 			isa = PBXGroup;
 			children = (
+				8428E2303094568A00223427 /* CaseListView.swift */,
+				8428E22E3094566500223427 /* CaseDetailView.swift */,
+				8428E224309365DA00223427 /* Data */,
+				27A7F1A930AA46960065C677 /* Legal Judgements */,
+				8428E223309365C500223427 /* services */,
+				8428E222309365B700223427 /* Model */,
 				84D0E6243090BCC800FC9FAB /* AnswerFeedbackView 2.swift */,
 				84D0E6253090BCC800FC9FAB /* CameraCaptureView 2.swift */,
 				84D0E6263090BCC800FC9FAB /* CaseStudyView 2.swift */,
 				84D0E6273090BCC800FC9FAB /* CaseSummaryView 2.swift */,
 				84D0E6283090BCC800FC9FAB /* com_srmist_casewiseApp 2.swift */,
-				84D0E6293090BCC800FC9FAB /* com.srmist.casewise.xcodeproj 2.zip */,
 				84D0E62A3090BCC800FC9FAB /* ContentView (1) 2.swift */,
 				84D0E62B3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift */,
 				84D0E62C3090BCC800FC9FAB /* DashboardView 2.swift */,
@@ -106,6 +229,13 @@
 				84D0E6393090BCC800FC9FAB /* SyllabusUploadView 2.swift */,
 				84D0E63A3090BCC800FC9FAB /* TopicDetailView 2.swift */,
 				396B7A20308C6C8500A84569 /* com.srmist.casewise */,
+				C5E1C0000000000000000020 /* CaseWiseShared */,
+				C5E1C0000000000000000003 /* CaseWiseWidgetExtension */,
+				C5E1C0000000000000000021 /* CaseWise.entitlements */,
+				C5E1C0000000000000000023 /* CaseWise-Info.plist */,
+				C5E1C0000000000000000022 /* CaseWiseWidgetExtension.entitlements */,
+				C5E1A0000000000000000003 /* CaseWiseTests */,
+				C5E1B0000000000000000003 /* CaseWiseUITests */,
 				396B7A1F308C6C8500A84569 /* Products */,
 				84D0E6523090BCF200FC9FAB /* com.srmist.casewise.xcodeproj */,
 			);
@@ -115,8 +245,43 @@
 			isa = PBXGroup;
 			children = (
 				396B7A1E308C6C8500A84569 /* com.srmist.casewise.app */,
+				C5E1A0000000000000000002 /* CaseWiseTests.xctest */,
+				C5E1B0000000000000000002 /* CaseWiseUITests.xctest */,
+				C5E1C0000000000000000002 /* CaseWiseWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8428E220309342C000223427 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8428E222309365B700223427 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				8428E2263093686200223427 /* Quiz.swift */,
+				8428E2253093684400223427 /* LegalCases.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		8428E223309365C500223427 /* services */ = {
+			isa = PBXGroup;
+			children = (
+				8428E2293093692100223427 /* Caserepository.swift */,
+				8428E22A3093693A00223427 /* Progressstore.swift */,
+			);
+			path = services;
+			sourceTree = "<group>";
+		};
+		8428E224309365DA00223427 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				8428E227309368B300223427 /* Cases.json */,
+				8428E228309368C800223427 /* Quizzes.json */,
+			);
+			path = Data;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -129,13 +294,17 @@
 				396B7A1A308C6C8400A84569 /* Sources */,
 				396B7A1B308C6C8400A84569 /* Frameworks */,
 				396B7A1C308C6C8400A84569 /* Resources */,
+				C5E1C0000000000000000008 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C5E1C0000000000000000011 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
+				27A7F1A930AA46960065C677 /* Legal Judgements */,
 				396B7A20308C6C8500A84569 /* com.srmist.casewise */,
+				C5E1C0000000000000000020 /* CaseWiseShared */,
 			);
 			name = com.srmist.casewise;
 			packageProductDependencies = (
@@ -143,6 +312,75 @@
 			productName = com.srmist.casewise;
 			productReference = 396B7A1E308C6C8500A84569 /* com.srmist.casewise.app */;
 			productType = "com.apple.product-type.application";
+		};
+		C5E1A0000000000000000010 /* CaseWiseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5E1A0000000000000000013 /* Build configuration list for PBXNativeTarget "CaseWiseTests" */;
+			buildPhases = (
+				C5E1A0000000000000000005 /* Sources */,
+				C5E1A0000000000000000004 /* Frameworks */,
+				C5E1A0000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C5E1A0000000000000000011 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C5E1A0000000000000000003 /* CaseWiseTests */,
+			);
+			name = CaseWiseTests;
+			packageProductDependencies = (
+			);
+			productName = CaseWiseTests;
+			productReference = C5E1A0000000000000000002 /* CaseWiseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C5E1B0000000000000000010 /* CaseWiseUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5E1B0000000000000000013 /* Build configuration list for PBXNativeTarget "CaseWiseUITests" */;
+			buildPhases = (
+				C5E1B0000000000000000005 /* Sources */,
+				C5E1B0000000000000000004 /* Frameworks */,
+				C5E1B0000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C5E1B0000000000000000011 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C5E1B0000000000000000003 /* CaseWiseUITests */,
+			);
+			name = CaseWiseUITests;
+			packageProductDependencies = (
+			);
+			productName = CaseWiseUITests;
+			productReference = C5E1B0000000000000000002 /* CaseWiseUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		C5E1C0000000000000000010 /* CaseWiseWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5E1C0000000000000000013 /* Build configuration list for PBXNativeTarget "CaseWiseWidgetExtension" */;
+			buildPhases = (
+				C5E1C0000000000000000005 /* Sources */,
+				C5E1C0000000000000000004 /* Frameworks */,
+				C5E1C0000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C5E1C0000000000000000003 /* CaseWiseWidgetExtension */,
+				C5E1C0000000000000000020 /* CaseWiseShared */,
+			);
+			name = CaseWiseWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = CaseWiseWidgetExtension;
+			productReference = C5E1C0000000000000000002 /* CaseWiseWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -158,6 +396,17 @@
 						CreatedOnToolsVersion = 26.6;
 						LastSwiftMigration = 2660;
 					};
+					C5E1A0000000000000000010 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 396B7A1D308C6C8400A84569;
+					};
+					C5E1B0000000000000000010 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 396B7A1D308C6C8400A84569;
+					};
+					C5E1C0000000000000000010 = {
+						CreatedOnToolsVersion = 27.0;
+					};
 				};
 			};
 			buildConfigurationList = 396B7A19308C6C8400A84569 /* Build configuration list for PBXProject "com.srmist.casewise" */;
@@ -172,9 +421,18 @@
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 396B7A1F308C6C8500A84569 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 8428E220309342C000223427 /* Products */;
+					ProjectRef = 84D0E6523090BCF200FC9FAB /* com.srmist.casewise.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				396B7A1D308C6C8400A84569 /* com.srmist.casewise */,
+				C5E1A0000000000000000010 /* CaseWiseTests */,
+				C5E1B0000000000000000010 /* CaseWiseUITests */,
+				C5E1C0000000000000000010 /* CaseWiseWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -184,7 +442,29 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				84D0E63B3090BCC800FC9FAB /* com.srmist.casewise.xcodeproj 2.zip in Resources */,
+				8428E22C30936A5100223427 /* Quizzes.json in Resources */,
+				8428E22D30936A5100223427 /* Cases.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5E1A0000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5E1B0000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5E1C0000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -198,10 +478,13 @@
 				84D0E63C3090BCC800FC9FAB /* CriticalThinkingQuizView 2.swift in Sources */,
 				84D0E63D3090BCC800FC9FAB /* DashboardView 2.swift in Sources */,
 				84D0E63E3090BCC800FC9FAB /* ProfileView 2.swift in Sources */,
+				8428E2333094583C00223427 /* Caserepository.swift in Sources */,
+				68B3BB16979842B8B209FB14 /* Progressstore.swift in Sources */,
 				84D0E63F3090BCC800FC9FAB /* StreakDetailView 2.swift in Sources */,
 				84D0E6403090BCC800FC9FAB /* StudyPlannerView 2.swift in Sources */,
 				84D0E6413090BCC800FC9FAB /* LatestCasesView 2.swift in Sources */,
 				84D0E6423090BCC800FC9FAB /* PerformanceView 2.swift in Sources */,
+				8428E22F3094566A00223427 /* CaseDetailView.swift in Sources */,
 				84D0E6433090BCC800FC9FAB /* ContentView (1) 2.swift in Sources */,
 				84D0E6443090BCC800FC9FAB /* DocumentAnalysisDetailView 2.swift in Sources */,
 				84D0E6453090BCC800FC9FAB /* StudyTimeDetailView 2.swift in Sources */,
@@ -210,6 +493,9 @@
 				84D0E6483090BCC800FC9FAB /* com_srmist_casewiseApp 2.swift in Sources */,
 				84D0E6493090BCC800FC9FAB /* CaseSummaryView 2.swift in Sources */,
 				84D0E64A3090BCC800FC9FAB /* QuizQuestionsView 2.swift in Sources */,
+				8428E235309458AB00223427 /* Quiz.swift in Sources */,
+				8428E2323094582D00223427 /* LegalCases.swift in Sources */,
+				8428E2313094569300223427 /* CaseListView.swift in Sources */,
 				84D0E64B3090BCC800FC9FAB /* SubjectWiseQuizSelectionView 2.swift in Sources */,
 				84D0E64C3090BCC800FC9FAB /* TopicDetailView 2.swift in Sources */,
 				84D0E64D3090BCC800FC9FAB /* CaseStudyView 2.swift in Sources */,
@@ -220,7 +506,46 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C5E1A0000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5E1B0000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5E1C0000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C5E1A0000000000000000011 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 396B7A1D308C6C8400A84569 /* com.srmist.casewise */;
+			targetProxy = C5E1A0000000000000000001 /* PBXContainerItemProxy */;
+		};
+		C5E1B0000000000000000011 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 396B7A1D308C6C8400A84569 /* com.srmist.casewise */;
+			targetProxy = C5E1B0000000000000000001 /* PBXContainerItemProxy */;
+		};
+		C5E1C0000000000000000011 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C5E1C0000000000000000010 /* CaseWiseWidgetExtension */;
+			targetProxy = C5E1C0000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		396B7A27308C6C8600A84569 /* Debug */ = {
@@ -348,10 +673,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = CaseWise.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CaseWise-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = "CaseWise uses the camera to scan your syllabus and documents for your Vault, and to take your profile photo. Everything stays on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -370,7 +698,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -381,10 +709,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = CaseWise.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CaseWise-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = "CaseWise uses the camera to scan your syllabus and documents for your Vault, and to take your profile photo. Everything stays on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -402,7 +733,144 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C5E1A0000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Arnav.com-srmist-casewiseTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/com.srmist.casewise.app/com.srmist.casewise";
+			};
+			name = Debug;
+		};
+		C5E1A0000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Arnav.com-srmist-casewiseTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/com.srmist.casewise.app/com.srmist.casewise";
+			};
+			name = Release;
+		};
+		C5E1B0000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Arnav.com-srmist-casewiseUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = com.srmist.casewise;
+			};
+			name = Debug;
+		};
+		C5E1B0000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Arnav.com-srmist-casewiseUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = com.srmist.casewise;
+			};
+			name = Release;
+		};
+		C5E1C0000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CaseWiseWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CaseWiseWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CaseWise;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Arnav.com-srmist-casewise.CaseWiseWidgetExtension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C5E1C0000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CaseWiseWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CaseWiseWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CaseWise;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Arnav.com-srmist-casewise.CaseWiseWidgetExtension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -424,6 +892,33 @@
 			buildConfigurations = (
 				396B7A2A308C6C8600A84569 /* Debug */,
 				396B7A2B308C6C8600A84569 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C5E1A0000000000000000013 /* Build configuration list for PBXNativeTarget "CaseWiseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5E1A0000000000000000014 /* Debug */,
+				C5E1A0000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C5E1B0000000000000000013 /* Build configuration list for PBXNativeTarget "CaseWiseUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5E1B0000000000000000014 /* Debug */,
+				C5E1B0000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C5E1C0000000000000000013 /* Build configuration list for PBXNativeTarget "CaseWiseWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5E1C0000000000000000014 /* Debug */,
+				C5E1C0000000000000000015 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
