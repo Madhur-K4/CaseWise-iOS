@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "quiz001",
+    "caseID": "case001",
+    "question": "What is central to the defence of grave and sudden provocation?",
+    "options": [
+      "The accused's occupation",
+      "Whether the accused had time to regain self-control",
+      "The location of the incident alone",
+      "Whether the accused knew the victim"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The circumstances, including whether the accused had time to regain self-control, are relevant to assessing this defence."
+  },
+  {
+    "id": "quiz002",
+    "caseID": "case002",
+    "question": "Which statement best describes the relationship between murder and culpable homicide?",
+    "options": [
+      "They are entirely unrelated offences",
+      "All culpable homicide is murder",
+      "All murder is culpable homicide, but not all culpable homicide is murder",
+      "Murder is never a form of culpable homicide"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The Supreme Court explained that murder is a more serious category within culpable homicide. The exact classification depends on the applicable statutory provisions and facts."
+  },
+  {
+    "id": "quiz003",
+    "caseID": "case001",
+    "question": "Under Exception 1 to IPC section 300, when may grave and sudden provocation reduce a killing from murder?",
+    "options": [
+      "Whenever the accused was angry at any earlier time",
+      "When grave and sudden provocation deprives self-control and the death is caused while that state continues",
+      "Whenever the accused and deceased knew each other",
+      "Only when the accused reports the incident immediately"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The judgment explains that the loss of self-control must be sudden and temporary, and the fatal act must be traceable to that state before passion cools and reason regains control.",
+    "topic": "Murder and provocation",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz004",
+    "caseID": "case001",
+    "question": "What did the Supreme Court infer from the roughly three hours between Nanavati leaving home and the shooting?",
+    "options": [
+      "The interval proved that Ahuja had provoked him again",
+      "The interval gave sufficient time to regain self-control",
+      "The interval automatically established culpable homicide",
+      "The interval was irrelevant to the provocation issue"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court treated the interval, together with the intervening conduct, as showing time to regain self-control; it held the provocation exception unavailable.",
+    "topic": "Murder and provocation",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz005",
+    "caseID": "case001",
+    "question": "Who bears the burden of establishing circumstances that bring a case within a general exception under Evidence Act section 105?",
+    "options": [
+      "The accused, while the prosecution retains its burden to prove the offence",
+      "The prosecution alone, including disproving every exception beyond doubt",
+      "The trial judge",
+      "The jury after returning its verdict"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The Supreme Court discussed section 105 as placing the burden of bringing the case within an exception on the accused. It also made clear that the prosecution’s burden to prove the ingredients of the offence remains.",
+    "topic": "Evidence and general exceptions",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz006",
+    "caseID": "case001",
+    "question": "What happened after the Nanavati trial jury returned a not-guilty verdict?",
+    "options": [
+      "The jury verdict became final without review",
+      "The Sessions Judge referred the case to the High Court under section 307 of the 1898 Code of Criminal Procedure",
+      "The case was sent to the Supreme Court without a High Court decision",
+      "The High Court entered a conviction before considering the evidence"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The judgment recounts that the Sessions Judge made a reference under section 307 of the Code of Criminal Procedure, 1898; the Bombay High Court then considered the matter and convicted Nanavati.",
+    "topic": "Criminal procedure",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz007",
+    "caseID": "case001",
+    "question": "What was the Supreme Court’s final disposition in K. M. Nanavati v. State of Maharashtra?",
+    "options": [
+      "It allowed the appeal and acquitted Nanavati",
+      "It reduced the conviction to section 304 Part II",
+      "It dismissed the appeal and upheld the section 302 conviction and life sentence",
+      "It ordered a new jury trial"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The judgment’s concluding order states that the section 302 conviction and life sentence were correct and that the appeal stood dismissed.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz008",
+    "caseID": "case001",
+    "question": "Which statement best captures the provocation test discussed by the Court?",
+    "options": [
+      "Any provocation is sufficient, even after self-control returns",
+      "The fatal act must occur during the continuing loss of self-control caused by the provocation",
+      "Only physical injury can amount to provocation under Indian law",
+      "A prior intention to kill is required to use Exception 1"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The judgment describes a sudden and temporary loss of self-control and requires the fatal act to occur while that state continues, before passion cools and reason regains control.",
+    "topic": "Murder and provocation",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz009",
+    "caseID": "case002",
+    "question": "What three-stage approach did the Supreme Court recommend when classifying a homicide?",
+    "options": [
+      "Determine causation, decide whether section 299 culpable homicide is made out, then test section 300 and its exceptions",
+      "Start with punishment, then determine motive, then consider causation",
+      "Decide whether the accused intended death, then ignore sections 299 and 300",
+      "Apply section 302 first, then consider whether any injury occurred"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "Rayavarapu Punnayya sets out the sequence: causal connection to death; whether the act is culpable homicide under section 299; and whether it falls within section 300 or an exception.",
+    "topic": "Culpable homicide and murder",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz010",
+    "caseID": "case002",
+    "question": "How did the Court distinguish “likely to cause death” in IPC section 299 from “sufficient in the ordinary course of nature to cause death” in section 300, clause Thirdly?",
+    "options": [
+      "They describe the same degree of probability",
+      "“Likely” means probable; section 300’s phrase requires a higher degree, where death is the most probable result in the ordinary course",
+      "Section 299 uses the higher threshold",
+      "Neither phrase concerns probability of death"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court called the distinction fine but real: “likely” conveys probable, while section 300, clause Thirdly requires the higher ordinary-course sufficiency threshold.",
+    "topic": "Culpable homicide and murder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz011",
+    "caseID": "case002",
+    "question": "For section 300, clause Thirdly, which combination did the Court identify as central?",
+    "options": [
+      "An intention to cause death and a prior plan",
+      "Intentional infliction of the particular bodily injury and objective sufficiency to cause death in the ordinary course",
+      "A weapon being used and an injury to a vital part",
+      "A confession and proof of motive"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court asked whether the bodily injury was intentionally inflicted and whether that injury was sufficient to cause death in the ordinary course of nature.",
+    "topic": "Murder under section 300",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz012",
+    "caseID": "case002",
+    "question": "Under the Court’s explanation of section 300, clause Thirdly, must an intention to cause death always be proved?",
+    "options": [
+      "Yes, in every case",
+      "No; if the injury was intentionally inflicted and is objectively sufficient in the ordinary course of nature, intention to cause death is not essential to this clause",
+      "Only when the victim dies immediately",
+      "Only if the injury is not serious"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court held that the clause can apply without proof of an intention to cause death, provided the intentional bodily injury and ordinary-course sufficiency elements are established.",
+    "topic": "Murder under section 300",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz013",
+    "caseID": "case002",
+    "question": "Can multiple intentionally inflicted injuries be considered together under section 300, clause Thirdly?",
+    "options": [
+      "No; each injury must independently be sufficient to cause death",
+      "Yes; the injuries may cumulatively be sufficient in the ordinary course, even if none is sufficient individually",
+      "Only if every injury is to a vital organ",
+      "Only when the accused intended death"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court held that “bodily injury” includes its plural and that multiple intentionally caused injuries can cumulatively meet the sufficiency requirement.",
+    "topic": "Murder under section 300",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz014",
+    "caseID": "case002",
+    "question": "What cause of death did the medical evidence accepted by the Supreme Court establish in Rayavarapu Punnayya?",
+    "options": [
+      "A single injury to the head",
+      "Shock and haemorrhage due to multiple injuries",
+      "An unrelated illness",
+      "The passage of time alone"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court relied on the autopsy doctor’s evidence that death resulted from shock and haemorrhage due to multiple injuries.",
+    "topic": "Evidence and causation",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz015",
+    "caseID": "case002",
+    "question": "What did the Supreme Court do with the surviving respondent’s conviction in Rayavarapu Punnayya?",
+    "options": [
+      "It restored the section 302 murder conviction after setting aside the High Court’s section 304 Part II reduction",
+      "It affirmed only a section 304 Part II conviction",
+      "It acquitted the surviving respondent",
+      "It ordered the trial court to decide the section 300 test again"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The Supreme Court allowed the State’s appeal and restored the section 302 conviction for the surviving respondent; the appeal against the other respondent had abated on his death.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz016",
+    "caseID": "case003",
+    "question": "According to Trimbak v. State of Madhya Pradesh, which of these is NOT something the prosecution must prove for an offence under section 411 IPC?",
+    "options": [
+      "That the stolen property was in the possession of the accused",
+      "That some person other than the accused had possession of the property before the accused got it",
+      "That the accused knew the property was stolen",
+      "That the accused personally committed the theft"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The Court listed three things: possession by the accused, prior possession by someone else, and the accused's knowledge that the property was stolen. Section 411 punishes receiving stolen property, so the accused need not be the thief.",
+    "topic": "Receiving stolen property",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz017",
+    "caseID": "case003",
+    "question": "Why did the recovery of the ornaments from the field not prove that Trimbak possessed them?",
+    "options": [
+      "The field was open and accessible to all, so someone else could have placed them there",
+      "The ornaments were never identified by the complainant",
+      "The recovery was made without a search warrant",
+      "The field belonged to the complainant"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The field was open and accessible to all and did not belong to the appellant. Recovery was consistent with someone else having placed the articles there, so it was not conclusive proof of possession.",
+    "topic": "Receiving stolen property",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz018",
+    "caseID": "case003",
+    "question": "How must an appellate court approach an appeal against an acquittal, according to Trimbak?",
+    "options": [
+      "As if it were an appeal by a convicted accused",
+      "Treat the acquittal as reinforcing the presumption of innocence, with a heavy onus on the prosecution to show the order is manifestly erroneous",
+      "Presume the trial court was wrong unless the accused proves otherwise",
+      "Reconsider only questions of law, never the evidence"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court said the presumption of innocence is reinforced by an acquittal and a heavy onus rests on the prosecution to prove the order manifestly erroneous; the High Court had wrongly treated it like an appeal against conviction.",
+    "topic": "Appeal against acquittal",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz019",
+    "caseID": "case003",
+    "question": "Could the accused's knowledge that the ornaments were stolen be inferred merely because he lived in the complainant's village?",
+    "options": [
+      "Yes, residence in the same village is enough",
+      "Yes, if he gave no explanation",
+      "No, that bare fact could not legitimately establish his knowledge",
+      "Only if the State's counsel supported the inference"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The Court held that knowledge could not legitimately be concluded from the bare fact that he lived in the complainant's village; even the State's counsel did not support that inference.",
+    "topic": "Receiving stolen property",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz020",
+    "caseID": "case003",
+    "question": "What was the outcome in Trimbak v. State of Madhya Pradesh?",
+    "options": [
+      "The conviction under section 411 IPC was upheld",
+      "The case was sent back for retrial",
+      "The appellant was convicted of dacoity",
+      "The appeal was allowed and the magistrate's acquittal restored"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The Supreme Court allowed the appeal, set aside the High Court's judgment and restored the magistrate's order acquitting the appellant.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz021",
+    "caseID": "case004",
+    "question": "Which two ingredients of theft under section 378 IPC did the Court in K. N. Mehra treat as essential and distinct?",
+    "options": [
+      "Absence of consent and dishonest intention at the time of moving the property",
+      "Use of force and permanent deprivation",
+      "Breaking into premises and concealment",
+      "Value of the property and its removal from India"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "Absence of consent and dishonest intention at the time the property is moved are the essential, distinct ingredients of theft under section 378 IPC.",
+    "topic": "Theft",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz022",
+    "caseID": "case004",
+    "question": "How does theft under the Indian Penal Code differ from larceny in English law, according to K. N. Mehra?",
+    "options": [
+      "The Code requires an intention to deprive the owner permanently",
+      "Under the Code, a temporary retention or temporarily keeping the owner out of property can amount to wrongful gain or loss",
+      "The Code does not require dishonest intention",
+      "The Code applies only to property worth more than a fixed amount"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "Wrongful gain or loss under sections 23 and 24 IPC need not be permanent; a temporary retention or temporary keeping out is enough, unlike larceny in English law.",
+    "topic": "Theft",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz023",
+    "caseID": "case004",
+    "question": "Under section 23 IPC as explained in K. N. Mehra, wrongful gain and wrongful loss include:",
+    "options": [
+      "Only the permanent transfer of ownership",
+      "Only losses that can be measured in money",
+      "Wrongful retention, and wrongfully keeping a person out of property",
+      "Only gains made by deception"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "Section 23 provides that wrongful gain and loss include wrongful retention and wrongfully keeping a person out of property.",
+    "topic": "Dishonest intention",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz024",
+    "caseID": "case004",
+    "question": "What did the appellant in K. N. Mehra do?",
+    "options": [
+      "Sold Air Force fuel privately",
+      "Damaged an aircraft during training",
+      "Refused to return a borrowed vehicle",
+      "As a cadet, took off without authorisation in a Harvard aircraft and landed in Pakistan"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "A cadet at the Indian Air Force Academy, Jodhpur, took off without authorisation in a Harvard aircraft with a discharged cadet and landed in Pakistan.",
+    "topic": "Facts",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz025",
+    "caseID": "case004",
+    "question": "What did the Supreme Court do with the appellant's conviction and sentence in K. N. Mehra?",
+    "options": [
+      "Maintained the conviction under section 379 IPC but reduced imprisonment to the period already undergone",
+      "Set aside the conviction",
+      "Increased the sentence",
+      "Ordered a fresh trial"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The conviction under section 379 IPC was maintained, imprisonment was reduced to the period already undergone, and the fine and default sentence stood.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz026",
+    "caseID": "case005",
+    "question": "According to Dr. Vimla v. Delhi Administration, what two elements does 'defraud' involve?",
+    "options": [
+      "Deceit, and injury to the person deceived (which an advantage to the deceiver can satisfy)",
+      "Signature and witness",
+      "Economic loss and intention to cause death",
+      "Concealment and delay"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The Court said defraud involves deceit and injury to the person deceived; an advantage to the deceiver satisfies the second element even without a corresponding loss.",
+    "topic": "Forgery",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz027",
+    "caseID": "case005",
+    "question": "Must the 'injury' needed for fraud be economic loss?",
+    "options": [
+      "Yes, only financial loss counts",
+      "No, it includes harm to body, mind, reputation or the like",
+      "Only if the document is a valuable security",
+      "Only if the victim is a company"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The injury is something other than economic loss and includes any harm caused to a person in body, mind, reputation or the like.",
+    "topic": "Forgery",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz028",
+    "caseID": "case005",
+    "question": "Why was Dr. Vimla held not guilty of forgery?",
+    "options": [
+      "The documents were never signed",
+      "She had the daughter's written permission",
+      "The deceit secured her no advantage and caused the insurer no injury, and the claims were true",
+      "The insurer did not file a complaint"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "She signed in her daughter's name, but the claims were true claims; the deceit secured no advantage and caused no injury, so she did not act 'fraudulently'.",
+    "topic": "Forgery",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz029",
+    "caseID": "case005",
+    "question": "Which sections of the IPC define 'dishonestly' and 'fraudulently', which the Court said have different meanings?",
+    "options": [
+      "Sections 463 and 464",
+      "Sections 467 and 468",
+      "Sections 23 and 44",
+      "Sections 24 and 25"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "'Dishonestly' is defined in section 24 and 'fraudulently' in section 25 IPC; the Court stressed they have different meanings.",
+    "topic": "Dishonestly and fraudulently",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz030",
+    "caseID": "case005",
+    "question": "In whose name did Dr. Vimla buy the car and sign the insurance documents?",
+    "options": [
+      "Her six-month-old daughter",
+      "Her husband",
+      "A car dealer",
+      "Her employer"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "She bought the car with her own money in the name of her six-month-old daughter and signed the insurance papers in the daughter's name.",
+    "topic": "Facts",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz031",
+    "caseID": "case006",
+    "question": "According to Tuka Ram v. State of Maharashtra, on whom does the onus lie to prove each ingredient of an offence?",
+    "options": [
+      "On the accused, once a prima facie case is made",
+      "Always on the prosecution, and it never shifts",
+      "On whichever party the court chooses",
+      "On the victim"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The onus is always on the prosecution to prove each ingredient of the offence affirmatively, and that onus never shifts.",
+    "topic": "Burden of proof",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz032",
+    "caseID": "case006",
+    "question": "Under clause Thirdly of section 375 IPC as it stood when Tuka Ram was decided, when was consent vitiated?",
+    "options": [
+      "Whenever the woman submitted passively",
+      "Whenever the accused was a police officer",
+      "When consent was obtained by putting the woman in fear of death or of hurt",
+      "When the act took place at night"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "Clause Thirdly applied where consent was obtained by putting the woman in fear of death or hurt, so a finding of fear had to be a finding of fear of death or hurt.",
+    "topic": "Consent",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz033",
+    "caseID": "case006",
+    "question": "What standard did the Court apply to circumstantial evidence used to prove an ingredient of the offence?",
+    "options": [
+      "It must make guilt more likely than not",
+      "It is enough if it raises suspicion",
+      "It must be corroborated by a confession",
+      "It must lead to no reasonable inference other than guilt"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "Circumstantial evidence used to prove an ingredient must lead to no reasonable inference other than that of guilt.",
+    "topic": "Circumstantial evidence",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz034",
+    "caseID": "case006",
+    "question": "Which court had acquitted the appellants before the High Court convicted them?",
+    "options": [
+      "The Sessions Judge",
+      "The Supreme Court",
+      "A Magistrate's court",
+      "A Special Court"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The Sessions Judge acquitted the appellants; the High Court reversed that and convicted them.",
+    "topic": "Procedural history",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz035",
+    "caseID": "case006",
+    "question": "What was the result of the appeal in Tuka Ram?",
+    "options": [
+      "The convictions were upheld",
+      "The appeal was allowed and both appellants' convictions and sentences were set aside",
+      "Only the sentences were reduced",
+      "The case was remitted for retrial"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Supreme Court allowed the appeal, reversed the High Court and set aside the convictions and sentences of both appellants.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz036",
+    "caseID": "case007",
+    "question": "What is the ultimate test for outraging the modesty of a woman, according to Rupan Deol Bajaj v. K. P. S. Gill?",
+    "options": [
+      "Whether the woman suffered physical injury",
+      "Whether the act could be perceived as capable of shocking the sense of decency of a woman",
+      "Whether there were independent witnesses",
+      "Whether the accused admitted the act"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The ultimate test is whether the offender's act could be perceived as capable of shocking a woman's sense of decency; intention or knowledge may be inferred from the circumstances.",
+    "topic": "Outraging modesty",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz037",
+    "caseID": "case007",
+    "question": "At the stage of quashing an FIR, may the High Court reject the allegations because they seem improbable?",
+    "options": [
+      "Yes, the court must test the probability of every allegation",
+      "Yes, if the accused holds a senior office",
+      "No; the allegations are taken at face value unless they are so absurd and inherently improbable that no prudent person could proceed on them",
+      "No; an FIR can never be quashed"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "Following Bhajan Lal, the court takes the allegations at face value and cannot inquire into their reliability, except where they are absurd and inherently improbable.",
+    "topic": "Quashing of FIR",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz038",
+    "caseID": "case007",
+    "question": "Did section 95 IPC (acts causing slight harm) protect the accused in Rupan Deol Bajaj?",
+    "options": [
+      "Yes, because the physical harm was slight",
+      "Yes, because no one complained at the party",
+      "Only for the offence under section 509",
+      "No, it did not apply to the conduct alleged"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The Court held section 95 did not apply; whether harm is slight depends on the nature of the act, the position of the parties and the intention or knowledge, not merely on physical harm.",
+    "topic": "Section 95 IPC",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz039",
+    "caseID": "case007",
+    "question": "Which earlier Supreme Court decision setting out categories for quashing an FIR did the Court follow?",
+    "options": [
+      "State of Haryana v. Bhajan Lal",
+      "K. M. Nanavati v. State of Maharashtra",
+      "Arnesh Kumar v. State of Bihar",
+      "Sharad Birdhichand Sarda v. State of Maharashtra"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The Court applied the categories laid down in State of Haryana v. Bhajan Lal for quashing under section 482 CrPC or Article 226.",
+    "topic": "Quashing of FIR",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz040",
+    "caseID": "case007",
+    "question": "What should a Magistrate do when accepting a police closure report over the complainant's objections?",
+    "options": [
+      "Accept it without hearing the complainant",
+      "Record reasons for overruling the objections",
+      "Send the case to the High Court",
+      "Order the complainant to pay costs"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "Where the complainant objects and the court overrules the objections and accepts the closure report, it should record reasons.",
+    "topic": "Closure report",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz041",
+    "caseID": "case008",
+    "question": "According to State of Punjab v. Gurmit Singh, is corroboration of the prosecutrix's testimony required as a rule of law?",
+    "options": [
+      "Yes, always",
+      "Yes, unless the accused confesses",
+      "No; it is a guidance of prudence, and a conviction can rest on her testimony alone if it inspires confidence",
+      "No, but only if a medical report supports it"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "Corroboration is not a requirement of law but a guidance of prudence; if her testimony inspires confidence the court may convict on it alone.",
+    "topic": "Testimony of prosecutrix",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz042",
+    "caseID": "case008",
+    "question": "How did the Court describe the evidential position of a victim of sexual assault?",
+    "options": [
+      "As an accomplice whose evidence needs corroboration",
+      "As a hostile witness",
+      "As an expert witness",
+      "Not an accomplice; her evidence stands almost at par with that of an injured witness"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "A victim is not an accomplice, and her evidence stands almost at par with that of an injured witness.",
+    "topic": "Testimony of prosecutrix",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz043",
+    "caseID": "case008",
+    "question": "How should delay in lodging an FIR in a sexual offence case be assessed, according to Gurmit Singh?",
+    "options": [
+      "In light of the possible reluctance to approach the police because of the victim's reputation and family honour",
+      "As fatal to the prosecution in every case",
+      "As irrelevant",
+      "As proof of a false case"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "Delay may be due to reluctance to go to the police because of the victim's reputation and family honour, and must be assessed in that light.",
+    "topic": "Delay in FIR",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz044",
+    "caseID": "case008",
+    "question": "Which provision requires rape trials to be held in camera, as emphasised in Gurmit Singh?",
+    "options": [
+      "Section 482 CrPC",
+      "Section 327(2) and (3) CrPC",
+      "Section 311 CrPC",
+      "Section 41A CrPC"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court stressed that under section 327(2) and (3) CrPC trials of rape must be held in camera, and courts should avoid disclosing the prosecutrix's name.",
+    "topic": "In camera trial",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz045",
+    "caseID": "case008",
+    "question": "What did the Supreme Court do in State of Punjab v. Gurmit Singh?",
+    "options": [
+      "Confirmed the acquittal",
+      "Ordered a retrial before another court",
+      "Set aside the acquittal and convicted all three respondents, including under section 376 IPC",
+      "Awarded compensation instead of a sentence"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The Court set aside the acquittal and convicted all three respondents under sections 363, 366, 368 and 376 IPC, with five years' rigorous imprisonment under section 376.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz046",
+    "caseID": "case009",
+    "question": "According to Sushil Kumar Sharma v. Union of India, does the mere possibility that a provision may be abused make it unconstitutional?",
+    "options": [
+      "Yes, any possibility of abuse invalidates it",
+      "Yes, if many complaints are false",
+      "Only if the provision is a penal provision",
+      "No; abuse makes the particular action vulnerable, not the section"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "Mere possibility of abuse does not invalidate an otherwise valid provision; abuse makes the 'action', not the 'section', vulnerable.",
+    "topic": "Constitutional validity",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz047",
+    "caseID": "case009",
+    "question": "Who did the Court say must remedy the misuse of a valid penal provision such as section 498A IPC?",
+    "options": [
+      "The legislature, by amending, modifying or repealing it",
+      "The police, by refusing to register complaints",
+      "The Supreme Court, by rewriting the provision",
+      "The complainant's family"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "Courts interpret the law and cannot legislate; if a provision is misused, it is for the legislature to amend, modify or repeal it, while courts and agencies guard against misuse in individual cases.",
+    "topic": "Constitutional validity",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz048",
+    "caseID": "case009",
+    "question": "Under which Article of the Constitution was the writ petition in Sushil Kumar Sharma filed?",
+    "options": [
+      "Article 226",
+      "Article 32",
+      "Article 21",
+      "Article 136"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The petition was filed under Article 32 of the Constitution of India.",
+    "topic": "Procedure",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz049",
+    "caseID": "case009",
+    "question": "Which provision did the petitioner ask the Court to declare unconstitutional?",
+    "options": [
+      "Section 304B IPC",
+      "Section 41 CrPC",
+      "Section 498A IPC",
+      "Section 125 CrPC"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The petition sought a declaration that section 498A IPC was unconstitutional, or guidelines to prevent its misuse.",
+    "topic": "Constitutional validity",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz050",
+    "caseID": "case009",
+    "question": "How did the Supreme Court dispose of the petition in Sushil Kumar Sharma?",
+    "options": [
+      "It struck down section 498A IPC",
+      "It ordered a CBI investigation",
+      "It framed binding guidelines on arrest",
+      "It found no substance in the challenge, rejected the request for a CBI investigation and disposed of the petition"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The Court found no substance in the plea that section 498A lacked legal or constitutional foundation, rejected the CBI investigation prayer and disposed of the writ petition.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz051",
+    "caseID": "case010",
+    "question": "Which Supreme Court decision's conditions for circumstantial evidence did the Delhi High Court apply in Mohd. Mustaq?",
+    "options": [
+      "Sharad Birdhichand Sarda v. State of Maharashtra",
+      "State of Haryana v. Bhajan Lal",
+      "Arnesh Kumar v. State of Bihar",
+      "Parbatbhai Aahir v. State of Gujarat"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The Court followed Sharad Birdhichand Sarda v. State of Maharashtra on the conditions that circumstantial evidence must satisfy.",
+    "topic": "Circumstantial evidence",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz052",
+    "caseID": "case010",
+    "question": "What must the circumstances in a circumstantial-evidence case establish, according to Mohd. Mustaq?",
+    "options": [
+      "A strong suspicion against the accused",
+      "A chain so complete that, in all human probability, the crime was committed by the accused and no one else",
+      "That the accused had a motive",
+      "That the accused was present near the scene"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The circumstances, taken cumulatively, must form a chain so complete that there is no escape from the conclusion that the accused and no one else committed the crime.",
+    "topic": "Circumstantial evidence",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz053",
+    "caseID": "case010",
+    "question": "Why was the appellant in Mohd. Mustaq acquitted?",
+    "options": [
+      "He proved an alibi",
+      "The victim's husband withdrew his complaint",
+      "The identification was unreliable and the circumstantial evidence incomplete, so he got the benefit of doubt",
+      "The trial was held without a lawyer"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The High Court found the husband's identification unreliable and the chain of circumstances incomplete, and gave the appellant the benefit of doubt.",
+    "topic": "Identification of accused",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz054",
+    "caseID": "case010",
+    "question": "Does proof beyond reasonable doubt require meticulous perfection, according to the judgment?",
+    "options": [
+      "Yes, every fact must be proved with certainty",
+      "Yes, in murder cases",
+      "Only where there is no eyewitness",
+      "No"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The Court noted that proof beyond reasonable doubt does not require meticulous perfection, though the chain of circumstances must still be complete.",
+    "topic": "Standard of proof",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz055",
+    "caseID": "case010",
+    "question": "Whose possible involvement did the prosecution's evidence fail to exclude in Mohd. Mustaq?",
+    "options": [
+      "The proclaimed offender Habibullah",
+      "The victim's husband",
+      "The landlord of the building",
+      "A police officer"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "One issue was whether the circumstantial evidence excluded the involvement of another person, namely the proclaimed offender Habibullah.",
+    "topic": "Circumstantial evidence",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz056",
+    "caseID": "case011",
+    "question": "According to Arnesh Kumar v. State of Bihar, may police arrest a person for an offence punishable with up to seven years merely because it is cognizable and non-bailable?",
+    "options": [
+      "Yes, arrest is automatic in such offences",
+      "No; the officer must have reason to believe the offence was committed and be satisfied, for recorded reasons, that arrest is necessary under section 41(1)(b)(ii) CrPC",
+      "Yes, if the complainant insists",
+      "No; arrest is never allowed for such offences"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "Arrest without warrant for such offences requires reason to believe and satisfaction that arrest is necessary for a purpose in section 41(1)(b)(ii), with reasons recorded in writing.",
+    "topic": "Arrest",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz057",
+    "caseID": "case011",
+    "question": "When arrest is not required, what must the police issue under the Arnesh Kumar directions?",
+    "options": [
+      "An arrest warrant",
+      "A charge sheet",
+      "A notice of appearance under section 41A CrPC",
+      "A proclamation"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "Where arrest is not required, section 41A requires a notice of appearance; a person who complies is not to be arrested unless arrest is necessary for recorded reasons.",
+    "topic": "Arrest",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz058",
+    "caseID": "case011",
+    "question": "What must a Magistrate do before authorising detention under section 167 CrPC, according to Arnesh Kumar?",
+    "options": [
+      "Authorise detention whenever the police ask",
+      "Hear the complainant first",
+      "Grant bail in every case",
+      "Be satisfied on the material furnished that the conditions for arrest under section 41 are met, and record that satisfaction"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The Magistrate must be satisfied, on the facts, reasons and materials furnished by the police, that the section 41 conditions are met, and must record that satisfaction.",
+    "topic": "Detention",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz059",
+    "caseID": "case011",
+    "question": "Do the police also have to record reasons for NOT arresting a person, under Arnesh Kumar?",
+    "options": [
+      "Yes",
+      "No, only for arresting",
+      "Only if the Magistrate asks",
+      "Only in dowry cases"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The judgment notes that reasons must be recorded for not arresting as well as for arresting.",
+    "topic": "Arrest",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz060",
+    "caseID": "case011",
+    "question": "What happened to the appellant's bail in Arnesh Kumar?",
+    "options": [
+      "It was cancelled",
+      "The provisional bail granted earlier was made absolute",
+      "He was ordered to surrender",
+      "Bail was refused but the trial was stayed"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Supreme Court allowed the appeal and made absolute its earlier order granting provisional bail, and issued directions for compliance nationwide.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz061",
+    "caseID": "case012",
+    "question": "When asked to quash non-compoundable offences on the basis of a settlement, what key question did the Madras High Court ask in Ekambaram?",
+    "options": [
+      "Whether the offence is purely individual in nature or one against society with overriding public interest",
+      "Whether the accused has a prior record",
+      "Whether the police have filed a charge sheet",
+      "Whether the complainant is a relative"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "Following Parbatbhai Aahir and Dhruv Gurjar, the court asks whether the crime is purely individual in nature or a crime against society with overriding public interest.",
+    "topic": "Quashing on compromise",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz062",
+    "caseID": "case012",
+    "question": "Can offences against society with overriding public interest be quashed because the parties have settled?",
+    "options": [
+      "Yes, a settlement always ends the case",
+      "No, they cannot be quashed even if settled",
+      "Only if costs are paid",
+      "Only by the Magistrate"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "Offences against society with overriding public interest cannot be quashed even if the parties settle.",
+    "topic": "Quashing on compromise",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz063",
+    "caseID": "case012",
+    "question": "On what condition did the High Court quash the FIR against the petitioner in Ekambaram?",
+    "options": [
+      "That he leave the State",
+      "That he apologise in writing",
+      "That he pay costs of Rs. 5,000 to the Tamil Nadu State Legal Services Authority",
+      "That he perform community service"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The FIR was quashed subject to the petitioner paying costs of Rs. 5,000 to the credit of the Tamil Nadu State Legal Services Authority.",
+    "topic": "Judgment and outcome",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz064",
+    "caseID": "case012",
+    "question": "Which Supreme Court decision on quashing non-compoundable offences on compromise did the High Court rely on in Ekambaram?",
+    "options": [
+      "State of Haryana v. Bhajan Lal",
+      "Arnesh Kumar v. State of Bihar",
+      "Sushil Kumar Sharma v. Union of India",
+      "Parbatbhai Aahir v. State of Gujarat"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The order relied on Parbatbhai Aahir v. State of Gujarat (printed as 'Parbathbhai Aahir') and State of Madhya Pradesh v. Dhruv Gurjar.",
+    "topic": "Quashing on compromise",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz065",
+    "caseID": "case012",
+    "question": "What was the petitioner in Ekambaram accused of?",
+    "options": [
+      "Assaulting the de facto complainant with an iron rod during a family dispute",
+      "Theft of jewellery",
+      "Cheating in a property sale",
+      "Dowry harassment"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "The prosecution case was that the petitioner, the de facto complainant's father-in-law, assaulted the complainant with an iron rod during a family dispute.",
+    "topic": "Facts",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz066",
+    "caseID": "case013",
+    "question": "What does section 311 CrPC empower a criminal court to do, as explained in Selvi @ Saroja?",
+    "options": [
+      "Transfer a case to another court",
+      "Summon, recall or re-examine any witness at any stage if the evidence is essential to a just decision",
+      "Quash an FIR",
+      "Grant anticipatory bail"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "Section 311 CrPC empowers a court to summon, recall or re-examine any witness at any stage if the evidence is essential to the just decision of the case.",
+    "topic": "Recall of witness",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "quiz067",
+    "caseID": "case013",
+    "question": "Does delay in applying for recall bar the court's power under section 311 CrPC?",
+    "options": [
+      "Yes, any delay is fatal",
+      "Yes, after the trial has run for more than a year",
+      "No; delay is relevant but not an absolute bar if the evidence is relevant and necessary",
+      "No; delay is entirely irrelevant"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "The power cannot be denied merely because the application is late if the evidence is relevant and necessary; delay is relevant but not an absolute bar.",
+    "topic": "Recall of witness",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz068",
+    "caseID": "case013",
+    "question": "According to the judgment, may section 311 CrPC be used merely to fill gaps in the prosecution case?",
+    "options": [
+      "Yes, that is its main purpose",
+      "Yes, but only for the defence",
+      "Only with the accused's consent",
+      "No; it cannot be exercised casually or merely to fill lacunae"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "The power is wide and aimed at discovering the truth, but cannot be exercised casually or merely to fill lacunae in the prosecution case.",
+    "topic": "Recall of witness",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "quiz069",
+    "caseID": "case013",
+    "question": "When will the High Court interfere under section 528 BNSS with an order allowing recall, according to Selvi @ Saroja?",
+    "options": [
+      "Only where the order is patently without jurisdiction, manifestly perverse or demonstrably results in a miscarriage of justice",
+      "Whenever the petitioner disagrees with it",
+      "Whenever the trial is old",
+      "Whenever a confession is involved"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "Interference is justified only where the order is patently without jurisdiction, manifestly perverse or demonstrably results in a miscarriage of justice.",
+    "topic": "Inherent powers",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "quiz070",
+    "caseID": "case013",
+    "question": "What did the High Court decide about the admissibility of the confession portion under section 27 of the Evidence Act?",
+    "options": [
+      "It held the portion inadmissible",
+      "It left admissibility and evidentiary value open for the trial court to decide",
+      "It held the portion admissible",
+      "It ordered a fresh investigation"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "The Court left all contentions on admissibility, evidentiary value and section 27 open to be decided by the trial court, uninfluenced by its observations.",
+    "topic": "Admissibility of evidence",
+    "difficulty": "Medium"
+  }
+]
