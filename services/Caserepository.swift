@@ -20,7 +20,10 @@ enum CaseRepository {
 
     /// Checks each question so new (hand-written or AI-generated) questions can't enter the
     /// library with a dangling case reference, an unusable answer index, or blank hint/citation text.
-    static func validate(_ questions: [QuizQuestion], caseIDs: Set<String>) throws {
+    ///
+    /// `nonisolated` so AI generators (which run off the main actor) can validate their own
+    /// output before returning it.
+    nonisolated static func validate(_ questions: [QuizQuestion], caseIDs: Set<String>) throws {
         for question in questions {
             guard caseIDs.contains(question.caseID) else {
                 throw RepositoryError.invalidRecord("Quiz ‘\(question.id)’ refers to missing case ‘\(question.caseID)’. ")
