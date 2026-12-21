@@ -7,7 +7,7 @@ import Foundation
 /// machine; how/where that server is run is intentionally out of scope here.
 /// A gitignored `Config.local.json` (placed anywhere under
 /// `com.srmist.casewise/`) can override the port without touching source.
-enum AIConfig {
+nonisolated enum AIConfig {
     static let defaultDevBaseURL = "http://localhost:8000/v1"
 
     /// Production AI endpoint. Intentionally unset until a real deployment
