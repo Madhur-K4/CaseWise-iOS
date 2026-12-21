@@ -73,6 +73,28 @@ nonisolated struct StatuteReference: Hashable, Sendable {
         ]
         return known.first { lowered.hasPrefix($0.0) }?.1 ?? act
     }
+
+    /// Which generation of criminal law this Act belongs to, when it's one of the Acts the
+    /// 2023 recodification replaced or introduced. `nil` for Acts outside that transition
+    /// (e.g. the Constitution), so old and new codes are never conflated when testing on it.
+    nonisolated var era: StatuteEra? {
+        let lowered = act.lowercased()
+        if lowered.contains("nyaya sanhita") || lowered.contains("nagarik suraksha sanhita") || lowered.contains("sakshya") {
+            return .postBNS
+        }
+        if lowered.contains("penal code") || lowered.contains("criminal procedure") || lowered.contains("evidence act") {
+            return .preBNS
+        }
+        return nil
+    }
+}
+
+/// Distinguishes the pre-2023 criminal codes from the Bharatiya Nyaya Sanhita-era codes that
+/// replaced them, so a question or comparison never conflates "the law as it reads today" with
+/// "the law as it applied when the case was decided".
+nonisolated enum StatuteEra: String, Sendable {
+    case preBNS = "IPC / CrPC / Evidence Act era"
+    case postBNS = "BNS / BNSS / BSA era"
 }
 
 extension LegalCase {
