@@ -43,6 +43,37 @@ struct CaseCatalogueTests {
         #expect(questions.allSatisfy { $0.options.indices.contains($0.correctAnswerIndex) })
     }
 
+    private func makeQuestion(_ fields: [String: any Sendable] = [:]) throws -> QuizQuestion {
+        var record: [String: any Sendable] = [
+            "id": "q1", "caseID": "case001", "question": "Q?",
+            "options": ["A", "B"], "correctAnswerIndex": 0, "explanation": "Because.",
+        ]
+        record.merge(fields) { _, new in new }
+        return try JSONDecoder().decode(QuizQuestion.self, from: JSONSerialization.data(withJSONObject: record))
+    }
+
+    @Test("Quiz questions without a hint or citation still decode and validate")
+    func quizQuestionLegacyFieldsOptional() throws {
+        let question = try makeQuestion()
+        #expect(question.hint == nil && question.citation == nil)
+        try CaseRepository.validate([question], caseIDs: ["case001"])
+    }
+
+    @Test("A quiz question can carry a hint and a citation into the source judgment")
+    func quizQuestionHintAndCitation() throws {
+        let question = try makeQuestion(["hint": "Think about intent.", "citation": "Para 12 of the judgment."])
+        #expect(question.hint == "Think about intent.")
+        #expect(question.citation == "Para 12 of the judgment.")
+        try CaseRepository.validate([question], caseIDs: ["case001"])
+    }
+
+    @Test("Validation rejects blank hint/citation text and dangling case references",
+          arguments: [["hint": " "], ["citation": ""], ["caseID": "missing-case"]] as [[String: any Sendable]])
+    func quizQuestionValidationRejects(_ fields: [String: any Sendable]) throws {
+        let question = try makeQuestion(fields)
+        #expect(throws: RepositoryError.self) { try CaseRepository.validate([question], caseIDs: ["case001"]) }
+    }
+
     @Test("Records written before the new fields still decode")
     func legacyRecordDecodes() throws {
         let item = try makeCase([:])

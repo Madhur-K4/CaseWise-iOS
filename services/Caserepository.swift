@@ -14,6 +14,13 @@ enum CaseRepository {
         let questions: [QuizQuestion] = try decode("Quizzes", from: bundle)
         try validateUniqueIDs(questions.map(\.id), collection: "quiz questions")
         let caseIDs = Set(try loadCases(from: bundle).map(\.id))
+        try validate(questions, caseIDs: caseIDs)
+        return questions
+    }
+
+    /// Checks each question so new (hand-written or AI-generated) questions can't enter the
+    /// library with a dangling case reference, an unusable answer index, or blank hint/citation text.
+    static func validate(_ questions: [QuizQuestion], caseIDs: Set<String>) throws {
         for question in questions {
             guard caseIDs.contains(question.caseID) else {
                 throw RepositoryError.invalidRecord("Quiz ‘\(question.id)’ refers to missing case ‘\(question.caseID)’. ")
@@ -23,8 +30,12 @@ enum CaseRepository {
                   question.correctAnswerIndex < question.options.count else {
                 throw RepositoryError.invalidRecord("Quiz ‘\(question.id)’ has an invalid answer index or no options.")
             }
+            for (field, value) in [("hint", question.hint), ("citation", question.citation)] {
+                if let value, value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    throw RepositoryError.invalidRecord("Quiz ‘\(question.id)’ has an empty \(field); omit the field instead of sending blank text.")
+                }
+            }
         }
-        return questions
     }
 
     static func loadCase(id: String, from bundle: Bundle = .main) throws -> LegalCase? {

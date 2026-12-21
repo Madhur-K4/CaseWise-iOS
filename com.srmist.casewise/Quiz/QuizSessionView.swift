@@ -109,9 +109,9 @@ struct QuizSessionView: View {
                         }
                     }
 
-                    if casesByID[question.caseID] != nil {
+                    if question.hint != nil || casesByID[question.caseID] != nil {
                         Button { showHint = true } label: {
-                            Label("Show case hint", systemImage: "lightbulb")
+                            Label(question.hint != nil ? "Show hint" : "Show case hint", systemImage: "lightbulb")
                                 .font(.subheadline.weight(.medium))
                                 .foregroundStyle(QuizPalette.ink)
                         }
@@ -177,8 +177,11 @@ struct QuizSessionView: View {
         let legalCase = current.flatMap { casesByID[$0.caseID] }
         return ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Case hint").font(.title3.weight(.bold))
-                if let legalCase {
+                Text("Hint").font(.title3.weight(.bold))
+                if let hint = current?.hint {
+                    Text(hint).font(.subheadline).lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if let legalCase {
                     Text(legalCase.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                     Text(legalCase.summary ?? legalCase.facts).font(.subheadline)
                         .fixedSize(horizontal: false, vertical: true)
@@ -304,6 +307,12 @@ struct QuizResultsView: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 12))
+
+            if let citation = question.citation {
+                Label(citation, systemImage: "quote.opening")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
