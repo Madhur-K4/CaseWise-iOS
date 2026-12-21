@@ -9,13 +9,12 @@ struct CaseSyllabusSection: View {
     var body: some View {
         if store.syllabus != nil {
             let locations = store.topicLocations(forCase: legalCase.id)
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Your syllabus").font(.callout.weight(.bold))
                     Spacer()
                     Button(locations.isEmpty ? "Map to syllabus topic" : "Edit") { isReviewing = true }
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(SyllabusTheme.accent)
+                        .buttonStyle(TextLinkButtonStyle())
                 }
                 if locations.isEmpty {
                     Text("No topic in your syllabus covers this case. You can add one by hand.")
@@ -29,7 +28,7 @@ struct CaseSyllabusSection: View {
                                 Text(location.path).font(.footnote).foregroundStyle(.primary)
                                     .multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                             }
                             .contentShape(.rect)
                         }
@@ -41,9 +40,9 @@ struct CaseSyllabusSection: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(15)
-            .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.blue.opacity(0.10), lineWidth: 1))
+            .padding(16)
+            .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).stroke(CaseWisePalette.accent.opacity(0.10), lineWidth: 1))
             .sheet(isPresented: $isReviewing) {
                 CaseTopicMappingSheet(legalCase: legalCase)
             }
@@ -77,7 +76,7 @@ struct CaseTopicMappingSheet: View {
                     } header: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(group.subjectTitle)
-                            if let unit = group.unitTitle { Text(unit).font(.caption2) }
+                            if let unit = group.unitTitle { Text(unit).font(.caption) }
                         }
                     }
                 }
@@ -99,14 +98,14 @@ struct CaseTopicMappingSheet: View {
             HStack(spacing: 12) {
                 Image(systemName: isMapped ? "checkmark.square.fill" : "square")
                     .font(.title3)
-                    .foregroundStyle(isMapped ? CaseWisePalette.ink : Color.gray.opacity(0.5))
+                    .foregroundStyle(isMapped ? CaseWisePalette.accent : Color.secondary)
                 Text(location.topic.title).foregroundStyle(.primary).multilineTextAlignment(.leading)
                 Spacer(minLength: 4)
                 if isSuggested && !isMapped {
                     Text("Suggested")
-                        .font(.caption2.weight(.semibold))
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(SyllabusTheme.accent)
-                        .padding(.horizontal, 7).padding(.vertical, 3)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(SyllabusTheme.accent.opacity(0.12), in: Capsule())
                 }
             }

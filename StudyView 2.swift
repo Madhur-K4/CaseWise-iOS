@@ -9,6 +9,7 @@ struct StudySubjectItem: Identifiable, Hashable {
 }
 
 struct StudyView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var progress: ProgressStore
     @State private var subjects: [StudySubjectItem] = []
     @State private var cases: [LegalCase] = []
@@ -21,8 +22,8 @@ struct StudyView: View {
         ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 20) {
                     HStack(spacing: 12) {
-                        Button { navigateToStudyPlanner = true } label: { quickCard("Study Planner", icon: "brain.head.profile") }
-                        Button { navigateToCriticalQuiz = true } label: { quickCard("Critical Thinking Quiz", icon: "lightbulb") }
+                        Button { navigateToStudyPlanner = true } label: { quickCard("Study Planner", icon: "brain.head.profile", colors: SubjectArtwork.colors(for: .criminalProcedure)) }
+                        Button { navigateToCriticalQuiz = true } label: { quickCard("Critical Thinking Quiz", icon: "lightbulb", colors: SubjectArtwork.colors(for: .penalCode)) }
                     }
                     .buttonStyle(.plain)
                     .fixedSize(horizontal: false, vertical: true)
@@ -30,7 +31,7 @@ struct StudyView: View {
                         Text("Your Subjects").font(.title3.bold()).foregroundStyle(CaseWisePalette.ink)
                         if let errorMessage { Text(errorMessage).font(.footnote).foregroundStyle(.secondary) }
                         else if subjects.isEmpty { Text("No subjects in the bundled case library.").font(.footnote).foregroundStyle(.secondary) }
-                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                        LazyVGrid(columns: typeSize.cardColumns, spacing: 12) {
                             ForEach(subjects) { subject in
                                 NavigationLink { TopicDetailView(topicName: subject.title) } label: { subjectTile(subject) }
                                     .buttonStyle(.plain)
@@ -41,22 +42,22 @@ struct StudyView: View {
                         Text("Continue Learning").font(.title3.bold()).foregroundStyle(CaseWisePalette.ink)
                         if let nextCase {
                             NavigationLink { CaseDetailView(legalCase: nextCase) } label: {
-                                HStack(spacing: 14) {
-                                    Image(systemName: "doc.text").font(.title3).foregroundStyle(CaseWisePalette.ink).frame(width: 48, height: 48).background(CaseWisePalette.chip).clipShape(RoundedRectangle(cornerRadius: 12))
+                                HStack(spacing: 12) {
+                                    Image(systemName: "doc.text").font(.title3).foregroundStyle(CaseWisePalette.accent).scaledFrame(width: 48, height: 48).background(CaseWisePalette.accent.opacity(0.12)).clipShape(RoundedRectangle(cornerRadius: 12))
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text("NEXT CASE").font(.caption2.weight(.bold)).tracking(0.8).foregroundStyle(.secondary)
+                                        Text("Next Case").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                                         Text(nextCase.title).font(.subheadline.weight(.bold)).foregroundStyle(CaseWisePalette.ink).lineLimit(2)
-                                        Text(nextCase.displayCategory).font(.caption2).foregroundStyle(.secondary)
+                                        Text(nextCase.displayCategory).font(.caption).foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                     Image(systemName: "chevron.right").foregroundStyle(.secondary)
-                                }.padding(14).background(CaseWisePalette.card.opacity(0.7), in: .rect(cornerRadius: 20, style: .continuous))
+                                }.padding(16).background(CaseWisePalette.card.opacity(0.7), in: .rect(cornerRadius: 20, style: .continuous))
                             }.buttonStyle(.plain)
                         } else if errorMessage == nil {
                             Text(cases.isEmpty ? "No case content is available." : "You have completed all bundled cases.").font(.footnote).foregroundStyle(.secondary)
                         }
                     }
-                }.padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 24)
+                }.padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 24)
         }
         .scrollIndicators(.hidden)
         .background(CaseWisePalette.background)
@@ -68,10 +69,13 @@ struct StudyView: View {
     }
 
     private func subjectTile(_ subject: StudySubjectItem) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Image(systemName: subject.symbol)
-                .font(.title3)
-                .foregroundStyle(CaseWisePalette.accent)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.white)
+                .scaledFrame(width: 36, height: 36)
+                .background((LegalSubject(rawValue: subject.title)?.tileColor ?? CaseWisePalette.tileSlate).gradient,
+                            in: .rect(cornerRadius: 10, style: .continuous))
             Text(subject.title)
                 .font(.headline)
                 .foregroundStyle(CaseWisePalette.ink)
@@ -79,7 +83,7 @@ struct StudyView: View {
                 .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
             ProgressView(value: Double(subject.readCount), total: Double(max(subject.caseCount, 1)))
-                .tint(CaseWisePalette.ink)
+                .tint(CaseWisePalette.accent)
             Text("\(subject.readCount) of \(subject.caseCount) cases read")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -89,15 +93,15 @@ struct StudyView: View {
         .background(CaseWisePalette.card, in: .rect(cornerRadius: 20, style: .continuous))
     }
 
-    private func quickCard(_ title: String, icon: String) -> some View {
+    private func quickCard(_ title: String, icon: String, colors: [Color]) -> some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 12) {
-                Image(systemName: icon).font(.title3).foregroundStyle(CaseWisePalette.ink)
-                Text(title).font(.subheadline.weight(.bold)).foregroundStyle(CaseWisePalette.ink).multilineTextAlignment(.leading)
+                Image(systemName: icon).font(.title3).foregroundStyle(.white)
+                Text(title).font(.subheadline.weight(.bold)).foregroundStyle(.white).multilineTextAlignment(.leading)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.secondary)
-        }.padding(16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(CaseWisePalette.chip.opacity(0.8), in: .rect(cornerRadius: 20, style: .continuous))
+            Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.white.opacity(0.75))
+        }.padding(16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: .rect(cornerRadius: 20, style: .continuous))
     }
 
     private func loadStudyContent() {

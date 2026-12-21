@@ -32,13 +32,21 @@ struct AppRootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.3), value: showsWelcome)
+        .tint(CaseWisePalette.accent)
         // Widget taps arrive as casewise://case/<caseID>.
         .onOpenURL { url in
             deepLinkRouter.handle(url, knownCases: [dailyCase.todayCase].compactMap { $0 })
         }
         // The tab bar pushes linked cases onto Home; the welcome screen has no tabs, so cover it.
         .fullScreenCover(item: welcomeLinkedCase) { legalCase in
-            NavigationStack { CaseStudyView(legalCase: legalCase) }
+            NavigationStack {
+                CaseStudyView(legalCase: legalCase)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close", systemImage: "xmark") { deepLinkRouter.presentedCase = nil }
+                        }
+                    }
+            }
                 .environmentObject(progressStore)
         }
         .alert("Case Unavailable", isPresented: linkFailureShown) {

@@ -17,21 +17,6 @@ struct CaseStudyView: View {
         ZStack {
             CaseWisePalette.background.ignoresSafeArea()
             VStack(spacing: 0) {
-                HStack {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left").font(.body.weight(.medium))
-                            .foregroundStyle(CaseWisePalette.accent)
-                            .frame(width: 38, height: 38).background(Color.primary.opacity(0.04), in: Circle())
-                    }
-                    Spacer()
-                    Text("Case Study").font(.headline.weight(.bold))
-                    Spacer()
-                    Button { progress.toggleBookmark(for: legalCase.id) } label: {
-                        Image(systemName: progress.isBookmarked(legalCase.id) ? "bookmark.fill" : "bookmark")
-                            .foregroundStyle(progress.isBookmarked(legalCase.id) ? Color.blue : Color.primary)
-                    }
-                }.padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 10)
-
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 20) {
                         CaseHeader(legalCase: legalCase)
@@ -45,15 +30,24 @@ struct CaseStudyView: View {
                         CaseSourceReferencesCard(legalCase: legalCase)
 
                         endOfStudyCard
-                    }.padding(.horizontal, 20).padding(.bottom, 20)
+                    }.padding(.horizontal, 16).padding(.bottom, 20)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 bottomBar
-                    .padding(.horizontal, 20).padding(.vertical, 10)
+                    .padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Case Study")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { progress.toggleBookmark(for: legalCase.id) } label: {
+                    Image(systemName: progress.isBookmarked(legalCase.id) ? "bookmark.fill" : "bookmark")
+                }
+                .accessibilityLabel(progress.isBookmarked(legalCase.id) ? "Remove bookmark" : "Bookmark case")
+            }
+        }
         .task {
             do { questions = try CaseRepository.loadQuizQuestions().filter { $0.caseID == legalCase.id } }
             catch { questions = [] }
@@ -80,7 +74,7 @@ struct CaseStudyView: View {
 extension CaseStudyView {
     /// Shown after the last section: marks the end of reading and offers the quiz.
     @ViewBuilder var endOfStudyCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Label(quizFinished ? "Case study and quiz complete" : "End of case study",
                   systemImage: quizFinished ? "checkmark.seal.fill" : "flag.checkered")
                 .font(.subheadline.weight(.bold))
@@ -94,14 +88,14 @@ extension CaseStudyView {
                 Button { finishReading(askFirst: false) } label: {
                     Label(quizFinished ? "Retake Quiz" : "Take the Quiz", systemImage: "questionmark.circle")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                        .padding(.horizontal, 16).frame(height: 40)
+                        .padding(.horizontal, 16).frame(minHeight: 44)
                         .background(CaseWisePalette.primaryFill, in: Capsule())
                 }
             }
         }
-        .padding(15)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 15))
+        .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 20))
         .onAppear {
             reachedEnd = true
             promptForQuizIfNeeded()
@@ -112,15 +106,15 @@ extension CaseStudyView {
         if guidedPlan && quizFinished {
             Button { dismiss() } label: {
                 Label("Today's plan complete · Back to plan", systemImage: "checkmark")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(height: 48)
+                    .font(.headline).foregroundStyle(.white)
+                    .frame(maxWidth: .infinity).frame(minHeight: 50)
                     .background(Color(red: 0.15, green: 0.65, blue: 0.55), in: Capsule())
             }
         } else {
             Button { finishReading(askFirst: true) } label: {
                 Text(questions.isEmpty ? (progress.isCompleted(legalCase.id) ? "Marked as Read" : "Mark as Read") : "Finish Case Study")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(height: 48).background(CaseWisePalette.primaryFill, in: Capsule())
+                    .font(.headline).foregroundStyle(.white)
+                    .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.primaryFill, in: Capsule())
             }
         }
     }

@@ -14,7 +14,7 @@ struct ContentView: View {
               VStack(spacing: 0) {
                 Spacer(minLength: 35)
 
-                VStack(spacing: 10) {
+                VStack(spacing: 12) {
                     BuildingIconShape()
                         .stroke(Color.gray.opacity(0.4), lineWidth: 1.5)
                         .frame(width: 30, height: 26)
@@ -24,20 +24,20 @@ struct ContentView: View {
                         .tracking(2)
                     Text("Learn law through real cases")
                         .font(.subheadline)
-                        .foregroundStyle(Color(red: 0.45, green: 0.52, blue: 0.55))
+                        .foregroundStyle(CaseWisePalette.metaText)
                 }
 
                 Spacer(minLength: 20)
 
                 BuildingIconShape()
-                    .stroke(CaseWisePalette.ink,
+                    .stroke(CaseWisePalette.accent,
                             style: StrokeStyle(lineWidth: 5.5, lineCap: .round, lineJoin: .round))
                     .frame(width: 245, height: 275)
                     .padding(.vertical, 8)
 
                 Spacer(minLength: 20)
 
-                VStack(spacing: 14) {
+                VStack(spacing: 12) {
                     Button {
                         noticeMessage = "Apple sign-in is not configured in this offline MVP. Continue offline to use local learning content."
                         showProviderNotice = true
@@ -45,15 +45,15 @@ struct ContentView: View {
                         Label("Continue with Apple", systemImage: "apple.logo")
                             .font(.headline)
                             .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity).frame(height: 52)
-                            .background(CaseWisePalette.primaryFill, in: RoundedRectangle(cornerRadius: 20))
+                            .frame(maxWidth: .infinity).frame(minHeight: 50)
+                            .background(CaseWisePalette.primaryFill, in: Capsule())
                     }
 
                     Button {
                         noticeMessage = "Google sign-in is not configured in this offline MVP. Continue offline to use local learning content."
                         showProviderNotice = true
                     } label: {
-                        HStack(spacing: 9) {
+                        HStack(spacing: 8) {
                             Text("G")
                                 .font(.title3.weight(.bold))
                                 .foregroundStyle(AngularGradient(colors: [.blue, .green, .yellow, .red, .blue], center: .center))
@@ -61,9 +61,9 @@ struct ContentView: View {
                                 .font(.headline)
                                 .foregroundStyle(CaseWisePalette.ink)
                         }
-                        .frame(maxWidth: .infinity).frame(height: 52)
-                        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
-                        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.primary.opacity(0.06), lineWidth: 1))
+                        .frame(maxWidth: .infinity).frame(minHeight: 50)
+                        .background(CaseWisePalette.card, in: Capsule())
+                        .overlay(Capsule().stroke(Color.primary.opacity(0.06), lineWidth: 1))
                     }
 
                     VStack(spacing: 4) {
@@ -81,19 +81,21 @@ struct ContentView: View {
                         }
                     }
                     .font(.caption)
-                    .foregroundStyle(Color(red: 0.55, green: 0.66, blue: 0.73))
+                    .foregroundStyle(CaseWisePalette.metaText)
                     .multilineTextAlignment(.center)
-                    .padding(.top, 6)
+                    .padding(.top, 8)
 
-                    Button("Continue offline") {
+                    Button {
                         // Returning users who signed out go straight back in; first-time users sign up.
                         if syllabusStore.needsOnboarding { navigateToDashboard = true } else { isSignedOut = false }
+                    } label: {
+                        Text("Continue offline").frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
                     }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color(light: Color(red: 0.15, green: 0.35, blue: 0.55), dark: Color(red: 0.60, green: 0.78, blue: 0.95)))
+                        .foregroundStyle(CaseWisePalette.accent)
                         .padding(.top, 2)
                 }
-                .padding(.horizontal, 24)
+                .padding(.horizontal, 16)
                 .padding(.bottom, 20)
 
                 Spacer(minLength: 18)

@@ -97,6 +97,7 @@ struct CaseAnalysisView: View {
     @State private var selectedIndex = 0
     @State private var isExpanded = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var steps: [CaseAnalysisStep] { CaseAnalysisStep.steps(for: legalCase, framework: framework) }
     private var step: CaseAnalysisStep { steps[min(selectedIndex, steps.count - 1)] }
@@ -131,22 +132,25 @@ struct CaseAnalysisView: View {
             ForEach(Array(steps.enumerated()), id: \.element.id) { index, item in
                 if index > 0 {
                     Capsule()
-                        .fill(index <= selectedIndex ? CaseWisePalette.ink : Color.primary.opacity(0.12))
+                        .fill(index <= selectedIndex ? CaseWisePalette.accent : Color.primary.opacity(0.12))
                         .frame(height: 2)
                 }
                 Button { select(index) } label: {
-                    VStack(spacing: 6) {
+                    VStack(spacing: 8) {
                         Text(item.letter)
                             .font(.headline)
                             .foregroundStyle(index == selectedIndex ? .white : CaseWisePalette.ink)
-                            .frame(width: 40, height: 40)
+                            .scaledFrame(width: 44, height: 44, maxScale: 1.4)
                             .background(index == selectedIndex ? CaseWisePalette.primaryFill : CaseWisePalette.card, in: .circle)
                             .overlay(Circle().strokeBorder(Color.primary.opacity(index == selectedIndex ? 0 : 0.12)))
-                        Text(item.title)
-                            .font(.caption2.weight(index == selectedIndex ? .semibold : .regular))
-                            .foregroundStyle(index == selectedIndex ? CaseWisePalette.ink : .secondary)
-                            .lineLimit(1)
-                            .fixedSize()
+                        // At accessibility sizes four titles can't fit; the card below names the step.
+                        if !typeSize.isAccessibilitySize {
+                            Text(item.title)
+                                .font(.caption.weight(index == selectedIndex ? .semibold : .regular))
+                                .foregroundStyle(index == selectedIndex ? CaseWisePalette.ink : .secondary)
+                                .lineLimit(1)
+                                .fixedSize()
+                        }
                     }
                 }
                 .buttonStyle(.plain)
@@ -159,14 +163,14 @@ struct CaseAnalysisView: View {
     // MARK: Step card
 
     private var stepCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
                 Image(systemName: step.symbol)
                     .font(.headline)
                     .foregroundStyle(CaseWisePalette.accent)
-                    .frame(width: 36, height: 36)
+                    .scaledFrame(width: 36, height: 36)
                     .background(CaseWisePalette.accent.opacity(0.12), in: .rect(cornerRadius: 10, style: .continuous))
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(step.title).font(.headline)
                     Text(step.subtitle).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -192,9 +196,9 @@ struct CaseAnalysisView: View {
             }
             .font(.subheadline.weight(.semibold))
             .buttonStyle(.borderless)
-            .tint(CaseWisePalette.ink)
+            .tint(CaseWisePalette.accent)
         }
-        .padding(18)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(CaseWisePalette.card, in: .rect(cornerRadius: 20, style: .continuous))
     }
@@ -202,7 +206,7 @@ struct CaseAnalysisView: View {
     @ViewBuilder private var stepBody: some View {
         switch step.body {
         case .points(let points):
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 12) {
                 ForEach(Array(visible(points).enumerated()), id: \.offset) { index, point in
                     numberedPoint(index + 1, point)
                 }
@@ -211,7 +215,7 @@ struct CaseAnalysisView: View {
         case .prose(let text):
             proseBody(text)
         case .statutes(let note, let references):
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 if let note { proseBody(note) }
                 statuteGroups(references)
             }
@@ -248,14 +252,14 @@ struct CaseAnalysisView: View {
         let acts = references.map(\.shortAct).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
         return VStack(alignment: .leading, spacing: 12) {
             ForEach(acts, id: \.self) { act in
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 8) {
                     Text(act).font(.subheadline.weight(.semibold))
-                    FlowLayout(spacing: 6) {
+                    FlowLayout(spacing: 8) {
                         ForEach(grouped[act]?.compactMap(\.provision) ?? [], id: \.self) { provision in
                             Text(provision)
                                 .font(.footnote)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 4)
                                 .background(CaseWisePalette.chip, in: .capsule)
                         }
                     }
@@ -273,14 +277,12 @@ struct CaseAnalysisView: View {
             Button(isExpanded ? "Show less" : "Show \(hiddenCount) more") {
                 withAnimation(.snappy) { isExpanded.toggle() }
             }
-            .font(.subheadline.weight(.medium))
-            .buttonStyle(.borderless)
-            .tint(CaseWisePalette.accent)
+            .buttonStyle(TextLinkButtonStyle())
         }
     }
 
     private func bullet(_ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
             Circle().fill(Color.secondary).frame(width: 5, height: 5).alignmentGuide(.firstTextBaseline) { $0.height + 1 }
             Text(text)
                 .font(.body)
@@ -291,7 +293,7 @@ struct CaseAnalysisView: View {
     }
 
     private func numberedPoint(_ number: Int, _ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("\(number)")
                 .font(.footnote.weight(.bold).monospacedDigit())
                 .foregroundStyle(CaseWisePalette.accent)

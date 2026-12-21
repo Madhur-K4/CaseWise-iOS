@@ -61,63 +61,24 @@ struct PerformanceView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Top Navigation Bar
-                HStack {
-                    // Back Button -> Returns to Home Page
-                    Button(action: {
-                        dismiss()
-                        onReturnHome?()
-                    }) {
-                        Image(systemName: "chevron.left")
-                            .font(.title3.weight(.medium))
-                            .foregroundColor(CaseWisePalette.accent)
-                            .frame(width: 38, height: 38)
-                            .background(Color.primary.opacity(0.04))
-                            .clipShape(Circle())
-                    }
-                    
-                    Spacer()
-                    
-                    Text("Performance")
-                        .font(.headline.weight(.bold))
-                        .foregroundColor(CaseWisePalette.ink)
-                    
-                    Spacer()
-                    
-                    // Native iOS Share Sheet Trigger
-                    ShareLink(
-                        item: performanceReportText,
-                        subject: Text("Casewise Performance Report"),
-                        message: Text(performanceReportText)
-                    ) {
-                        Image(systemName: "square.and.arrow.up")
-                            .font(.title3.weight(.medium))
-                            .foregroundColor(CaseWisePalette.ink)
-                            .frame(width: 38, height: 38)
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 20)
-                
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 28) {
+                    VStack(alignment: .leading, spacing: 32) {
                         
                         // Score Ring & Result Metric Box
-                        HStack(spacing: 20) {
+                        AdaptiveRow(spacing: 20) {
                             ZStack {
                                 Circle()
                                     .stroke(Color.gray.opacity(0.18), lineWidth: 10)
-                                    .frame(width: 104, height: 104)
+                                    .scaledFrame(width: 104, height: 104)
                                 
                                 Circle()
                                     .trim(from: 0, to: CGFloat(scorePercentage) / 100.0)
                                     .stroke(
-                                        Color(red: 0.15, green: 0.65, blue: 0.55),
+                                        CaseWisePalette.accent,
                                         style: StrokeStyle(lineWidth: 10, lineCap: .round)
                                     )
                                     .rotationEffect(.degrees(-90))
-                                    .frame(width: 104, height: 104)
+                                    .scaledFrame(width: 104, height: 104)
                                 
                                 VStack(spacing: 2) {
                                     Text(attempts.isEmpty ? "—" : "\(scorePercentage)%")
@@ -125,58 +86,56 @@ struct PerformanceView: View {
                                         .foregroundColor(CaseWisePalette.ink)
                                     
                                     Text(attempts.isEmpty ? "No score" : "Average")
-                                        .font(.caption2.weight(.medium))
-                                        .foregroundColor(Color.gray.opacity(0.7))
+                                        .font(.caption.weight(.medium))
+                                        .foregroundColor(Color.secondary)
                                 }
                             }
                             
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("YOUR RESULT")
-                                    .font(.caption2.weight(.bold))
-                                    .foregroundColor(Color.gray.opacity(0.8))
-                                    .tracking(1.2)
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Your Result")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundColor(Color.secondary)
                                 
                                 Text(attempts.isEmpty ? "No quiz results yet" : "\(attempts.count) completed sessions")
                                     .font(.title3.weight(.bold))
-                                    .foregroundColor(Color(red: 0.15, green: 0.65, blue: 0.45))
+                                    .foregroundColor(CaseWisePalette.accent)
                                 
                                 Text(attempts.isEmpty ? "Complete an offline quiz to see your results here." : "\(correctCount) of \(totalQuestions) answers correct across your saved quiz history.")
                                     .font(.footnote)
-                                    .foregroundColor(Color.gray.opacity(0.75))
-                                    .lineSpacing(2)
+                                    .foregroundColor(Color.secondary)
+                                    
                             }
                         }
                         .padding(.top, 8)
                         
                         // Recommended Review Section
-                        VStack(alignment: .leading, spacing: 14) {
-                            Text("RECENT QUIZ HISTORY")
-                                .font(.caption2.weight(.bold))
-                                .foregroundColor(Color.gray.opacity(0.8))
-                                .tracking(1.2)
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Recent Quiz History")
+                                .font(.headline)
+                                .foregroundColor(CaseWisePalette.ink)
                             
                             if reviewItems.isEmpty {
                                 Text("Completed quiz attempts will appear here.")
-                                    .font(.subheadline).foregroundColor(Color.gray.opacity(0.75))
+                                    .font(.subheadline).foregroundColor(Color.secondary)
                                     .frame(maxWidth: .infinity, alignment: .leading).padding(16)
-                                    .background(CaseWisePalette.card).cornerRadius(18)
+                                    .background(CaseWisePalette.card).cornerRadius(20)
                             } else {
                             VStack(spacing: 0) {
                                 ForEach(Array(reviewItems.enumerated()), id: \.element.id) { index, item in
-                                    HStack(spacing: 14) {
+                                    HStack(spacing: 12) {
                                         Image(systemName: "chart.bar.fill")
                                             .font(.footnote.weight(.bold))
-                                            .foregroundColor(Color(red: 0.15, green: 0.65, blue: 0.55))
-                                            .frame(width: 32, height: 32)
-                                            .background(CaseWisePalette.greenChipFill, in: Circle())
-                                        VStack(alignment: .leading, spacing: 3) {
+                                            .foregroundColor(CaseWisePalette.accent)
+                                            .scaledFrame(width: 32, height: 32)
+                                            .background(CaseWisePalette.accent.opacity(0.12), in: Circle())
+                                        VStack(alignment: .leading, spacing: 4) {
                                             Text(item.title).font(.subheadline.weight(.bold)).foregroundColor(CaseWisePalette.ink)
-                                            Text(item.subtitle).font(.caption.weight(.medium)).foregroundColor(Color.gray.opacity(0.65))
+                                            Text(item.subtitle).font(.caption.weight(.medium)).foregroundColor(Color.secondary)
                                         }
                                         Spacer(minLength: 0)
                                     }
                                     .padding(.horizontal, 16)
-                                    .padding(.vertical, 14)
+                                    .padding(.vertical, 16)
                                     
                                     if index < reviewItems.count - 1 {
                                         Divider()
@@ -185,35 +144,45 @@ struct PerformanceView: View {
                                 }
                             }
                             .background(CaseWisePalette.card)
-                            .cornerRadius(18)
+                            .cornerRadius(20)
                             .shadow(color: Color.black.opacity(0.02), radius: 6, x: 0, y: 3)
                             }
                         }
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 16)
                     .padding(.bottom, 24)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
-                // Bottom Button
+                // Only when opened from a quiz; otherwise the navigation bar's Back button is enough.
+                if let onReturnHome {
                 Button(action: {
                     dismiss()
-                    onReturnHome?()
+                    onReturnHome()
                 }) {
-                    Text(onReturnHome == nil ? "Back to My Learning" : "Return to Quiz")
-                        .font(.callout.weight(.semibold))
+                    Text("Return to Quiz")
+                        .font(.headline)
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 52)
+                        .frame(minHeight: 50)
                         .background(CaseWisePalette.primaryFill)
                         .cornerRadius(26)
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 12)
+                }
             }
         }
-        .navigationBarHidden(true)
+        .navigationTitle("Performance")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: performanceReportText,
+                          subject: Text("CaseWise Performance Report"),
+                          message: Text(performanceReportText))
+            }
+        }
         .task {
             caseTitles = Dictionary(uniqueKeysWithValues: ((try? CaseRepository.loadCases()) ?? []).map { ($0.id, $0.title) })
         }

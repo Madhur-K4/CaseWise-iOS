@@ -20,40 +20,40 @@ struct TopicDetailView: View {
         ZStack {
             CaseWisePalette.background.ignoresSafeArea()
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 16) {
 
-                    VStack(alignment: .leading, spacing: 7) {
+                    VStack(alignment: .leading, spacing: 8) {
                         Text(topicName).font(.title.weight(.bold)).foregroundStyle(.primary)
                         Text("Cases and questions linked to the bundled \(topicName) content.")
-                            .font(.subheadline).foregroundStyle(.secondary).lineSpacing(3)
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
 
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 12) {
                         HStack {
-                            Image(systemName: "doc.text.fill").foregroundStyle(.primary)
+                            Image(systemName: "doc.text.fill").foregroundStyle(CaseWisePalette.accent)
                             Text("\(topicCases.count) bundled cases").font(.footnote.weight(.semibold))
                             Spacer()
-                            Text("\(completedCount)/\(topicCases.count) read").font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+                            Text("\(completedCount)/\(topicCases.count) read").font(.caption.weight(.medium)).foregroundStyle(.secondary)
                         }
                         GeometryReader { proxy in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(Color.gray.opacity(0.2)).frame(height: 5)
-                                Capsule().fill(CaseWisePalette.primaryFill).frame(width: proxy.size.width * (topicCases.isEmpty ? 0 : CGFloat(completedCount) / CGFloat(topicCases.count)), height: 5)
+                                Capsule().fill(CaseWisePalette.accent).frame(width: proxy.size.width * (topicCases.isEmpty ? 0 : CGFloat(completedCount) / CGFloat(topicCases.count)), height: 5)
                             }
                         }.frame(height: 5)
-                    }.padding(15).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 15))
+                    }.padding(16).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
 
                     HStack {
                         Text("Cases in this topic").font(.headline.weight(.bold))
                         Spacer()
                         NavigationLink { CaseListView(initialTopic: topicName) } label: {
-                            Text("All cases").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                            Text("All cases")
                         }
+                        .buttonStyle(TextLinkButtonStyle())
                         NavigationLink { SubjectWiseQuizSelectionView(initialTopic: topicName) } label: {
                             HStack(spacing: 4) { Text("Practice"); Image(systemName: "chevron.right") }
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(CaseWisePalette.accent)
                         }
+                        .buttonStyle(TextLinkButtonStyle())
                     }
 
                     if let errorMessage {
@@ -66,8 +66,8 @@ struct TopicDetailView: View {
                                 HStack(spacing: 12) {
                                     Image(systemName: progress.isCompleted(item.id) ? "checkmark.circle.fill" : "doc.text")
                                         .font(.title2)
-                                        .foregroundStyle(progress.isCompleted(item.id) ? Color.green : CaseWisePalette.ink)
-                                    VStack(alignment: .leading, spacing: 5) {
+                                        .foregroundStyle(progress.isCompleted(item.id) ? Color.green : CaseWisePalette.accent)
+                                    VStack(alignment: .leading, spacing: 4) {
                                         Text(item.title).font(.subheadline.weight(.bold)).foregroundStyle(.primary)
                                             .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                                         Text("\(String(item.year)) · \(item.displayCategory)").font(.caption).foregroundStyle(.secondary)
@@ -76,7 +76,7 @@ struct TopicDetailView: View {
                                     Spacer(minLength: 0)
                                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                                 }
-                                .padding(15).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16))
+                                .padding(16).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                             }.buttonStyle(.plain)
                         }
                         if topicCases.count > previewCount {
@@ -89,7 +89,7 @@ struct TopicDetailView: View {
                             .tint(CaseWisePalette.accent)
                         }
                     }
-                }.padding(20).padding(.bottom, 24)
+                }.padding(16).padding(.bottom, 24)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }

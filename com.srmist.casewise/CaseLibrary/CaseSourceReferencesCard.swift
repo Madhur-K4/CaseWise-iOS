@@ -42,13 +42,13 @@ struct CaseSourceReferencesCard: View {
         }
         .tint(.secondary)
         .padding(16)
-        .background(CaseWisePalette.card, in: .rect(cornerRadius: 18, style: .continuous))
+        .background(CaseWisePalette.card, in: .rect(cornerRadius: 20, style: .continuous))
     }
 
     private func group(_ title: String, _ lines: [String]) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title.uppercased())
-                .font(.caption2.weight(.bold)).tracking(0.8).foregroundStyle(.secondary)
+            Text(title)
+                .font(.caption.weight(.bold)).foregroundStyle(.secondary)
             ForEach(lines, id: \.self) { line in
                 Text(line).font(.footnote)
                     .textSelection(.enabled).fixedSize(horizontal: false, vertical: true)

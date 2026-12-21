@@ -170,6 +170,7 @@ final class CaseWiseUITests: XCTestCase {
         launch()
         tab("Cases")
         assertExists(text("Top Cases"), "Cases should open on the browse shelves")
+        XCTAssertFalse(text("Case of the Day").exists, "Case of the Day belongs on Home only")
 
         tapChip("Supreme Court")
         assertExists(text("10 cases"), "Supreme Court filter count wrong")

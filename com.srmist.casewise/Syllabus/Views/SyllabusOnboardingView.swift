@@ -20,6 +20,7 @@ struct SyllabusOnboardingView: View {
     var mode: SyllabusOnboardingMode = .firstRun
     var onFinished: () -> Void = {}
 
+    @Environment(\.dismiss) private var dismiss
     @State private var document: SyllabusDocument?
     @State private var isImporterPresented = false
     @State private var isScannerPresented = false
@@ -36,9 +37,6 @@ struct SyllabusOnboardingView: View {
             SyllabusTheme.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                SyllabusHeader(title: mode == .firstRun ? "Your syllabus" : "Replace syllabus",
-                               showsBackButton: true)
-
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 20) {
                         introduction
@@ -49,7 +47,7 @@ struct SyllabusOnboardingView: View {
                         if let errorMessage { ErrorBanner(message: errorMessage) }
                         privacyNote
                     }
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, 16)
                     .padding(.bottom, 24)
                 }
                 .scrollBounceBehavior(.basedOnSize)
@@ -57,7 +55,14 @@ struct SyllabusOnboardingView: View {
                 continueButton
             }
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle(mode == .firstRun ? "Your Syllabus" : "Replace Syllabus")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            // The replacement flow is a sheet, so its first page needs its own way out.
+            if mode == .replacement {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            }
+        }
         .fileImporter(
             isPresented: $isImporterPresented,
             allowedContentTypes: SyllabusFileFormat.importableContentTypes,
@@ -76,23 +81,23 @@ struct SyllabusOnboardingView: View {
     // MARK: Sections
 
     private var introduction: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Image(systemName: "books.vertical.fill")
                 .font(.title)
                 .foregroundStyle(.white)
-                .frame(width: 52, height: 52)
-                .background(CaseWisePalette.primaryFill, in: .rect(cornerRadius: 14))
+                .scaledFrame(width: 52, height: 52)
+                .background(CaseWisePalette.primaryFill, in: .rect(cornerRadius: 20))
                 .accessibilityHidden(true)
 
             Text("Upload your syllabus")
                 .font(.title.weight(.bold))
                 .foregroundStyle(SyllabusTheme.ink)
-                .padding(.top, 6)
+                .padding(.top, 8)
 
             Text("CaseWise organises your semesters, subjects, units and topics exactly as your university lists them.")
                 .font(.subheadline)
                 .foregroundStyle(SyllabusTheme.secondaryText)
-                .lineSpacing(3)
+                
         }
         .padding(.top, 4)
     }
@@ -102,7 +107,7 @@ struct SyllabusOnboardingView: View {
             errorMessage = nil
             isImporterPresented = true
         } label: {
-            VStack(spacing: 10) {
+            VStack(spacing: 12) {
                 Image(systemName: "arrow.up.doc.fill")
                     .font(.title)
                     .foregroundStyle(SyllabusTheme.accent)
@@ -114,10 +119,10 @@ struct SyllabusOnboardingView: View {
                     .foregroundStyle(SyllabusTheme.secondaryText)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 28)
-            .background(SyllabusTheme.card, in: .rect(cornerRadius: 18))
+            .padding(.vertical, 32)
+            .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
             .overlay {
-                RoundedRectangle(cornerRadius: 18)
+                RoundedRectangle(cornerRadius: 20)
                     .strokeBorder(SyllabusTheme.accent.opacity(0.45), style: StrokeStyle(lineWidth: 1.5, dash: [7, 5]))
             }
         }
@@ -140,13 +145,13 @@ struct SyllabusOnboardingView: View {
             errorMessage = nil
             isScannerPresented = true
         } label: {
-            HStack(spacing: 14) {
+            HStack(spacing: 12) {
                 Image(systemName: "doc.viewfinder")
                     .font(.title3)
                     .foregroundStyle(SyllabusTheme.ink)
-                    .frame(width: 44, height: 44)
+                    .scaledFrame(width: 44, height: 44)
                     .background(SyllabusTheme.iconTile, in: .rect(cornerRadius: 10))
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text("Scan syllabus pages")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(SyllabusTheme.ink)
@@ -159,10 +164,10 @@ struct SyllabusOnboardingView: View {
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.gray.opacity(0.4))
+                    .foregroundStyle(Color.secondary)
             }
             .padding(12)
-            .background(SyllabusTheme.card, in: .rect(cornerRadius: 14))
+            .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
         }
         .buttonStyle(.plain)
         .disabled(isBusy || !DocumentScannerView.isSupported)
@@ -177,7 +182,7 @@ struct SyllabusOnboardingView: View {
     }
 
     private var continueButton: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 12) {
             if isBusy {
                 HStack(spacing: 8) {
                     ProgressView()
@@ -191,7 +196,7 @@ struct SyllabusOnboardingView: View {
                 .disabled(!canContinue)
                 .accessibilityHint(document == nil ? "Choose or scan your syllabus first" : "")
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 12)
     }
@@ -277,10 +282,10 @@ private struct SelectedDocumentCard: View {
             Image(systemName: document.format.systemImage)
                 .font(.title3)
                 .foregroundStyle(.red.opacity(0.8))
-                .frame(width: 38, height: 44)
+                .scaledFrame(width: 38, height: 44)
                 .background(Color.red.opacity(0.1), in: .rect(cornerRadius: 8))
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(document.fileName)
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(SyllabusTheme.ink)
@@ -297,12 +302,13 @@ private struct SelectedDocumentCard: View {
                 Image(systemName: "xmark")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(CaseWisePalette.ink.opacity(0.6))
-                    .frame(width: 32, height: 32)
+                    .scaledFrame(width: 44, height: 44)
+                    .contentShape(.rect)
             }
             .accessibilityLabel("Remove \(document.fileName)")
         }
-        .padding(14)
-        .background(SyllabusTheme.card, in: .rect(cornerRadius: 14))
+        .padding(16)
+        .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
         .accessibilityElement(children: .contain)
     }
 }
@@ -311,7 +317,7 @@ struct ErrorBanner: View {
     let message: String
 
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: 12) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(.red)
             Text(message)
@@ -320,8 +326,8 @@ struct ErrorBanner: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(14)
-        .background(Color.red.opacity(0.08), in: .rect(cornerRadius: 14))
+        .padding(16)
+        .background(Color.red.opacity(0.08), in: .rect(cornerRadius: 20))
         .accessibilityElement(children: .combine)
     }
 }

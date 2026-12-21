@@ -27,29 +27,29 @@ struct DocumentAnalysisDetailView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         Text(documentName).font(.title2.weight(.bold)).fixedSize(horizontal: false, vertical: true)
                         Text("Local text extraction and exact matches against bundled case titles, citations, and source references.")
-                            .font(.footnote).foregroundStyle(.secondary).lineSpacing(3)
+                            .font(.footnote).foregroundStyle(.secondary)
 
                         if let loadError {
                             ContentUnavailableView("Case Library Unavailable", systemImage: "exclamationmark.triangle", description: Text(loadError))
                         } else {
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("BUNDLED CASE MATCHES").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                                Text("Bundled Case Matches").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                                 if exactMatches.isEmpty {
                                     Text("No exact case-title, citation, or source-reference matches were found in the current bundled library.")
-                                        .font(.subheadline).foregroundStyle(.secondary).lineSpacing(3)
+                                        .font(.subheadline).foregroundStyle(.secondary)
                                         .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                                        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16))
+                                        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                                 } else {
                                     ForEach(exactMatches) { item in
                                         NavigationLink { CaseDetailView(legalCase: item) } label: {
                                             HStack {
-                                                VStack(alignment: .leading, spacing: 5) {
+                                                VStack(alignment: .leading, spacing: 4) {
                                                     Text(item.title).font(.subheadline.weight(.bold)).foregroundStyle(.primary)
                                                     Text("\(String(item.year)) · \(item.displayCategory)").font(.caption).foregroundStyle(.secondary)
                                                 }
                                                 Spacer()
                                                 Image(systemName: progress.isBookmarked(item.id) ? "bookmark.fill" : "chevron.right").foregroundStyle(.secondary)
-                                            }.padding(15).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 15))
+                                            }.padding(16).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                                         }.buttonStyle(.plain)
                                     }
                                 }
@@ -57,22 +57,22 @@ struct DocumentAnalysisDetailView: View {
                         }
 
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("EXTRACTED TEXT").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
-                            Text(extractedText).font(.footnote).lineSpacing(3).textSelection(.enabled)
-                                .frame(maxWidth: .infinity, alignment: .leading).padding(15)
-                                .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 15))
+                            Text("Extracted Text").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                            Text(extractedText).font(.footnote).textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(16)
+                                .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                         }
 
                         Text("This offline screen reports exact text matches only. It does not determine legal relevance or provide legal advice.")
-                            .font(.caption2).foregroundStyle(.secondary).lineSpacing(3)
-                    }.padding(.horizontal, 20).padding(.bottom, 24)
+                            .font(.caption).foregroundStyle(.secondary)
+                    }.padding(.horizontal, 16).padding(.bottom, 24)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 Button { dismiss() } label: {
-                    Text("Done").font(.callout.weight(.semibold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).frame(height: 52).background(CaseWisePalette.primaryFill, in: Capsule())
-                }.padding(.horizontal, 20).padding(.vertical, 12)
+                    Text("Done").font(.headline).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.primaryFill, in: Capsule())
+                }.padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
         .navigationTitle("Document Analysis")

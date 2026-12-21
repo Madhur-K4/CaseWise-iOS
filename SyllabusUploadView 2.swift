@@ -20,30 +20,30 @@ struct SyllabusUploadView: View {
 
                 Spacer()
                 VStack(spacing: 12) {
-                    Image(systemName: "arrow.up.doc").font(.system(size: 54, weight: .light)).foregroundStyle(.secondary)
+                    Image(systemName: "arrow.up.doc").font(.largeTitle).foregroundStyle(CaseWisePalette.accent)
                     Text("Keep your document on this device").font(.headline.weight(.bold))
                     Text("CaseWise extracts local text and checks for exact case-title or citation matches in the bundled case library. It does not send or generate legal analysis.")
-                        .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).lineSpacing(3)
+                        .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }.padding(24)
                 Spacer()
 
                 if isReading { ProgressView("Reading document…").padding(.bottom, 12) }
                 if let errorMessage {
-                    Text(errorMessage).font(.caption).foregroundStyle(.red).multilineTextAlignment(.center).padding(.horizontal, 24).padding(.bottom, 10)
+                    Text(errorMessage).font(.caption).foregroundStyle(.red).multilineTextAlignment(.center).padding(.horizontal, 16).padding(.bottom, 12)
                 }
 
                 VStack(spacing: 12) {
                     Button { showCamera = true } label: {
                         Label("Choose Document Photo", systemImage: "photo")
-                            .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                            .frame(maxWidth: .infinity).frame(height: 52).background(CaseWisePalette.primaryFill, in: Capsule())
+                            .font(.headline).foregroundStyle(.white)
+                            .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.primaryFill, in: Capsule())
                     }
                     Button { showFileImporter = true } label: {
                         Label("Choose PDF or Text File", systemImage: "folder")
-                            .font(.subheadline.weight(.semibold)).foregroundStyle(CaseWisePalette.accent)
-                            .frame(maxWidth: .infinity).frame(height: 52).background(CaseWisePalette.chip, in: Capsule())
+                            .font(.headline).foregroundStyle(CaseWisePalette.accent)
+                            .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.chip, in: Capsule())
                     }
-                }.padding(.horizontal, 24).padding(.bottom, 20)
+                }.padding(.horizontal, 16).padding(.bottom, 20)
               }
               .frame(maxWidth: .infinity)
               .padding(.vertical, 12)
@@ -116,20 +116,20 @@ struct DocumentPreviewView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(documentName).font(.title3.weight(.bold))
                         Text(documentText.isEmpty ? "No selectable text was found in this document." : documentText)
-                            .font(.subheadline).lineSpacing(3).textSelection(.enabled)
+                            .font(.subheadline).textSelection(.enabled)
                     }.frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(18).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 18))
-                        .padding(.horizontal, 20)
+                        .padding(16).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
+                        .padding(.horizontal, 16)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 Button(action: onAnalyze) {
                     Text("Check Bundled Case References")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).frame(height: 52).background(CaseWisePalette.primaryFill, in: Capsule())
+                        .font(.headline).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.primaryFill, in: Capsule())
                 }.disabled(documentText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     .opacity(documentText.isEmpty ? 0.45 : 1)
-                    .padding(.horizontal, 20).padding(.vertical, 12)
+                    .padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
         .navigationTitle("Document Preview")

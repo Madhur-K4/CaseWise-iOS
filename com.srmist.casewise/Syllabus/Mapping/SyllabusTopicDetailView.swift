@@ -17,10 +17,9 @@ struct SyllabusTopicDetailView: View {
         ZStack {
             SyllabusTheme.background.ignoresSafeArea()
             VStack(spacing: 0) {
-                SyllabusHeader(title: "Topic")
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 16) {
-                        VStack(alignment: .leading, spacing: 6) {
+                        VStack(alignment: .leading, spacing: 8) {
                             Text([location.subjectTitle, location.unitTitle].compactMap(\.self).joined(separator: " › "))
                                 .font(.caption.weight(.semibold)).foregroundStyle(SyllabusTheme.secondaryText)
                             Text(location.topic.title)
@@ -53,11 +52,12 @@ struct SyllabusTopicDetailView: View {
                             }
                         }
                     }
-                    .padding(.horizontal, 20).padding(.bottom, 24)
+                    .padding(.horizontal, 16).padding(.bottom, 24)
                 }
             }
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Topic")
+        .navigationBarTitleDisplayMode(.inline)
         .task {
             do {
                 cases = try CaseRepository.loadCases()
@@ -72,7 +72,7 @@ struct SyllabusTopicDetailView: View {
         HStack(spacing: 12) {
             Image(systemName: progress.isCompleted(item.id) ? "checkmark.circle.fill" : "doc.text")
                 .font(.title3)
-                .foregroundStyle(progress.isCompleted(item.id) ? Color.green : CaseWisePalette.ink)
+                .foregroundStyle(progress.isCompleted(item.id) ? Color.green : CaseWisePalette.accent)
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title).font(.subheadline.weight(.bold)).foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
@@ -82,8 +82,8 @@ struct SyllabusTopicDetailView: View {
             Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
         }
-        .padding(15)
-        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16))
+        .padding(16)
+        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
     }
 }
 
@@ -104,10 +104,10 @@ struct SyllabusCompletionBar: View {
                         .font(.caption.weight(.semibold)).foregroundStyle(SyllabusTheme.success)
                 }
             }
-            ProgressView(value: completion.fraction).tint(CaseWisePalette.ink)
+            ProgressView(value: completion.fraction).tint(CaseWisePalette.accent)
         }
-        .padding(14)
-        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 14))
+        .padding(16)
+        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
         .accessibilityElement(children: .combine)
     }
 }

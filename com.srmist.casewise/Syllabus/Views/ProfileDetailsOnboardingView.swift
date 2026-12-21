@@ -55,10 +55,8 @@ struct ProfileDetailsOnboardingView: View {
             SyllabusTheme.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                SyllabusHeader(title: "Your details", showsBackButton: true)
-
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 22) {
+                    VStack(alignment: .leading, spacing: 24) {
                         introduction
                         VStack(spacing: 16) {
                             field("Full name", text: $name, error: nameError, kind: .name)
@@ -66,7 +64,7 @@ struct ProfileDetailsOnboardingView: View {
                         }
                         privacyNote
                     }
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, 16)
                     .padding(.bottom, 24)
                 }
                 .scrollBounceBehavior(.basedOnSize)
@@ -74,13 +72,14 @@ struct ProfileDetailsOnboardingView: View {
 
                 Button("Continue", action: submit)
                     .buttonStyle(SyllabusPrimaryButtonStyle())
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, 16)
                     .padding(.top, 8)
                     .padding(.bottom, 16)
                     .accessibilityHint("Saves your details and continues to the syllabus upload")
             }
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Your Details")
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             // Pre-fill details from an earlier, unfinished sign-up.
             guard !didLoad else { return }
@@ -94,33 +93,32 @@ struct ProfileDetailsOnboardingView: View {
     }
 
     private var introduction: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("STEP 1 OF 2")
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Step 1 of 2")
                 .font(.caption.weight(.bold))
-                .tracking(1)
                 .foregroundStyle(SyllabusTheme.secondaryText)
             Image(systemName: "person.text.rectangle.fill")
                 .font(.title)
                 .foregroundStyle(.white)
-                .frame(width: 52, height: 52)
-                .background(CaseWisePalette.primaryFill, in: .rect(cornerRadius: 14))
+                .scaledFrame(width: 52, height: 52)
+                .background(CaseWisePalette.primaryFill, in: .rect(cornerRadius: 20))
                 .accessibilityHidden(true)
                 .padding(.top, 2)
             Text("Tell us about you")
                 .font(.title.weight(.bold))
                 .foregroundStyle(SyllabusTheme.ink)
-                .padding(.top, 6)
+                .padding(.top, 8)
             Text("Your name personalises Home and your profile. Next, you'll upload your syllabus.")
                 .font(.subheadline)
                 .foregroundStyle(SyllabusTheme.secondaryText)
-                .lineSpacing(3)
+                
         }
         .padding(.top, 4)
     }
 
     private func field(_ title: String, text: Binding<String>, error: String?, kind: Field) -> some View {
         let visibleError = showsErrors ? error : nil
-        return VStack(alignment: .leading, spacing: 6) {
+        return VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(SyllabusTheme.ink)
@@ -133,11 +131,11 @@ struct ProfileDetailsOnboardingView: View {
                 .submitLabel(kind == .name ? .next : .continue)
                 .focused($focus, equals: kind)
                 .onSubmit { kind == .name ? (focus = .email) : submit() }
-                .padding(.horizontal, 14)
-                .frame(height: 50)
-                .background(SyllabusTheme.card, in: .rect(cornerRadius: 14))
+                .padding(.horizontal, 16)
+                .frame(minHeight: 50)
+                .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
                 .overlay {
-                    RoundedRectangle(cornerRadius: 14)
+                    RoundedRectangle(cornerRadius: 20)
                         .strokeBorder(visibleError == nil ? Color.primary.opacity(0.06) : Color.red.opacity(0.7), lineWidth: 1)
                 }
                 .accessibilityLabel(title)
