@@ -129,7 +129,8 @@ struct CriticalThinkingQuizView: View {
 
     private func loadQuestions() {
         do {
-            allQuestions = try CaseRepository.loadQuizQuestions()
+            let bundled = try CaseRepository.loadQuizQuestions()
+            allQuestions = CriticalThinkingQuestionPool.studied(bundled, completedCaseIDs: progress.completedCaseIDs)
             casesByID = Dictionary(uniqueKeysWithValues: try CaseRepository.loadCases().map { ($0.id, $0) })
             if allQuestions.isEmpty { errorMessage = "There are no bundled quiz questions yet." }
             if !countChoices.contains(selectedQuestionCount) { selectedQuestionCount = countChoices.first ?? 0 }

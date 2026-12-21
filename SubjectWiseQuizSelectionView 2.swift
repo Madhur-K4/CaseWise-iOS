@@ -18,6 +18,7 @@ private struct QuizTopicGroup: Identifiable {
 }
 
 struct SubjectWiseQuizSelectionView: View {
+    @EnvironmentObject private var progress: ProgressStore
     @Environment(\.dismiss) private var dismiss
     @State private var questions: [QuizQuestion] = []
     @State private var cases: [LegalCase] = []
@@ -213,7 +214,8 @@ struct SubjectWiseQuizSelectionView: View {
     private func loadContent() {
         do {
             cases = try CaseRepository.loadCases()
-            questions = try CaseRepository.loadQuizQuestions()
+            let bundled = try CaseRepository.loadQuizQuestions()
+            questions = CriticalThinkingQuestionPool.studied(bundled, completedCaseIDs: progress.completedCaseIDs)
             if initialTopic != nil, let first = topicGroups.first {
                 selectedCaseID = first.caseID
                 questionCount = max(1, first.questions.count)
