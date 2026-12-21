@@ -64,7 +64,7 @@ struct StructuredCaseSummaryView: View {
                         Image(systemName: "chevron.left")
                             .font(.body.weight(.medium))
                             .foregroundStyle(CaseWisePalette.accent)
-                            .frame(width: 38, height: 38)
+                            .scaledFrame(width: 44, height: 44)
                             .background(Color.primary.opacity(0.04), in: Circle())
                     }
                     Spacer()
@@ -94,11 +94,11 @@ struct StructuredCaseSummaryView: View {
                         Image(systemName: "ellipsis")
                             .font(.title3.weight(.medium))
                             .foregroundStyle(CaseWisePalette.accent)
-                            .frame(width: 38, height: 38)
+                            .scaledFrame(width: 44, height: 44)
                             .background(Color.primary.opacity(0.04), in: Circle())
                     }
                 }
-                .padding(.horizontal, 20).padding(.top, 10).padding(.bottom, 14)
+                .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 16)
 
                 HStack(spacing: 4) {
                     ForEach(SummaryFramework.allCases, id: \.self) { format in
@@ -107,11 +107,11 @@ struct StructuredCaseSummaryView: View {
                         } label: {
                             Text(format.rawValue)
                                 .font(.subheadline.weight(.bold))
-                                .foregroundStyle(selectedFramework == format ? CaseWisePalette.primaryFill : Color.gray)
-                                .frame(maxWidth: .infinity).frame(height: 42)
+                                .foregroundStyle(selectedFramework == format ? CaseWisePalette.primaryFill : Color.secondary)
+                                .frame(maxWidth: .infinity).frame(minHeight: 44)
                                 .background {
                                     if selectedFramework == format {
-                                        RoundedRectangle(cornerRadius: 11).fill(CaseWisePalette.card)
+                                        RoundedRectangle(cornerRadius: 10).fill(CaseWisePalette.card)
                                     }
                                 }
                         }
@@ -119,11 +119,11 @@ struct StructuredCaseSummaryView: View {
                     }
                 }
                 .padding(4)
-                .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 14))
-                .padding(.horizontal, 20).padding(.bottom, 16)
+                .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 20))
+                .padding(.horizontal, 16).padding(.bottom, 16)
 
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 15) {
+                    VStack(alignment: .leading, spacing: 16) {
                         Text(legalCase.title)
                             .font(.title2.weight(.bold))
                             .foregroundStyle(.primary)
@@ -133,41 +133,41 @@ struct StructuredCaseSummaryView: View {
                             .foregroundStyle(.secondary)
 
                         ForEach(sections) { section in
-                            VStack(alignment: .leading, spacing: 9) {
-                                HStack(alignment: .top, spacing: 10) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                HStack(alignment: .top, spacing: 12) {
                                     Text(section.letter)
                                         .font(.subheadline.weight(.bold))
                                         .foregroundStyle(.white)
-                                        .frame(width: 28, height: 28)
+                                        .scaledFrame(width: 28, height: 28)
                                         .background(CaseWisePalette.primaryFill, in: RoundedRectangle(cornerRadius: 8))
                                     Text(section.title).font(.callout.weight(.bold))
                                     Spacer(minLength: 4)
                                     Text(section.badgeText)
-                                        .font(.caption2.weight(.medium))
+                                        .font(.caption.weight(.medium))
                                         .foregroundStyle(.secondary)
                                         .multilineTextAlignment(.trailing)
                                 }
                                 Text(section.content)
                                     .font(.footnote)
                                     .foregroundStyle(Color(red: 0.15, green: 0.15, blue: 0.15))
-                                    .lineSpacing(3)
+                                    
                                     .textSelection(.enabled)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
-                            .padding(14)
+                            .padding(16)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16))
-                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.blue.opacity(0.10), lineWidth: 1))
+                            .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
+                            .overlay(RoundedRectangle(cornerRadius: 20).stroke(CaseWisePalette.accent.opacity(0.10), lineWidth: 1))
                         }
 
                         if let sources = legalCase.sourceReferences, !sources.isEmpty {
-                            VStack(alignment: .leading, spacing: 6) {
+                            VStack(alignment: .leading, spacing: 8) {
                                 Text("Sources").font(.headline)
                                 ForEach(sources, id: \.self) { Text($0).font(.footnote).textSelection(.enabled) }
                             }
                         }
                     }
-                    .padding(.horizontal, 20).padding(.bottom, 30)
+                    .padding(.horizontal, 16).padding(.bottom, 30)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }

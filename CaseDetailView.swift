@@ -17,7 +17,7 @@ struct CaseDetailView: View {
 
                 CaseAnalysisView(legalCase: legalCase)
 
-                VStack(spacing: 10) {
+                VStack(spacing: 12) {
                     if !questionIDs.isEmpty {
                         NavigationLink {
                             QuizQuestionsView(questionIDs: questionIDs)
@@ -38,7 +38,7 @@ struct CaseDetailView: View {
                 CaseSyllabusSection(legalCase: legalCase)
                 CaseSourceReferencesCard(legalCase: legalCase)
             }
-            .padding(20)
+            .padding(16)
             .padding(.bottom, 24)
         }
         .scrollIndicators(.hidden)
@@ -77,11 +77,9 @@ struct CaseDetailView: View {
             Button(showFullSummary ? "Show less" : "Read more") {
                 withAnimation(.snappy) { showFullSummary.toggle() }
             }
-            .font(.subheadline.weight(.medium))
-            .buttonStyle(.borderless)
-            .tint(CaseWisePalette.accent)
+            .buttonStyle(TextLinkButtonStyle())
         }
-        .padding(18)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(CaseWisePalette.card, in: .rect(cornerRadius: 20, style: .continuous))
     }
@@ -93,9 +91,8 @@ struct CaseHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(legalCase.displayCategory.uppercased())
+            Text(legalCase.displayCategory)
                 .font(.caption.weight(.semibold))
-                .tracking(0.8)
                 .foregroundStyle(.secondary)
             Text(legalCase.title)
                 .font(.title2.bold())
@@ -107,12 +104,12 @@ struct CaseHeader: View {
                 .foregroundStyle(.secondary)
             if !legalCase.subjects.isEmpty {
                 ScrollView(.horizontal) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 8) {
                         ForEach(legalCase.subjects) { subject in
                             Label(subject.rawValue, systemImage: subject.symbol)
                                 .font(.footnote.weight(.medium))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
                                 .background(CaseWisePalette.chip, in: .capsule)
                         }
                     }
@@ -131,7 +128,7 @@ struct CaseActionRow: View {
     let detail: String
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             Image(systemName: symbol)
                 .font(.title3)
                 .foregroundStyle(CaseWisePalette.accent)
@@ -146,7 +143,7 @@ struct CaseActionRow: View {
                 .foregroundStyle(.tertiary)
         }
         .padding(16)
-        .background(CaseWisePalette.card, in: .rect(cornerRadius: 18, style: .continuous))
+        .background(CaseWisePalette.card, in: .rect(cornerRadius: 20, style: .continuous))
         .contentShape(.rect)
     }
 }
@@ -224,8 +221,8 @@ struct FullCaseStudyView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(20)
-            .padding(.bottom, 28)
+            .padding(16)
+            .padding(.bottom, 32)
         }
         .scrollIndicators(.hidden)
         .background(CaseWisePalette.background)
@@ -251,7 +248,7 @@ struct FullCaseStudyView: View {
 
     private func collapsibleSection(_ title: String, symbol: String, text: String) -> some View {
         let isOpen = expanded.contains(title)
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: 12) {
             Button {
                 withAnimation(.snappy) {
                     if isOpen { expanded.remove(title) } else { expanded.insert(title) }
@@ -277,7 +274,7 @@ struct FullCaseStudyView: View {
             if isOpen {
                 Text(text)
                     .font(.body)
-                    .lineSpacing(2)
+                    
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
                     .padding(.leading, 36)

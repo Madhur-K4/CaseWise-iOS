@@ -17,39 +17,39 @@ struct CameraCaptureView: View {
                 HStack {
                     Button { dismiss() } label: {
                         Image(systemName: "chevron.left").font(.title3.weight(.medium))
-                            .foregroundStyle(.white).frame(width: 38, height: 38)
+                            .foregroundStyle(.white).frame(width: 44, height: 44)
                             .background(Color.white.opacity(0.15), in: Circle())
                     }
                     Spacer()
                     Text("Document Photo").font(.headline.weight(.bold)).foregroundStyle(.white)
                     Spacer()
-                    Image(systemName: "chevron.left").opacity(0).frame(width: 38, height: 38)
-                }.padding(.horizontal, 20).padding(.top, 12)
+                    Image(systemName: "chevron.left").opacity(0).frame(width: 44, height: 44)
+                }.padding(.horizontal, 16).padding(.top, 12)
 
                 Spacer()
                 RoundedRectangle(cornerRadius: 20)
                     .stroke(Color.white.opacity(0.7), style: StrokeStyle(lineWidth: 2, dash: [8]))
                     .overlay {
                         VStack(spacing: 12) {
-                            Image(systemName: "doc.viewfinder").font(.system(size: 42, weight: .light)).foregroundStyle(.white.opacity(0.8))
+                            Image(systemName: "doc.viewfinder").font(.largeTitle).foregroundStyle(.white.opacity(0.8))
                             Text("Choose a document photo for on-device text recognition.")
                                 .font(.subheadline).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center)
                                 .padding(.horizontal, 26)
                         }
                     }
-                    .frame(height: 360).padding(.horizontal, 24)
+                    .frame(height: 360).padding(.horizontal, 16)
                 Spacer()
 
                 if isReading { ProgressView("Reading image…").tint(.white).foregroundStyle(.white).padding(.bottom, 12) }
                 if let errorMessage {
-                    Text(errorMessage).font(.caption).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center).padding(.horizontal, 24).padding(.bottom, 12)
+                    Text(errorMessage).font(.caption).foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center).padding(.horizontal, 16).padding(.bottom, 12)
                 }
 
                 PhotosPicker(selection: $photoItem, matching: .images) {
                     Label("Choose Photo", systemImage: "photo")
-                        .font(.callout.weight(.semibold)).foregroundStyle(CaseWisePalette.ink)
-                        .frame(maxWidth: .infinity).frame(height: 52).background(CaseWisePalette.card, in: Capsule())
-                }.padding(.horizontal, 24).padding(.bottom, 18)
+                        .font(.headline).foregroundStyle(CaseWisePalette.ink)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.card, in: Capsule())
+                }.padding(.horizontal, 16).padding(.bottom, 16)
               }
               .frame(maxWidth: .infinity)
               .padding(.vertical, 12)

@@ -32,14 +32,14 @@ struct StudyPlannerView: View {
             VStack(spacing: 0) {
 
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 16) {
                         Text("Your Study Plan")
                             .font(.title.weight(.bold))
                             .foregroundStyle(CaseWisePalette.ink)
 
                         weeklyGoalCard
 
-                        HStack(spacing: 9) {
+                        AdaptiveRow(spacing: 8) {
                             MetricCard(number: "\(completedCount)", label: "Cases read")
                             MetricCard(number: "\(cases.count)", label: "Case studies")
                             MetricCard(number: "\(progress.quizAttempts.count)", label: "Quiz sessions")
@@ -51,12 +51,12 @@ struct StudyPlannerView: View {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text("Up next").font(.callout.weight(.bold))
                                 ScrollView(.horizontal, showsIndicators: false) {
-                                    HStack(spacing: 6) {
+                                    HStack(spacing: 8) {
                                         ForEach(unreadCases.filter { $0.id != planCaseID }.prefix(5)) { item in
                                             NavigationLink { CaseStudyView(legalCase: item) } label: {
-                                                Text(item.title).font(.caption2.weight(.medium)).lineLimit(1)
+                                                Text(item.title).font(.caption.weight(.medium)).lineLimit(1)
                                                     .foregroundStyle(CaseWisePalette.warmChipText)
-                                                    .padding(.horizontal, 10).padding(.vertical, 8)
+                                                    .padding(.horizontal, 12).padding(.vertical, 8)
                                                     .frame(maxWidth: 220)
                                                     .background(CaseWisePalette.warmChipFill, in: Capsule())
                                             }.buttonStyle(.plain)
@@ -67,13 +67,13 @@ struct StudyPlannerView: View {
                         }
 
                         if !categories.isEmpty {
-                            VStack(alignment: .leading, spacing: 10) {
+                            VStack(alignment: .leading, spacing: 12) {
                                 Text("Your subjects").font(.callout.weight(.bold))
-                                HStack(spacing: 7) {
+                                HStack(spacing: 8) {
                                     ForEach(categories, id: \.self) { category in
-                                        Text(category).font(.caption2.weight(.medium))
+                                        Text(category).font(.caption.weight(.medium))
                                             .foregroundStyle(CaseWisePalette.greenChipText)
-                                            .padding(.horizontal, 10).padding(.vertical, 7)
+                                            .padding(.horizontal, 12).padding(.vertical, 8)
                                             .background(CaseWisePalette.greenChipFill, in: Capsule())
                                     }
                                 }
@@ -83,12 +83,12 @@ struct StudyPlannerView: View {
                         if let errorMessage {
                             Text(errorMessage).font(.footnote).foregroundStyle(.secondary)
                         }
-                    }.padding(.horizontal, 20).padding(.bottom, 24)
+                    }.padding(.horizontal, 16).padding(.bottom, 24)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 primaryButton
-                    .padding(.horizontal, 24).padding(.vertical, 10)
+                    .padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
         .navigationTitle("Study Plan")
@@ -108,8 +108,8 @@ struct StudyPlannerView: View {
     // MARK: Weekly goal
 
     private var weeklyGoalCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .center, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Weekly learning goal").font(.subheadline.weight(.bold))
                     Text(activeDays >= weeklyGoal
@@ -123,7 +123,7 @@ struct StudyPlannerView: View {
                     } label: {
                         HStack(spacing: 4) {
                             Text("Goal: \(weeklyGoal) day\(weeklyGoal == 1 ? "" : "s") a week")
-                            Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
+                            Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.semibold))
                         }
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(CaseWisePalette.accent)
@@ -134,7 +134,7 @@ struct StudyPlannerView: View {
                 ZStack {
                     Circle().stroke(Color.primary.opacity(0.08), lineWidth: 7)
                     Circle().trim(from: 0, to: goalFraction)
-                        .stroke(activeDays >= weeklyGoal ? Color(red: 0.15, green: 0.65, blue: 0.55) : CaseWisePalette.ink,
+                        .stroke(activeDays >= weeklyGoal ? Color(red: 0.15, green: 0.65, blue: 0.55) : CaseWisePalette.accent,
                                 style: StrokeStyle(lineWidth: 7, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                         .animation(.easeOut(duration: 0.4), value: goalFraction)
@@ -145,7 +145,7 @@ struct StudyPlannerView: View {
                         Text("\(activeDays)/\(weeklyGoal)").font(.subheadline.weight(.bold))
                     }
                 }
-                .frame(width: 58, height: 58)
+                .scaledFrame(width: 58, height: 58)
                 .accessibilityElement()
                 .accessibilityLabel("\(activeDays) of \(weeklyGoal) active days")
             }
@@ -155,19 +155,20 @@ struct StudyPlannerView: View {
                     let isToday = Calendar.current.isDateInToday(day)
                     let isActive = progress.isActiveDay(day)
                     let isFuture = day > Date() && !isToday
-                    VStack(spacing: 6) {
+                    VStack(spacing: 8) {
                         Text(day.formatted(.dateTime.weekday(.narrow)))
-                            .font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                            .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         ZStack {
                             Circle().fill(isActive ? CaseWisePalette.primaryFill : Color.primary.opacity(isFuture ? 0.03 : 0.07))
                             if isActive {
-                                Image(systemName: "checkmark").font(.caption2.weight(.bold)).foregroundStyle(.white)
+                                Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(.white)
                             } else {
-                                Text(day.formatted(.dateTime.day())).font(.caption2.weight(.medium))
+                                Text(day.formatted(.dateTime.day())).font(.caption.weight(.medium))
+                                    .lineLimit(1).minimumScaleFactor(0.4).padding(4)
                                     .foregroundStyle(isFuture ? Color.secondary.opacity(0.6) : Color.secondary)
                             }
                         }
-                        .frame(width: 30, height: 30)
+                        .scaledFrame(width: 30, height: 30, maxScale: 1.4)
                         .overlay { if isToday { Circle().stroke(CaseWisePalette.accent, lineWidth: 2) } }
                     }
                     .frame(maxWidth: .infinity)
@@ -175,10 +176,10 @@ struct StudyPlannerView: View {
             }
 
             Text("A day counts when you read a case study or finish a quiz.")
-                .font(.caption2).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.secondary)
         }
         .padding(16)
-        .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 18))
+        .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private var weekDays: [Date] {
@@ -190,11 +191,11 @@ struct StudyPlannerView: View {
     // MARK: Today's plan
 
     private var todaysPlan: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Today's plan").font(.callout.weight(.bold))
                 Spacer()
-                Text(Date.now.formatted(date: .abbreviated, time: .omitted)).font(.caption2).foregroundStyle(.secondary)
+                Text(Date.now.formatted(date: .abbreviated, time: .omitted)).font(.caption).foregroundStyle(.secondary)
             }
             if let planCase {
                 Button { openPlanCase = true } label: {
@@ -234,8 +235,8 @@ struct StudyPlannerView: View {
             else { openPlanCase = true }
         } label: {
             Text(title)
-                .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                .frame(maxWidth: .infinity).frame(height: 50).background(CaseWisePalette.primaryFill, in: Capsule())
+                .font(.headline).foregroundStyle(.white)
+                .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.primaryFill, in: Capsule())
         }
         .disabled(cases.isEmpty)
     }
@@ -243,22 +244,22 @@ struct StudyPlannerView: View {
     private func planRow(step: Int, icon: String, title: String, subtitle: String, done: Bool) -> some View {
         HStack(spacing: 12) {
             ZStack {
-                RoundedRectangle(cornerRadius: 9)
-                    .fill(done ? Color(red: 0.15, green: 0.65, blue: 0.55) : CaseWisePalette.chip)
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(done ? Color(red: 0.15, green: 0.65, blue: 0.55) : CaseWisePalette.accent.opacity(0.12))
                 Image(systemName: done ? "checkmark" : icon).font(.subheadline.weight(.semibold))
-                    .foregroundStyle(done ? Color.white : Color.primary)
+                    .foregroundStyle(done ? Color.white : CaseWisePalette.accent)
             }
-            .frame(width: 32, height: 32)
-            VStack(alignment: .leading, spacing: 3) {
-                Text("STEP \(step) · \(title.uppercased())").font(.caption2.weight(.bold)).tracking(0.6).foregroundStyle(.secondary)
+            .scaledFrame(width: 32, height: 32)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Step \(step) · \(title)").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                 Text(subtitle).font(.footnote.weight(.semibold)).foregroundStyle(.primary).lineLimit(2)
                     .multilineTextAlignment(.leading)
                     .strikethrough(done, color: .secondary)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
         }
-        .padding(12).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 14))
+        .padding(12).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private func startPlanQuiz() {
@@ -291,11 +292,11 @@ struct MetricCard: View {
     let number: String
     let label: String
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(number).font(.title2.weight(.bold)).foregroundStyle(CaseWisePalette.ink)
-            Text(label).font(.caption2.weight(.medium)).foregroundStyle(.secondary).lineLimit(1)
+            Text(label).font(.caption.weight(.medium)).foregroundStyle(.secondary)
         }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
-            .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 15))
+            .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
     }
 }
 

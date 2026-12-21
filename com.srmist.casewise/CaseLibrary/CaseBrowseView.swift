@@ -1,11 +1,10 @@
 import SwiftUI
 
-/// The Cases tab's default layout: a featured case, then horizontal rows ("shelves") such as
+/// The Cases tab's default layout: horizontal rows ("shelves") such as
 /// Top Cases and Recommended for You. Each row is capped and has a See All page, so the tab
 /// never becomes one long list.
 struct CaseBrowseView: View {
     let cases: [LegalCase]
-    let featured: LegalCase?
     let questionCounts: [String: Int]
 
     @EnvironmentObject private var progress: ProgressStore
@@ -16,16 +15,12 @@ struct CaseBrowseView: View {
                         syllabusIDs: syllabusStore.mappedCaseIDs, questionCounts: questionCounts)
     }
 
-    private var hero: LegalCase? { featured ?? recommender.topCases(cases, limit: 1).first }
-
     var body: some View {
         let recommendation = recommender.recommended(cases)
         let syllabusCases = cases.filter { syllabusStore.mappedCaseIDs.contains($0.id) }
         let saved = cases.filter { progress.isBookmarked($0.id) }
 
-        VStack(alignment: .leading, spacing: 28) {
-            if let hero { FeaturedCaseCard(legalCase: hero) }
-
+        VStack(alignment: .leading, spacing: 32) {
             CaseShelf(title: "Top Cases", subtitle: "Most cited and most practised",
                       cases: recommender.topCases(cases), ranked: true)
 
@@ -57,70 +52,6 @@ struct CaseBrowseView: View {
     }
 }
 
-// MARK: - Featured
-
-/// Large banner for the case of the day.
-struct FeaturedCaseCard: View {
-    let legalCase: LegalCase
-    @EnvironmentObject private var progress: ProgressStore
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label("Case of the Day", systemImage: "sparkles")
-                    .font(.caption.weight(.bold))
-                    .textCase(.uppercase)
-                    .foregroundStyle(.white.opacity(0.8))
-                Spacer()
-                if let subject = legalCase.primarySubject {
-                    Image(systemName: subject.symbol)
-                        .font(.title2)
-                        .foregroundStyle(.white.opacity(0.35))
-                        .accessibilityHidden(true)
-                }
-            }
-            Spacer(minLength: 24)
-            Text(legalCase.title)
-                .font(.title2.bold())
-                .foregroundStyle(.white)
-                .lineLimit(3)
-            Text("\(legalCase.courtBadgeText) · \(String(legalCase.year))")
-                .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.75))
-            Text(legalCase.summary ?? legalCase.legalPrinciple)
-                .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.85))
-                .lineLimit(2)
-            HStack(spacing: 10) {
-                NavigationLink { CaseDetailView(legalCase: legalCase) } label: {
-                    Label("Read Case", systemImage: "book.fill")
-                        .font(.headline)
-                        .foregroundStyle(.black)
-                        .padding(.horizontal, 18)
-                        .frame(height: 44)
-                        .background(.white, in: .capsule)
-                }
-                Button { progress.toggleBookmark(for: legalCase.id) } label: {
-                    Label(progress.isBookmarked(legalCase.id) ? "In My List" : "My List",
-                          systemImage: progress.isBookmarked(legalCase.id) ? "checkmark" : "plus")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .frame(height: 44)
-                        .background(.white.opacity(0.18), in: .capsule)
-                }
-                .accessibilityLabel(progress.isBookmarked(legalCase.id) ? "Remove bookmark" : "Bookmark case")
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 4)
-        }
-        .padding(20)
-        .frame(maxWidth: .infinity, minHeight: 300, alignment: .leading)
-        .background(SubjectArtwork(subject: legalCase.primarySubject, style: .hero))
-        .clipShape(.rect(cornerRadius: 24, style: .continuous))
-    }
-}
-
 // MARK: - Shelf
 
 /// One horizontal row of case posters with a See All link.
@@ -138,14 +69,13 @@ struct CaseShelf: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.title3.bold()).foregroundStyle(CaseWisePalette.ink)
                     if let subtitle {
-                        Text(subtitle).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                        Text(subtitle).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
                 Spacer()
                 if cases.count > 3 {
                     NavigationLink("See All") { CaseShelfListView(title: title, cases: cases) }
-                        .font(.subheadline.weight(.medium))
-                        .tint(CaseWisePalette.accent)
+                        .buttonStyle(TextLinkButtonStyle())
                 }
             }
 
@@ -158,10 +88,10 @@ struct CaseShelf: View {
                                     // Decorative, so a fixed size is fine; the label carries the rank.
                                     Text("\(index + 1)")
                                         .font(.system(size: 96, weight: .black, design: .rounded))
-                                        .foregroundStyle(CaseWisePalette.ink.opacity(0.85))
+                                        .foregroundStyle(CaseWisePalette.accent)
                                         .minimumScaleFactor(0.5)
                                         .lineLimit(1)
-                                        .frame(width: 64, height: 170 + 14, alignment: .bottomTrailing)
+                                        .scaledFrame(width: 64, height: 170 + 14, maxScale: 1.5, alignment: .bottomTrailing)
                                         .accessibilityHidden(true)
                                 }
                                 CasePoster(legalCase: item)
@@ -175,8 +105,8 @@ struct CaseShelf: View {
             }
             .scrollIndicators(.hidden)
             .scrollTargetBehavior(.viewAligned)
-            .contentMargins(.horizontal, 20, for: .scrollContent)
-            .padding(.horizontal, -20)
+            .contentMargins(.horizontal, 16, for: .scrollContent)
+            .padding(.horizontal, -16)
         }
     }
 }
@@ -193,10 +123,10 @@ struct CasePoster: View {
                 VStack(alignment: .leading) {
                     HStack {
                         Text(legalCase.resolvedCourtType == .supremeCourt ? "SC" : "HC")
-                            .font(.caption2.weight(.bold))
+                            .font(.caption.weight(.bold))
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
                             .background(.black.opacity(0.25), in: .capsule)
                         Spacer()
                         if progress.isCompleted(legalCase.id) {
@@ -219,20 +149,32 @@ struct CasePoster: View {
                 }
                 .padding(12)
             }
-            .frame(width: 150, height: 170)
-            .clipShape(.rect(cornerRadius: 16, style: .continuous))
+            .scaledFrame(width: 150, height: 170, maxScale: 1.5)
+            .clipShape(.rect(cornerRadius: 20, style: .continuous))
 
             Text(legalCase.primarySubject?.rawValue ?? legalCase.displayCategory)
                 .font(.caption.weight(.medium))
                 .foregroundStyle(CaseWisePalette.ink)
                 .lineLimit(1)
+                .scaledWidth(150, maxScale: 1.5)
                 .padding(.top, 8)
             Text(String(legalCase.year))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-        .frame(width: 150, alignment: .leading)
         .contentShape(.rect)
+    }
+}
+
+extension LegalSubject {
+    /// Icon tile colour, in the same family as the subject's case covers.
+    var tileColor: Color {
+        switch self {
+        case .penalCode: CaseWisePalette.tileSlate
+        case .criminalProcedure: CaseWisePalette.tileTerracotta
+        case .evidence: CaseWisePalette.tileSage
+        case .constitutional: CaseWisePalette.tileOchre
+        }
     }
 }
 
@@ -242,12 +184,15 @@ struct SubjectArtwork: View {
     let subject: LegalSubject?
     let style: Style
 
-    private var colors: [Color] {
+    private var colors: [Color] { Self.colors(for: subject) }
+
+    /// The gradient for a subject, also used by the Study tab's shortcut cards.
+    static func colors(for subject: LegalSubject?) -> [Color] {
         switch subject {
-        case .penalCode: [Color(red: 0.45, green: 0.12, blue: 0.16), Color(red: 0.20, green: 0.05, blue: 0.08)]
-        case .criminalProcedure: [Color(red: 0.12, green: 0.27, blue: 0.48), Color(red: 0.05, green: 0.11, blue: 0.24)]
-        case .evidence: [Color(red: 0.14, green: 0.38, blue: 0.33), Color(red: 0.05, green: 0.17, blue: 0.15)]
-        case .constitutional: [Color(red: 0.40, green: 0.30, blue: 0.12), Color(red: 0.18, green: 0.13, blue: 0.05)]
+        case .penalCode: [Color(red: 0.184, green: 0.322, blue: 0.400), Color(red: 0.090, green: 0.161, blue: 0.200)]
+        case .criminalProcedure: [Color(red: 0.584, green: 0.255, blue: 0.165), Color(red: 0.290, green: 0.125, blue: 0.082)]
+        case .evidence: [Color(red: 0.169, green: 0.373, blue: 0.345), Color(red: 0.082, green: 0.184, blue: 0.173)]
+        case .constitutional: [Color(red: 0.490, green: 0.396, blue: 0.188), Color(red: 0.243, green: 0.196, blue: 0.094)]
         case nil: [Color(white: 0.3), Color(white: 0.12)]
         }
     }
@@ -269,17 +214,17 @@ struct CaseShelfListView: View {
     let title: String
     let cases: [LegalCase]
 
-    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 14, alignment: .top)]
+    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 12, alignment: .top)]
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: columns, spacing: 18) {
+            LazyVGrid(columns: columns, spacing: 16) {
                 ForEach(cases) { item in
                     NavigationLink { CaseDetailView(legalCase: item) } label: { CasePoster(legalCase: item) }
                         .buttonStyle(.plain)
                 }
             }
-            .padding(20)
+            .padding(16)
         }
         .background(CaseWisePalette.background)
         .navigationTitle(title)

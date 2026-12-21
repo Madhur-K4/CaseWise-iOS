@@ -7,6 +7,7 @@ enum HomeRoute: Hashable {
 }
 
 struct DashboardView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var selectedTab: AppTab
     @EnvironmentObject private var progress: ProgressStore
     @Environment(DailyCaseController.self) private var dailyCase
@@ -45,7 +46,7 @@ struct DashboardView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: 32) {
                 header
                 caseOfTheDay
                 progressGlance
@@ -53,7 +54,7 @@ struct DashboardView: View {
                 quickActions
                 upNextRow
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 16)
             .padding(.top, 8)
             .padding(.bottom, 32)
         }
@@ -89,7 +90,7 @@ struct DashboardView: View {
     private var header: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)).uppercased())
+                Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Text(greeting)
@@ -133,10 +134,10 @@ struct DashboardView: View {
     // MARK: Progress
 
     private var progressGlance: some View {
-        HStack(spacing: 10) {
+        AdaptiveRow(spacing: 12) {
             Button { showStreak = true } label: {
                 GlanceTile(value: "\(progress.currentStreakDays)", label: "Day streak") {
-                    Image(systemName: "flame.fill").foregroundStyle(.orange)
+                    Image(systemName: "flame.fill").foregroundStyle(CaseWisePalette.tileOchre)
                 }
             }
             .accessibilityLabel("Learning streak, \(progress.currentStreakDays) days")
@@ -165,13 +166,13 @@ struct DashboardView: View {
             HomeSectionHeader(title: "Continue Learning")
 
             Button { selectedLegalCase = nextCase } label: {
-                HStack(spacing: 14) {
+                HStack(spacing: 12) {
                     SubjectArtwork(subject: nextCase?.primarySubject, style: .poster)
                         .overlay {
                             Image(systemName: "play.fill").font(.title3).foregroundStyle(.white)
                         }
-                        .frame(width: 64, height: 64)
-                        .clipShape(.rect(cornerRadius: 14, style: .continuous))
+                        .scaledFrame(width: 64, height: 64)
+                        .clipShape(.rect(cornerRadius: 12, style: .continuous))
                     VStack(alignment: .leading, spacing: 4) {
                         Text(nextCase?.primarySubject?.rawValue ?? nextCase?.displayCategory ?? "Case Study")
                             .font(.caption.weight(.semibold))
@@ -182,14 +183,14 @@ struct DashboardView: View {
                             .lineLimit(2)
                             .multilineTextAlignment(.leading)
                         ProgressView(value: completionFraction)
-                            .tint(CaseWisePalette.ink)
+                            .tint(CaseWisePalette.accent)
                             .padding(.top, 2)
                     }
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
-                .padding(14)
+                .padding(16)
                 .homeCard()
             }
             .buttonStyle(.plain)
@@ -203,11 +204,11 @@ struct DashboardView: View {
     private var quickActions: some View {
         VStack(alignment: .leading, spacing: 12) {
             HomeSectionHeader(title: "Quick Actions")
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                QuickActionTile(title: "Take a Quiz", detail: "By subject", symbol: "checklist", tint: .purple) { route = .quiz }
-                QuickActionTile(title: "Study Plan", detail: "Today’s goal", symbol: "calendar", tint: .orange) { route = .planner }
-                QuickActionTile(title: "Browse Cases", detail: "\(availableCases.count) judgments", symbol: "books.vertical.fill", tint: CaseWisePalette.accent) { selectedTab = .cases }
-                QuickActionTile(title: "Upload Notes", detail: "To your Vault", symbol: "arrow.up.doc.fill", tint: .teal) { route = .vault }
+            LazyVGrid(columns: typeSize.cardColumns, spacing: 12) {
+                QuickActionTile(title: "Take a Quiz", detail: "By subject", symbol: "checklist", tint: CaseWisePalette.tileTerracotta) { route = .quiz }
+                QuickActionTile(title: "Study Plan", detail: "Today’s goal", symbol: "calendar", tint: CaseWisePalette.tileOchre) { route = .planner }
+                QuickActionTile(title: "Browse Cases", detail: "\(availableCases.count) judgments", symbol: "books.vertical.fill", tint: CaseWisePalette.tileSlate) { selectedTab = .cases }
+                QuickActionTile(title: "Upload Notes", detail: "To your Vault", symbol: "arrow.up.doc.fill", tint: CaseWisePalette.tileSage) { route = .vault }
             }
         }
     }
@@ -219,8 +220,7 @@ struct DashboardView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HomeSectionHeader(title: "Up Next") {
                     Button("See All") { selectedTab = .cases }
-                        .font(.subheadline.weight(.medium))
-                        .tint(CaseWisePalette.accent)
+                        .buttonStyle(TextLinkButtonStyle())
                 }
                 ScrollView(.horizontal) {
                     LazyHStack(alignment: .top, spacing: 12) {
@@ -234,8 +234,8 @@ struct DashboardView: View {
                 }
                 .scrollIndicators(.hidden)
                 .scrollTargetBehavior(.viewAligned)
-                .contentMargins(.horizontal, 20, for: .scrollContent)
-                .padding(.horizontal, -20)
+                .contentMargins(.horizontal, 16, for: .scrollContent)
+                .padding(.horizontal, -16)
             }
         }
     }
@@ -259,18 +259,17 @@ private struct TodayCaseCard: View {
     @EnvironmentObject private var progress: ProgressStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Text(legalCase.primarySubject?.rawValue.uppercased() ?? legalCase.displayCategory.uppercased())
+                Text(legalCase.primarySubject?.rawValue ?? legalCase.displayCategory)
                     .font(.caption.weight(.bold))
-                    .tracking(0.6)
                     .foregroundStyle(.white.opacity(0.75))
                 Spacer()
                 Button { progress.toggleBookmark(for: legalCase.id) } label: {
                     Image(systemName: progress.isBookmarked(legalCase.id) ? "bookmark.fill" : "bookmark")
                         .font(.body)
                         .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
+                        .scaledFrame(width: 44, height: 44)
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
@@ -287,27 +286,28 @@ private struct TodayCaseCard: View {
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.8))
                 .lineLimit(2)
-            HStack {
+            AdaptiveRow(spacing: 8) {
                 Label("\(legalCase.courtBadgeText) · \(String(legalCase.year))", systemImage: "building.columns")
                     .font(.footnote)
                     .foregroundStyle(.white.opacity(0.7))
                     .lineLimit(1)
                 Spacer(minLength: 8)
                 Button("Read case", action: onOpen)
+                    .fixedSize()
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.black)
                     .padding(.horizontal, 16)
-                    .frame(height: 40)
+                    .frame(minHeight: 44)
                     .background(.white, in: .capsule)
                     .buttonStyle(.plain)
             }
-            .padding(.top, 6)
+            .padding(.top, 8)
         }
-        .padding(20)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(SubjectArtwork(subject: legalCase.primarySubject, style: .hero))
-        .clipShape(.rect(cornerRadius: 24, style: .continuous))
-        .contentShape(.rect(cornerRadius: 24))
+        .clipShape(.rect(cornerRadius: 20, style: .continuous))
+        .contentShape(.rect(cornerRadius: 20))
         .onTapGesture(perform: onOpen)
     }
 }
@@ -340,10 +340,10 @@ private struct GlanceTile<Icon: View>: View {
     @ViewBuilder var icon: Icon
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             icon
                 .font(.title3)
-                .frame(width: 28, height: 28)
+                .scaledFrame(width: 28, height: 28)
             VStack(alignment: .leading, spacing: 0) {
                 Text(value)
                     .font(.title3.bold().monospacedDigit())
@@ -354,10 +354,9 @@ private struct GlanceTile<Icon: View>: View {
                 Text(label)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
             }
         }
-        .padding(14)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .homeCard()
     }
@@ -371,7 +370,7 @@ private struct ProgressRing: View {
             Circle().stroke(Color.primary.opacity(0.08), lineWidth: 4)
             Circle()
                 .trim(from: 0, to: fraction)
-                .stroke(Color.green, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                .stroke(CaseWisePalette.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 .rotationEffect(.degrees(-90))
         }
         .padding(2)
@@ -388,20 +387,18 @@ private struct QuickActionTile: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 12) {
                 Image(systemName: symbol)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
+                    .scaledFrame(width: 36, height: 36)
                     .background(tint.gradient, in: .rect(cornerRadius: 10, style: .continuous))
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(CaseWisePalette.ink)
                     Text(detail).font(.caption).foregroundStyle(.secondary)
                 }
-                .lineLimit(1)
-                .minimumScaleFactor(0.85)
             }
-            .padding(14)
+            .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .homeCard()
         }
@@ -426,7 +423,7 @@ struct ProfileAvatar: View {
                     .resizable()
                     .scaledToFill()
             } else {
-                LinearGradient(colors: [Color(white: 0.62), Color(white: 0.45)], startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: [CaseWisePalette.tileSlate, CaseWisePalette.primaryFill], startPoint: .top, endPoint: .bottom)
                 if let initial {
                     Text(initial)
                         .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))

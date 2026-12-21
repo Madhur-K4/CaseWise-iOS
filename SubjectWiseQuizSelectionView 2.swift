@@ -88,7 +88,7 @@ struct SubjectWiseQuizSelectionView: View {
                     }
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
         .scrollIndicators(.hidden)
@@ -117,8 +117,8 @@ struct SubjectWiseQuizSelectionView: View {
             }
         }
         .scrollIndicators(.hidden)
-        .contentMargins(.horizontal, 20, for: .scrollContent)
-        .padding(.horizontal, -20)
+        .contentMargins(.horizontal, 16, for: .scrollContent)
+        .padding(.horizontal, -16)
     }
 
     private func chip(_ title: String, symbol: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
@@ -126,9 +126,11 @@ struct SubjectWiseQuizSelectionView: View {
             Label(title, systemImage: symbol)
                 .font(.subheadline.weight(isSelected ? .semibold : .regular))
                 .foregroundStyle(isSelected ? Color.white : CaseWisePalette.ink)
-                .padding(.horizontal, 14)
-                .frame(height: 36)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 36)
                 .background(isSelected ? CaseWisePalette.primaryFill : CaseWisePalette.chip, in: .capsule)
+                .padding(.vertical, 4) // 44 pt touch target around a 36 pt chip
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -157,10 +159,10 @@ struct SubjectWiseQuizSelectionView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
-                        .foregroundStyle(isSelected ? CaseWisePalette.ink : Color.secondary)
+                        .foregroundStyle(isSelected ? CaseWisePalette.accent : Color.secondary)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(group.subjects.map(\.rawValue).joined(separator: " · ").uppercased())
-                            .font(.caption2.weight(.bold)).tracking(0.6).foregroundStyle(.secondary)
+                        Text(group.subjects.map(\.rawValue).joined(separator: " · "))
+                            .font(.caption.weight(.bold)).foregroundStyle(.secondary)
                             .lineLimit(1)
                         Text(group.title).font(.headline).foregroundStyle(.primary).multilineTextAlignment(.leading)
                         if !group.topics.isEmpty {
@@ -180,9 +182,9 @@ struct SubjectWiseQuizSelectionView: View {
                 }
             }
             .padding(16)
-            .background(CaseWisePalette.card, in: .rect(cornerRadius: 18, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(isSelected ? CaseWisePalette.ink.opacity(0.35) : Color.clear, lineWidth: 1.5))
+            .background(CaseWisePalette.card, in: .rect(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(isSelected ? CaseWisePalette.accent.opacity(0.6) : Color.clear, lineWidth: 1.5))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -193,12 +195,12 @@ struct SubjectWiseQuizSelectionView: View {
             Text(selectedGroup == nil ? "Select a Case" : "Start Quiz · \(questionCount) Question\(questionCount == 1 ? "" : "s")")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
-                .frame(height: 50)
+                .frame(minHeight: 50)
         }
         .buttonStyle(.glassProminent)
         .tint(CaseWisePalette.primaryFill)
         .disabled(selectedGroup == nil)
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 16)
         .padding(.vertical, 8)
     }
 
