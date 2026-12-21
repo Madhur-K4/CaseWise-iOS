@@ -88,7 +88,7 @@ struct AICaseQuestionGenerator: CaseQuestionGenerating {
     }
 }
 
-private struct GeneratedQuestionPayload: Decodable {
+private nonisolated struct GeneratedQuestionPayload: Decodable {
     let question: String
     let options: [String]
     let correctAnswerIndex: Int
