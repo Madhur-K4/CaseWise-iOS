@@ -10,8 +10,6 @@ struct SyllabusSettingsView: View {
             SyllabusTheme.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                SyllabusHeader(title: "Syllabus")
-
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 16) {
                         if let loadError = store.loadError {
@@ -23,12 +21,13 @@ struct SyllabusSettingsView: View {
                             emptyState
                         }
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 16)
                     .padding(.bottom, 24)
                 }
             }
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Syllabus")
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $isReplacing) {
             NavigationStack {
                 SyllabusOnboardingView(mode: .replacement) { isReplacing = false }
@@ -52,7 +51,7 @@ struct SyllabusSettingsView: View {
                 .buttonStyle(.plain)
             }
         }
-        .background(SyllabusTheme.card, in: .rect(cornerRadius: 14))
+        .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
 
         Button("Replace syllabus") { isReplacing = true }
             .buttonStyle(SyllabusPrimaryButtonStyle())
@@ -68,9 +67,9 @@ struct SyllabusSettingsView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 12) {
             Image(systemName: "doc.text.magnifyingglass")
-                .font(.system(size: 44, weight: .light))
+                .font(.largeTitle)
                 .foregroundStyle(.secondary)
             Text("No syllabus saved")
                 .font(.title3.weight(.bold))
@@ -80,19 +79,19 @@ struct SyllabusSettingsView: View {
                 .multilineTextAlignment(.center)
             Button("Upload syllabus") { isReplacing = true }
                 .buttonStyle(SyllabusPrimaryButtonStyle())
-                .padding(.top, 6)
+                .padding(.top, 8)
         }
         .padding(.top, 60)
         .frame(maxWidth: .infinity)
     }
 
     private func infoRow(icon: String, title: String, detail: String?, showsChevron: Bool = false) -> some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.callout)
                 .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(CaseWisePalette.primaryFill, in: .rect(cornerRadius: 10))
+                .scaledFrame(width: 36, height: 36)
+                .background(CaseWisePalette.tileTerracotta.gradient, in: .rect(cornerRadius: 10))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
@@ -106,7 +105,7 @@ struct SyllabusSettingsView: View {
             if showsChevron {
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.gray.opacity(0.35))
+                    .foregroundStyle(Color.secondary)
             }
         }
         .padding(.horizontal, 16)

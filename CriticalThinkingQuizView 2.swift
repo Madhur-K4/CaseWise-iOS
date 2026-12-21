@@ -25,41 +25,46 @@ struct CriticalThinkingQuizView: View {
             VStack(spacing: 0) {
 
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 16) {
                         if let errorMessage {
                             ContentUnavailableView("Unable to Load Questions", systemImage: "exclamationmark.triangle", description: Text(errorMessage))
                         } else {
-                            HStack(spacing: 0) {
-                                modeButton("Random mix", selected: true) {}
-                                modeButton("Subject wise", selected: false) { navigateToSubjectSelection = true }
-                            }
-                            .padding(4)
-                            .background(CaseWisePalette.chip, in: Capsule())
-
-                            HStack(spacing: 10) {
+                            AdaptiveRow(spacing: 12) {
                                 stat("\(allQuestions.count)", "Questions")
                                 stat("\(caseCount)", "Cases")
                                 stat(progress.averageQuizScore.map { "\($0)%" } ?? "—", "Your average")
                             }
 
-                            VStack(alignment: .leading, spacing: 10) {
+                            VStack(alignment: .leading, spacing: 12) {
                                 Text("Number of questions").font(.subheadline.weight(.semibold))
-                                HStack(spacing: 6) {
-                                    ForEach(countChoices, id: \.self) { count in
-                                        Button { selectedQuestionCount = count } label: {
-                                            Text("\(count)")
-                                                .font(.subheadline.weight(.semibold))
-                                                .foregroundStyle(selectedQuestionCount == count ? Color.white : CaseWisePalette.ink)
-                                                .frame(maxWidth: .infinity).frame(height: 40)
-                                                .background(selectedQuestionCount == count ? CaseWisePalette.primaryFill : CaseWisePalette.softCard, in: Capsule())
-                                        }.buttonStyle(.plain)
-                                    }
+                                Picker("Number of questions", selection: $selectedQuestionCount) {
+                                    ForEach(countChoices, id: \.self) { Text("\($0)").tag($0) }
                                 }
+                                .pickerStyle(.segmented)
+                                .controlSize(.large)
                             }
                             .padding(16)
-                            .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 18))
+                            .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
 
-                            VStack(alignment: .leading, spacing: 10) {
+                            Button { navigateToSubjectSelection = true } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: "books.vertical.fill")
+                                        .foregroundStyle(CaseWisePalette.accent)
+                                    Text("Subject wise").font(.body).foregroundStyle(CaseWisePalette.ink)
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                                }
+                                .padding(.horizontal, 16)
+                                .frame(minHeight: 50)
+                                .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
+                                .contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Subject wise")
+                            .accessibilityHint("Practise questions on one case or subject")
+
+                            VStack(alignment: .leading, spacing: 12) {
                                 Label("How it works", systemImage: "info.circle").font(.subheadline.weight(.semibold))
                                 howItWorks("1", "Pick an answer and tap Next. You can go back and change answers.")
                                 howItWorks("2", "Use the case hint if you need a reminder of the facts.")
@@ -67,21 +72,21 @@ struct CriticalThinkingQuizView: View {
                             }
                             .padding(16)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 18))
+                            .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
                         }
                     }
-                    .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 14)
+                    .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 16)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 Button(action: start) {
                     Label("Start Quiz", systemImage: "play.fill")
-                        .font(.callout.weight(.semibold))
-                        .foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 52)
+                        .font(.headline)
+                        .foregroundStyle(.white).frame(maxWidth: .infinity).frame(minHeight: 50)
                         .background(allQuestions.isEmpty ? Color.primary.opacity(0.35) : CaseWisePalette.primaryFill, in: Capsule())
                 }
                 .disabled(allQuestions.isEmpty)
-                .padding(.horizontal, 20).padding(.vertical, 12)
+                .padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
         .navigationTitle("Critical Thinking Quiz")
@@ -99,29 +104,20 @@ struct CriticalThinkingQuizView: View {
         session = QuizSessionConfig(title: "Critical Thinking", questions: questions, quizID: "criminal-law-critical-thinking")
     }
 
-    private func modeButton(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title).font(.subheadline.weight(.semibold))
-                .foregroundStyle(selected ? Color.white : CaseWisePalette.ink)
-                .frame(maxWidth: .infinity).frame(height: 40)
-                .background(selected ? CaseWisePalette.primaryFill : Color.clear, in: Capsule())
-        }.buttonStyle(.plain)
-    }
-
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(value).font(.title3.weight(.bold))
-            Text(label).font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+            Text(value).font(.title3.weight(.bold)).foregroundStyle(CaseWisePalette.accent)
+            Text(label).font(.caption.weight(.medium)).foregroundStyle(.secondary)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 15))
+        .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private func howItWorks(_ number: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: 12) {
             Text(number).font(.caption.weight(.bold)).foregroundStyle(.white)
-                .frame(width: 22, height: 22).background(CaseWisePalette.primaryFill, in: Circle())
+                .scaledFrame(width: 22, height: 22).background(CaseWisePalette.tileTerracotta, in: Circle())
             Text(text).font(.footnote).foregroundStyle(CaseWisePalette.bodyText)
                 .fixedSize(horizontal: false, vertical: true)
         }

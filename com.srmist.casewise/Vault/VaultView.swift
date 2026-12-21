@@ -69,13 +69,13 @@ struct VaultView: View {
         }
         .overlay {
             if vault.isImporting {
-                VStack(spacing: 10) {
+                VStack(spacing: 12) {
                     ProgressView()
                     Text("Saving to Vault…").font(.subheadline.weight(.medium))
                     Text("Reading the text on this device").font(.caption).foregroundStyle(.secondary)
                 }
-                .padding(22)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+                .padding(24)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
             }
         }
         .navigationDestination(item: $openedItem) { VaultItemDetailView(itemID: $0.id) }
@@ -142,7 +142,7 @@ struct VaultView: View {
             Image(systemName: "lock.shield.fill")
                 .font(.title3)
                 .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
+                .scaledFrame(width: 44, height: 44)
                 .background(CaseWisePalette.primaryFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(vault.items.count) document\(vault.items.count == 1 ? "" : "s")")
@@ -152,15 +152,15 @@ struct VaultView: View {
             }
             Spacer()
         }
-        .padding(14)
-        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(16)
+        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private var emptyState: some View {
         ScrollView {
-            VStack(spacing: 14) {
+            VStack(spacing: 12) {
                 Image(systemName: "archivebox")
-                    .font(.system(size: 48, weight: .light))
+                    .font(.largeTitle)
                     .foregroundStyle(.secondary)
                     .padding(.top, 72)
                 Text("Your Vault is empty").font(.title2.bold())
@@ -172,7 +172,7 @@ struct VaultView: View {
                     .padding(.top, 4)
             }
             .frame(maxWidth: .infinity)
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 16)
         }
         .overlay(alignment: .topTrailing) { AddHint() }
     }
@@ -202,10 +202,10 @@ private struct VaultRow: View {
         HStack(spacing: 12) {
             Image(systemName: item.kind.symbol)
                 .font(.body.weight(.medium))
-                .foregroundStyle(CaseWisePalette.ink)
-                .frame(width: 40, height: 40)
-                .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            VStack(alignment: .leading, spacing: 3) {
+                .foregroundStyle(CaseWisePalette.accent)
+                .scaledFrame(width: 40, height: 40)
+                .background(CaseWisePalette.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            VStack(alignment: .leading, spacing: 4) {
                 Text(item.title).font(.subheadline.weight(.semibold)).lineLimit(2)
                 Text(item.metadataLine).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
@@ -267,12 +267,12 @@ struct VaultItemDetailView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("CASES IN YOUR LIBRARY").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                    Text("Cases in Your Library").font(.headline)
                     if matches.isEmpty {
                         Text("This document doesn't name or cite any case in the library.")
                             .font(.subheadline).foregroundStyle(.secondary)
-                            .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 14))
+                            .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                     } else {
                         ForEach(matches) { legalCase in
                             NavigationLink { CaseDetailView(legalCase: legalCase) } label: {
@@ -284,8 +284,8 @@ struct VaultItemDetailView: View {
                                     Spacer()
                                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
                                 }
-                                .padding(14)
-                                .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 14))
+                                .padding(16)
+                                .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                             }
                             .buttonStyle(.plain)
                         }
@@ -294,23 +294,23 @@ struct VaultItemDetailView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text("TEXT").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                        Text("Text").font(.headline)
                         Spacer()
                         if item.extractedText.count > 600 {
                             Button(showFullText ? "Show less" : "Show all") { withAnimation { showFullText.toggle() } }
-                                .font(.footnote.weight(.semibold))
+                                .buttonStyle(TextLinkButtonStyle())
                         }
                     }
                     Text(item.extractedText.isEmpty ? "No text could be read from this document." : item.extractedText)
-                        .font(.footnote).lineSpacing(3)
+                        .font(.footnote)
                         .foregroundStyle(item.extractedText.isEmpty ? .secondary : .primary)
                         .lineLimit(showFullText ? nil : 12)
                         .textSelection(.enabled)
-                        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 14))
+                        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                 }
             }
-            .padding(20)
+            .padding(16)
         }
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
@@ -341,14 +341,14 @@ struct VaultItemDetailView: View {
         if item.kind.isPDF {
             PDFPreview(url: url)
                 .frame(height: 420)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.primary.opacity(0.06)))
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.primary.opacity(0.06)))
         } else if item.kind == .image, let image = UIImage(contentsOfFile: url.path()) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: .infinity, maxHeight: 420)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .clipShape(RoundedRectangle(cornerRadius: 20))
         }
     }
 }
@@ -359,16 +359,16 @@ private struct AddHint: View {
     @State private var nudged = false
 
     var body: some View {
-        HStack(alignment: .top, spacing: 6) {
+        HStack(alignment: .top, spacing: 8) {
             Text("Tap here to add your first document")
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(CaseWisePalette.ink)
                 .padding(.horizontal, 12).padding(.vertical, 8)
                 .background(CaseWisePalette.chip, in: Capsule())
-                .padding(.top, 14)
+                .padding(.top, 16)
             Image(systemName: "arrow.turn.right.up")
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(CaseWisePalette.ink)
+                .foregroundStyle(CaseWisePalette.accent)
                 .offset(y: nudged ? -3 : 0)
         }
         .padding(.trailing, 24)

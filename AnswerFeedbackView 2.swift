@@ -16,7 +16,7 @@ struct AnswerFeedbackView: View {
             VStack(spacing: 0) {
 
                 ScrollView(showsIndicators: false) {
-                    VStack(spacing: 28) {
+                    VStack(spacing: 32) {
                         VStack(spacing: 12) {
                             Image(systemName: isCorrect ? "checkmark" : "xmark")
                                 .font(.title.weight(.bold))
@@ -28,19 +28,19 @@ struct AnswerFeedbackView: View {
                                 .foregroundStyle(isCorrect ? Color(red: 0.15, green: 0.65, blue: 0.35) : Color.red)
                         }.padding(.top, 12)
 
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text(isCorrect ? "WHY THIS IS RIGHT" : "EXPLANATION")
-                                .font(.caption2.weight(.bold)).tracking(1.1).foregroundStyle(.secondary)
-                            Text(whyRightText).font(.subheadline).lineSpacing(4).textSelection(.enabled)
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text(isCorrect ? "Why This Is Right" : "Explanation")
+                                .font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                            Text(whyRightText).font(.subheadline).textSelection(.enabled)
                         }.frame(maxWidth: .infinity, alignment: .leading)
 
-                        VStack(alignment: .leading, spacing: 10) {
-                            Label("KEY TAKEAWAY", systemImage: "lightbulb")
-                                .font(.caption2.weight(.bold)).tracking(0.8)
-                            Text(keyTakeawayText).font(.subheadline.weight(.semibold)).lineSpacing(3).textSelection(.enabled)
-                        }.padding(18).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 16))
-                    }.padding(.horizontal, 22).padding(.bottom, 24)
+                        VStack(alignment: .leading, spacing: 12) {
+                            Label("Key Takeaway", systemImage: "lightbulb")
+                                .font(.caption.weight(.bold))
+                            Text(keyTakeawayText).font(.subheadline.weight(.semibold)).textSelection(.enabled)
+                        }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 20))
+                    }.padding(.horizontal, 24).padding(.bottom, 24)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -53,9 +53,9 @@ struct AnswerFeedbackView: View {
                     }
                 } label: {
                     Text(isLastQuestion ? "Check Progress" : "Next Question")
-                        .font(.callout.weight(.semibold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).frame(height: 52).background(CaseWisePalette.primaryFill, in: Capsule())
-                }.padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
+                        .font(.headline).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50).background(CaseWisePalette.primaryFill, in: Capsule())
+                }.padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 12)
             }
         }
         .navigationTitle("Answer Feedback")

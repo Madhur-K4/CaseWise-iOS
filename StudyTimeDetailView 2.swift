@@ -26,20 +26,13 @@ struct StudyTimeDetailView: View {
         ZStack {
             CaseWisePalette.background.ignoresSafeArea()
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Today's Activity").font(.title.weight(.bold))
+                VStack(alignment: .leading, spacing: 16) {
                             Text("Study time recorded on this device.")
                                 .font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").font(.title).foregroundStyle(.tertiary) }
-                    }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("TOTAL STUDY TIME").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
-                        HStack(alignment: .firstTextBaseline, spacing: 5) {
+                        Text("Total Study Time").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
                             Text(duration(totalSeconds)).font(.system(.largeTitle, design: .rounded, weight: .bold))
                             Text("today").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                             Spacer()
@@ -47,40 +40,41 @@ struct StudyTimeDetailView: View {
                         }
                         if !categories.isEmpty {
                             GeometryReader { proxy in
-                                HStack(spacing: 3) {
+                                HStack(spacing: 4) {
                                     ForEach(categories) { item in
-                                        Capsule().fill(Color(red: 0.15, green: 0.55, blue: 0.55))
+                                        Capsule().fill(CaseWisePalette.accent)
                                             .frame(width: proxy.size.width * CGFloat(item.seconds) / CGFloat(max(1, totalSeconds)))
                                     }
                                 }
                             }.frame(height: 7)
                         }
-                    }.padding(18).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 18))
+                    }.padding(16).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
 
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("ACTIVITY DETAILS").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                        Text("Activity Details").font(.headline)
                         if categories.isEmpty {
                             Text("No timed study sessions have been recorded today. Open a case study or quiz and your active time will appear here when you leave that screen.")
-                                .font(.subheadline).foregroundStyle(.secondary).lineSpacing(3)
+                                .font(.subheadline).foregroundStyle(.secondary)
                                 .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                                .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16))
+                                .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                         } else {
                             ForEach(categories) { item in
                                 HStack(spacing: 12) {
                                     Image(systemName: item.icon).font(.body).foregroundStyle(CaseWisePalette.accent)
-                                        .frame(width: 40, height: 40).background(Color.blue.opacity(0.08), in: Circle())
+                                        .scaledFrame(width: 40, height: 40).background(CaseWisePalette.accent.opacity(0.08), in: Circle())
                                     Text(item.title).font(.subheadline.weight(.semibold))
                                     Spacer()
                                     Text(duration(item.seconds)).font(.subheadline.weight(.bold))
-                                }.padding(14).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 15))
+                                }.padding(16).background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
                             }
                         }
                     }
-                }.padding(20).padding(.top, 8)
+                }.padding(16).padding(.top, 8)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Today's Activity")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func icon(for category: String) -> String {

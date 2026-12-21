@@ -64,7 +64,8 @@ struct QuizSessionView: View {
                     Image(systemName: "xmark")
                         .font(.callout.weight(.semibold))
                         .foregroundStyle(QuizPalette.ink)
-                        .frame(width: 38, height: 38)
+                        .scaledFrame(width: 44, height: 44)
+                        .contentShape(.rect)
                         .background(Color.primary.opacity(0.05), in: Circle())
                 }
                 .accessibilityLabel("Close quiz")
@@ -78,28 +79,29 @@ struct QuizSessionView: View {
                     Image(systemName: progress.isQuestionBookmarked(question.id) ? "bookmark.fill" : "bookmark")
                         .font(.callout.weight(.medium))
                         .foregroundStyle(progress.isQuestionBookmarked(question.id) ? QuizPalette.accent : QuizPalette.ink)
-                        .frame(width: 38, height: 38)
+                        .scaledFrame(width: 44, height: 44)
+                        .contentShape(.rect)
                 }
                 .accessibilityLabel(progress.isQuestionBookmarked(question.id) ? "Remove question bookmark" : "Bookmark question")
             }
-            .padding(.horizontal, 20).padding(.top, 10).padding(.bottom, 12)
+            .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 12)
 
             ProgressView(value: Double(index + 1), total: Double(questions.count))
-                .tint(CaseWisePalette.ink)
+                .tint(CaseWisePalette.accent)
                 .animation(.easeInOut(duration: 0.25), value: index)
-                .padding(.horizontal, 20).padding(.bottom, 18)
+                .padding(.horizontal, 16).padding(.bottom, 16)
 
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text((question.topic ?? casesByID[question.caseID]?.displayCategory ?? "Criminal Law").uppercased())
-                        .font(.caption2.weight(.bold)).tracking(1.1).foregroundStyle(.secondary)
+                    Text(question.topic ?? casesByID[question.caseID]?.displayCategory ?? "Criminal Law")
+                        .font(.caption.weight(.bold)).foregroundStyle(.secondary)
                     Text(question.question)
                         .font(.title2.weight(.bold))
                         .foregroundStyle(QuizPalette.ink)
-                        .lineSpacing(3)
+                        
                         .fixedSize(horizontal: false, vertical: true)
 
-                    VStack(spacing: 10) {
+                    VStack(spacing: 12) {
                         ForEach(Array(question.options.enumerated()), id: \.offset) { optionIndex, option in
                             optionRow(option, selected: answers[question.id] == optionIndex) {
                                 answers[question.id] = optionIndex
@@ -119,7 +121,7 @@ struct QuizSessionView: View {
                     Text("Answers are revealed when you finish the quiz.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                .padding(.horizontal, 20).padding(.bottom, 24)
+                .padding(.horizontal, 16).padding(.bottom, 24)
                 .id(question.id)
                 .transition(.opacity)
             }
@@ -130,9 +132,9 @@ struct QuizSessionView: View {
                     withAnimation(reduceMotion ? nil : Self.pageFade) { index -= 1 }
                 } label: {
                     Label("Previous", systemImage: "chevron.left")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.headline)
                         .foregroundStyle(QuizPalette.ink)
-                        .frame(maxWidth: .infinity).frame(height: 52)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50)
                         .background(CaseWisePalette.card, in: Capsule())
                 }
                 .disabled(index == 0)
@@ -140,14 +142,14 @@ struct QuizSessionView: View {
 
                 Button(action: next) {
                     Text(isLast ? "Finish Quiz" : "Next")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.headline)
                         .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).frame(height: 52)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50)
                         .background(answers[question.id] == nil ? Color.primary.opacity(0.3) : CaseWisePalette.primaryFill, in: Capsule())
                 }
                 .disabled(answers[question.id] == nil)
             }
-            .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
+            .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 12)
         }
     }
 
@@ -156,15 +158,15 @@ struct QuizSessionView: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
                     .font(.title3)
-                    .foregroundStyle(selected ? CaseWisePalette.ink : Color.gray)
+                    .foregroundStyle(selected ? CaseWisePalette.accent : Color.secondary)
                 OptionText(text: text, selected: selected)
                 Spacer(minLength: 0)
             }
-            .padding(13)
+            .padding(12)
             .background(selected ? CaseWisePalette.chip : CaseWisePalette.card,
-                        in: RoundedRectangle(cornerRadius: 13))
+                        in: RoundedRectangle(cornerRadius: 12))
             // strokeBorder draws inside the shape, so a thicker selected border doesn't change the size.
-            .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(selected ? Color.primary.opacity(0.6) : CaseWisePalette.border, lineWidth: selected ? 1.5 : 1))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(selected ? CaseWisePalette.accent : CaseWisePalette.border, lineWidth: selected ? 1.5 : 1))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -174,11 +176,11 @@ struct QuizSessionView: View {
     private var hintSheet: some View {
         let legalCase = current.flatMap { casesByID[$0.caseID] }
         return ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text("Case hint").font(.title3.weight(.bold))
                 if let legalCase {
                     Text(legalCase.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-                    Text(legalCase.summary ?? legalCase.facts).font(.subheadline).lineSpacing(3)
+                    Text(legalCase.summary ?? legalCase.facts).font(.subheadline)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -225,8 +227,8 @@ struct QuizResultsView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
-                    VStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(spacing: 12) {
                         ZStack {
                             Circle().stroke(Color.primary.opacity(0.08), lineWidth: 10)
                             Circle().trim(from: 0, to: fraction)
@@ -234,10 +236,10 @@ struct QuizResultsView: View {
                                 .rotationEffect(.degrees(-90))
                             VStack(spacing: 0) {
                                 Text("\(Int((fraction * 100).rounded()))%").font(.title.weight(.bold))
-                                Text("score").font(.caption2).foregroundStyle(.secondary)
+                                Text("score").font(.caption).foregroundStyle(.secondary)
                             }
                         }
-                        .frame(width: 112, height: 112)
+                        .scaledFrame(width: 112, height: 112)
                         Text("Quiz Complete").font(.title.weight(.bold))
                         Text("\(score) of \(questions.count) correct · \(title)")
                             .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
@@ -248,44 +250,44 @@ struct QuizResultsView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.top, 24)
 
-                    Text("Review your answers").font(.headline.weight(.bold)).padding(.top, 6)
+                    Text("Review your answers").font(.headline.weight(.bold)).padding(.top, 8)
 
                     ForEach(Array(questions.enumerated()), id: \.element.id) { number, question in
                         reviewCard(number: number + 1, question: question)
                     }
                 }
-                .padding(.horizontal, 20).padding(.bottom, 20)
+                .padding(.horizontal, 16).padding(.bottom, 20)
             }
 
             HStack(spacing: 12) {
                 Button(action: onRetake) {
                     Label("Retake", systemImage: "arrow.counterclockwise")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(QuizPalette.ink)
-                        .frame(maxWidth: .infinity).frame(height: 52)
+                        .font(.headline).foregroundStyle(QuizPalette.ink)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50)
                         .background(CaseWisePalette.card, in: Capsule())
                 }
                 Button(action: onDone) {
                     Text(doneTitle)
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).frame(height: 52)
+                        .font(.headline).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity).frame(minHeight: 50)
                         .background(CaseWisePalette.primaryFill, in: Capsule())
                 }
             }
-            .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
+            .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 12)
         }
     }
 
     private func reviewCard(number: Int, question: QuizQuestion) -> some View {
         let chosen = answers[question.id]
         let correct = chosen == question.correctAnswerIndex
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
                     .foregroundStyle(correct ? QuizPalette.success : Color.red)
                 Text("Question \(number)").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                 Spacer()
                 if let legalCase = casesByID[question.caseID] {
-                    Text(legalCase.title).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    Text(legalCase.title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
             Text(question.question).font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
@@ -297,20 +299,20 @@ struct QuizResultsView: View {
                 answerLine(label: "Correct answer", text: question.options[question.correctAnswerIndex], color: QuizPalette.success)
             }
             Text(question.explanation)
-                .font(.footnote).lineSpacing(3).foregroundStyle(CaseWisePalette.bodyText)
+                .font(.footnote).foregroundStyle(CaseWisePalette.bodyText)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(CaseWisePalette.chip, in: RoundedRectangle(cornerRadius: 12))
         }
-        .padding(15)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 16))
+        .background(CaseWisePalette.card, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private func answerLine(label: String, text: String, color: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label.uppercased()).font(.caption2.weight(.bold)).tracking(0.8).foregroundStyle(color)
+            Text(label).font(.caption.weight(.bold)).foregroundStyle(color)
             Text(text).font(.subheadline.weight(.medium)).fixedSize(horizontal: false, vertical: true)
         }
     }

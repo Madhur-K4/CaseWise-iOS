@@ -38,12 +38,12 @@ struct CaseListView: View {
                             CaseDetailView(legalCase: legalCase)
                         } label: {
                             HStack(spacing: 12) {
-                                VStack(alignment: .leading, spacing: 6) {
+                                VStack(alignment: .leading, spacing: 8) {
                                     Text(legalCase.title).font(.headline)
                                     Text("\(String(legalCase.year)) • \(legalCase.displayCategory)").font(.subheadline).foregroundStyle(.secondary)
                                 }
                                 Spacer()
-                                if progress.isBookmarked(legalCase.id) { Image(systemName: "bookmark.fill").foregroundStyle(.blue) }
+                                if progress.isBookmarked(legalCase.id) { Image(systemName: "bookmark.fill").foregroundStyle(CaseWisePalette.accent) }
                                 if progress.isCompleted(legalCase.id) { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
                             }.padding(.vertical, 4)
                         }

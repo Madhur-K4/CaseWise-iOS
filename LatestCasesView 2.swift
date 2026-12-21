@@ -8,7 +8,6 @@ struct LatestCasesView: View {
     @EnvironmentObject private var progress: ProgressStore
     @Environment(SyllabusStore.self) private var syllabusStore
     @Environment(VaultStore.self) private var vault
-    @Environment(DailyCaseController.self) private var dailyCase
     @State private var cases: [LegalCase] = []
     @State private var questionCounts: [String: Int] = [:]
     @State private var searchText = ""
@@ -45,17 +44,17 @@ struct LatestCasesView: View {
 
     private var library: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 filterChips
 
                 if errorMessage == nil && isBrowsing && !cases.isEmpty {
-                    CaseBrowseView(cases: cases, featured: dailyCase.todayCase, questionCounts: questionCounts)
+                    CaseBrowseView(cases: cases, questionCounts: questionCounts)
                 } else {
                     latestHeading
                     caseList
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 16)
             .padding(.top, 4)
             .padding(.bottom, 24)
         }
@@ -87,9 +86,9 @@ struct LatestCasesView: View {
                 systemImage: "doc.text.magnifyingglass",
                 description: Text(emptyDescription)
             )
-            .padding(.top, 28)
+            .padding(.top, 32)
         } else {
-            LazyVStack(spacing: 10) {
+            LazyVStack(spacing: 12) {
                 ForEach(visibleCases) { item in
                     caseCard(item)
                 }
@@ -102,13 +101,13 @@ struct LatestCasesView: View {
         content
         .overlay {
             if vault.isImporting {
-                VStack(spacing: 10) {
+                VStack(spacing: 12) {
                     ProgressView()
                     Text("Uploading…").font(.subheadline.weight(.medium))
                     Text("Reading the text on this device").font(.caption).foregroundStyle(.secondary)
                 }
-                .padding(22)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+                .padding(24)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
             }
         }
         .fullScreenCover(isPresented: $showScanner) {
@@ -193,17 +192,19 @@ struct LatestCasesView: View {
             }
         }
         .scrollIndicators(.hidden)
-        .contentMargins(.horizontal, 20, for: .scrollContent)
-        .padding(.horizontal, -20)
+        .contentMargins(.horizontal, 16, for: .scrollContent)
+        .padding(.horizontal, -16)
     }
 
     private func chipLabel(_ title: String, isSelected: Bool) -> some View {
         Text(title)
         .font(.subheadline.weight(isSelected ? .semibold : .regular))
         .foregroundStyle(isSelected ? Color.white : CaseWisePalette.ink)
-        .padding(.horizontal, 14)
-        .frame(height: 34)
+        .padding(.horizontal, 16)
+        .frame(minHeight: 36)
         .background(isSelected ? CaseWisePalette.primaryFill : CaseWisePalette.chip, in: .capsule)
+        .padding(.vertical, 4) // 44 pt touch target around a 36 pt chip
+        .contentShape(.rect)
         .animation(.snappy(duration: 0.2), value: isSelected)
     }
 
@@ -227,17 +228,19 @@ struct LatestCasesView: View {
                     else { Text("Oldest first") }
                 }
             } label: {
-                HStack(spacing: 5) {
+                HStack(spacing: 4) {
                     Text(sortNewestFirst ? "Most recent" : "Oldest first")
                     Image(systemName: "chevron.down")
-                        .font(.caption2.weight(.semibold))
+                        .font(.caption.weight(.semibold))
                 }
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(CaseWisePalette.accent)
+                .frame(minHeight: 44)
+                .contentShape(.rect)
             }
             .accessibilityLabel("Sort cases, currently \(sortNewestFirst ? "Most recent" : "Oldest first")")
         }
-        .padding(.top, 1)
+        .padding(.top, 4)
     }
 
     private func caseCard(_ item: LegalCase) -> some View {
@@ -265,20 +268,20 @@ struct LatestCasesView: View {
             .foregroundStyle(SyllabusTheme.successText)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16)
-            .padding(.vertical, 11)
+            .padding(.vertical, 12)
         }
     }
 
     private func caseLink(_ item: LegalCase) -> some View {
         NavigationLink { CaseDetailView(legalCase: item) } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 8) {
                     Text(item.courtBadgeText)
                         .font(.caption.weight(.medium))
                         .foregroundStyle(CaseWisePalette.badgeText)
                         .lineLimit(1)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
                         .background(CaseWisePalette.badgeFill, in: Capsule())
                     Spacer(minLength: 4)
                     if let status = item.caseStatus {
@@ -286,7 +289,7 @@ struct LatestCasesView: View {
                     }
                 }
 
-                HStack(alignment: .center, spacing: 10) {
+                HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(item.title)
                             .font(.headline)
@@ -321,8 +324,8 @@ struct LatestCasesView: View {
             Button { progress.toggleBookmark(for: item.id) } label: {
                 Image(systemName: progress.isBookmarked(item.id) ? "bookmark.fill" : "bookmark")
                     .font(.subheadline)
-                    .foregroundStyle(progress.isBookmarked(item.id) ? Color.blue : Color.primary.opacity(0.65))
-                    .frame(width: 44, height: 40)
+                    .foregroundStyle(progress.isBookmarked(item.id) ? CaseWisePalette.accent : Color.primary.opacity(0.65))
+                    .scaledFrame(width: 44, height: 44)
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
@@ -333,11 +336,11 @@ struct LatestCasesView: View {
     }
 
     @ViewBuilder private func statusBadge(_ status: String) -> some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 4) {
             Circle().fill(statusColor(status)).frame(width: 5, height: 5)
             Text(status)
         }
-        .font(.caption2.weight(.semibold))
+        .font(.caption.weight(.semibold))
         .foregroundStyle(statusColor(status))
         .padding(.horizontal, 8)
         .padding(.vertical, 4)

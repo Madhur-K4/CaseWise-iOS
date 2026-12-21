@@ -48,13 +48,13 @@ struct ProfileView: View {
             }
 
             Section("Learning") {
-                row("Quiz History", icon: "chart.bar.fill", tint: .blue, value: "\(progress.quizAttempts.count)") { route = .performance }
-                row("Study Time", icon: "clock.fill", tint: .orange, value: nil) { route = .studyTime }
-                row("Syllabus", icon: "list.bullet.rectangle.fill", tint: .green, value: nil) { route = .syllabus }
+                row("Quiz History", icon: "chart.bar.fill", tint: CaseWisePalette.tileSlate, value: "\(progress.quizAttempts.count)") { route = .performance }
+                row("Study Time", icon: "clock.fill", tint: CaseWisePalette.tileOchre, value: nil) { route = .studyTime }
+                row("Syllabus", icon: "list.bullet.rectangle.fill", tint: CaseWisePalette.tileSage, value: nil) { route = .syllabus }
             }
 
             Section {
-                row("Vault", icon: "archivebox.fill", tint: .indigo, value: vault.items.isEmpty ? nil : "\(vault.items.count)") { route = .vault }
+                row("Vault", icon: "archivebox.fill", tint: CaseWisePalette.tileTerracotta, value: vault.items.isEmpty ? nil : "\(vault.items.count)") { route = .vault }
             } header: {
                 Text("Documents")
             } footer: {
@@ -62,7 +62,7 @@ struct ProfileView: View {
             }
 
             Section {
-                row("About CaseWise", icon: "info.circle.fill", tint: .gray, value: nil) { showAbout = true }
+                row("About CaseWise", icon: "info.circle.fill", tint: CaseWisePalette.primaryFill, value: nil) { showAbout = true }
             }
 
             Section {
@@ -138,8 +138,8 @@ struct ProfileView: View {
     private func metric(_ title: String, value: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 2) {
-                Text(value).font(.title3.bold().monospacedDigit()).foregroundStyle(.primary)
-                Text(title).font(.caption).foregroundStyle(.secondary)
+                Text(value).font(.title3.bold().monospacedDigit()).foregroundStyle(CaseWisePalette.accent)
+                Text(title).font(.caption).foregroundStyle(Color.secondary)
             }
             .frame(maxWidth: .infinity)
             .contentShape(.rect)
@@ -157,11 +157,11 @@ private struct ProfileHeader: View {
     let onEditDetails: () -> Void
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 12) {
             ProfilePhotoEditor(name: name, size: 104)
 
             Button(action: onEditDetails) {
-                VStack(spacing: 3) {
+                VStack(spacing: 4) {
                     Text(name.isEmpty ? "Add Your Name" : name)
                         .font(.title2.bold())
                         .foregroundStyle(name.isEmpty ? CaseWisePalette.accent : .primary)
@@ -292,7 +292,7 @@ struct SettingsIcon: View {
         Image(systemName: systemName)
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.white)
-            .frame(width: 30, height: 30)
+            .scaledFrame(width: 30, height: 30)
             .background(tint.gradient, in: .rect(cornerRadius: 8, style: .continuous))
     }
 }

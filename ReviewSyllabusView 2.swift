@@ -82,7 +82,7 @@ struct ReviewSyllabusView: View {
                         .font(.title3)
                         .opacity(0)
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 16)
                 .padding(.top, 12)
                 .padding(.bottom, 20)
                 
@@ -94,21 +94,21 @@ struct ReviewSyllabusView: View {
                             ZStack {
                                 RoundedRectangle(cornerRadius: 8)
                                     .fill(Color.red.opacity(0.1))
-                                    .frame(width: 38, height: 44)
+                                    .scaledFrame(width: 38, height: 44)
                                 
                                 Image(systemName: "doc.text.fill")
                                     .font(.title3)
                                     .foregroundColor(.red.opacity(0.8))
                             }
                             
-                            VStack(alignment: .leading, spacing: 3) {
+                            VStack(alignment: .leading, spacing: 4) {
                                 Text("LL.M. Criminal Law & Criminal Justice")
                                     .font(.subheadline.weight(.bold))
                                     .foregroundColor(CaseWisePalette.ink)
                                 
                                 Text("SRM University · 2020–2021")
                                     .font(.caption)
-                                    .foregroundColor(Color.gray.opacity(0.7))
+                                    .foregroundColor(Color.secondary)
                             }
                             
                             Spacer()
@@ -119,9 +119,9 @@ struct ReviewSyllabusView: View {
                                     .foregroundColor(CaseWisePalette.ink.opacity(0.6))
                             }
                         }
-                        .padding(14)
+                        .padding(16)
                         .background(CaseWisePalette.card)
-                        .cornerRadius(14)
+                        .cornerRadius(20)
                         
                         // 2. Info Banner
                         HStack(spacing: 12) {
@@ -136,13 +136,13 @@ struct ReviewSyllabusView: View {
                                 
                                 Text("Please review and confirm.")
                                     .font(.footnote)
-                                    .foregroundColor(Color.gray.opacity(0.7))
+                                    .foregroundColor(Color.secondary)
                             }
                             Spacer()
                         }
-                        .padding(14)
+                        .padding(16)
                         .background(CaseWisePalette.chip)
-                        .cornerRadius(14)
+                        .cornerRadius(20)
                         
                         // 3. Subjects Section Header
                         HStack {
@@ -158,18 +158,18 @@ struct ReviewSyllabusView: View {
                             Button(action: {
                                 subject.isSelected.toggle()
                             }) {
-                                HStack(spacing: 14) {
+                                HStack(spacing: 12) {
                                     ZStack {
                                         RoundedRectangle(cornerRadius: 10)
-                                            .fill(CaseWisePalette.chip)
-                                            .frame(width: 44, height: 44)
+                                            .fill(CaseWisePalette.accent.opacity(0.12))
+                                            .scaledFrame(width: 44, height: 44)
                                         
                                         Image(systemName: subject.iconName)
                                             .font(.title3)
-                                            .foregroundColor(CaseWisePalette.ink.opacity(0.75))
+                                            .foregroundColor(CaseWisePalette.accent)
                                     }
                                     
-                                    VStack(alignment: .leading, spacing: 3) {
+                                    VStack(alignment: .leading, spacing: 4) {
                                         Text(subject.title)
                                             .font(.subheadline.weight(.bold))
                                             .foregroundColor(CaseWisePalette.ink)
@@ -177,7 +177,7 @@ struct ReviewSyllabusView: View {
                                         
                                         Text(subject.subtitle)
                                             .font(.caption)
-                                            .foregroundColor(Color.gray.opacity(0.7))
+                                            .foregroundColor(Color.secondary)
                                             .multilineTextAlignment(.leading)
                                     }
                                     
@@ -185,15 +185,15 @@ struct ReviewSyllabusView: View {
                                     
                                     Image(systemName: subject.isSelected ? "checkmark.square.fill" : "square")
                                         .font(.title2)
-                                        .foregroundColor(subject.isSelected ? CaseWisePalette.ink : Color.gray.opacity(0.4))
+                                        .foregroundColor(subject.isSelected ? CaseWisePalette.accent : Color.secondary)
                                 }
                                 .padding(12)
                                 .background(CaseWisePalette.card)
-                                .cornerRadius(14)
+                                .cornerRadius(20)
                             }
                         }
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 16)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
@@ -205,11 +205,11 @@ struct ReviewSyllabusView: View {
                         .font(.headline)
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 52)
+                        .frame(minHeight: 50)
                         .background(CaseWisePalette.primaryFill)
                         .cornerRadius(26)
                 }
-                .padding(.horizontal, 24)
+                .padding(.horizontal, 16)
                 .padding(.top, 12)
                 .padding(.bottom, 12)
             }

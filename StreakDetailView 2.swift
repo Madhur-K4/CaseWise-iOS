@@ -39,11 +39,17 @@ struct StreakDetailView: View {
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(20)
+            .padding(16)
         }
         .scrollIndicators(.hidden)
         .background(CaseWisePalette.background)
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Learning Streak")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Close", systemImage: "xmark") { dismiss() }
+            }
+        }
         .navigationDestination(for: LegalCase.self) { CaseDetailView(legalCase: $0) }
         .task {
             casesByID = Dictionary(((try? CaseRepository.loadCases()) ?? []).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -62,43 +68,34 @@ struct StreakDetailView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            Spacer()
-            Button { dismiss() } label: {
-                Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 36, height: 36)
-            }
-            .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
-            .accessibilityLabel("Close")
+            Spacer(minLength: 0)
         }
     }
 
     private var statsCard: some View {
         HStack(spacing: 12) {
-            stat("\(progress.currentStreakDays)", "Current", tint: .orange)
+            stat("\(progress.currentStreakDays)", "Current", tint: CaseWisePalette.accent)
             Divider().frame(height: 34)
             stat("\(progress.longestStreakDays)", "Longest", tint: .primary)
             Divider().frame(height: 34)
             stat("\(progress.totalActiveDays)", "Active days", tint: Self.doneGreen)
         }
         .padding(16)
-        .background(CaseWisePalette.card, in: .rect(cornerRadius: 18, style: .continuous))
+        .background(CaseWisePalette.card, in: .rect(cornerRadius: 20, style: .continuous))
     }
 
     private var calendarCard: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 12) {
             HStack {
                 Text(visibleMonth.formatted(.dateTime.month(.wide).year()))
                     .font(.headline)
                 Spacer()
                 Button { moveMonth(-1) } label: {
-                    Image(systemName: "chevron.left").frame(width: 32, height: 32)
+                    Image(systemName: "chevron.left").scaledFrame(width: 44, height: 44).contentShape(.rect)
                 }
                 .accessibilityLabel("Previous month")
                 Button { moveMonth(1) } label: {
-                    Image(systemName: "chevron.right").frame(width: 32, height: 32)
+                    Image(systemName: "chevron.right").scaledFrame(width: 44, height: 44).contentShape(.rect)
                 }
                 .disabled(isCurrentMonth)
                 .accessibilityLabel("Next month")
@@ -107,15 +104,15 @@ struct StreakDetailView: View {
 
             HStack(spacing: 4) {
                 ForEach(Array(weekdays.enumerated()), id: \.offset) { _, day in
-                    Text(day.uppercased())
-                        .font(.caption2.weight(.bold))
+                    Text(day)
+                        .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity)
                 }
             }
 
-            LazyVGrid(columns: columns, spacing: 6) {
-                ForEach(0..<leadingDays, id: \.self) { _ in Color.clear.frame(height: 46) }
+            LazyVGrid(columns: columns, spacing: 8) {
+                ForEach(0..<leadingDays, id: \.self) { _ in Color.clear.frame(height: 48) }
                 ForEach(monthDays, id: \.self) { day in
                     dayCell(day)
                 }
@@ -141,7 +138,7 @@ struct StreakDetailView: View {
             VStack(spacing: 2) {
                 Text("\(day)")
                     .font(.subheadline.weight(isToday || isActive ? .semibold : .regular).monospacedDigit())
-                    .foregroundStyle(isFuture ? Color.secondary.opacity(0.5) : (isToday ? Color.orange : CaseWisePalette.ink))
+                    .foregroundStyle(isFuture ? Color.secondary.opacity(0.5) : (isToday ? CaseWisePalette.accent : CaseWisePalette.ink))
                 Group {
                     if isActive {
                         Image(systemName: "checkmark.circle.fill")
@@ -153,7 +150,7 @@ struct StreakDetailView: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 46)
+            .frame(minHeight: 48)
             .background {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(isSelected ? Self.doneGreen.opacity(0.14) : Color.clear)
@@ -194,7 +191,7 @@ struct StreakDetailView: View {
     private func stat(_ value: String, _ title: String, tint: Color) -> some View {
         VStack(spacing: 4) {
             Text(value).font(.title2.bold().monospacedDigit()).foregroundStyle(tint)
-            Text(title).font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
     }
@@ -225,7 +222,7 @@ private struct DayActivityCard: View {
                     .foregroundStyle(.secondary)
             } else {
                 if !activity.caseIDs.isEmpty {
-                    sectionTitle("CASES READ")
+                    sectionTitle("Cases Read")
                     ForEach(activity.caseIDs, id: \.self) { id in
                         if let legalCase = casesByID[id] {
                             NavigationLink(value: legalCase) {
@@ -238,7 +235,7 @@ private struct DayActivityCard: View {
                     }
                 }
                 if !activity.quizAttempts.isEmpty {
-                    sectionTitle("QUIZZES")
+                    sectionTitle("Quizzes")
                     ForEach(activity.quizAttempts) { attempt in
                         row(icon: "checklist",
                             title: quizName(attempt.quizID),
@@ -247,7 +244,7 @@ private struct DayActivityCard: View {
                     }
                 }
                 if activity.totalStudySeconds >= 60 {
-                    sectionTitle("STUDY TIME")
+                    sectionTitle("Study Time")
                     ForEach(activity.studySecondsByCategory.sorted { $0.value > $1.value }, id: \.key) { category, seconds in
                         row(icon: "clock.fill", title: category, subtitle: duration(seconds), chevron: false)
                     }
@@ -261,8 +258,7 @@ private struct DayActivityCard: View {
 
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
-            .font(.caption2.weight(.bold))
-            .tracking(0.8)
+            .font(.caption.weight(.bold))
             .foregroundStyle(.secondary)
             .padding(.top, 2)
     }
@@ -271,9 +267,9 @@ private struct DayActivityCard: View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(CaseWisePalette.ink)
-                .frame(width: 32, height: 32)
-                .background(CaseWisePalette.chip, in: .rect(cornerRadius: 9, style: .continuous))
+                .foregroundStyle(CaseWisePalette.accent)
+                .scaledFrame(width: 32, height: 32)
+                .background(CaseWisePalette.accent.opacity(0.12), in: .rect(cornerRadius: 10, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))

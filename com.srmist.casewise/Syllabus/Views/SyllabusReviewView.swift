@@ -28,8 +28,6 @@ struct SyllabusReviewView: View {
             SyllabusTheme.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                SyllabusHeader(title: "Review syllabus")
-
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 16) {
                         sourceCard
@@ -42,7 +40,7 @@ struct SyllabusReviewView: View {
                             .padding(.top, 4)
                         if let errorMessage { ErrorBanner(message: errorMessage) }
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 16)
                     .padding(.bottom, 20)
                 }
 
@@ -58,15 +56,16 @@ struct SyllabusReviewView: View {
                     .disabled(isSaving)
 
                     Button("Choose a different file") { dismiss() }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(SyllabusTheme.accent)
+                        .buttonStyle(TextLinkButtonStyle())
+                        .padding(.vertical, 8)
                         .disabled(isSaving)
                 }
-                .padding(.horizontal, 24)
+                .padding(.horizontal, 16)
                 .padding(.vertical, 12)
             }
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Review Syllabus")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var sourceCard: some View {
@@ -74,9 +73,9 @@ struct SyllabusReviewView: View {
             Image(systemName: syllabus.source.format.systemImage)
                 .font(.title3)
                 .foregroundStyle(.red.opacity(0.8))
-                .frame(width: 38, height: 44)
+                .scaledFrame(width: 38, height: 44)
                 .background(Color.red.opacity(0.1), in: .rect(cornerRadius: 8))
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(syllabus.programme ?? syllabus.source.originalFileName)
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(SyllabusTheme.ink)
@@ -89,8 +88,8 @@ struct SyllabusReviewView: View {
             }
             Spacer()
         }
-        .padding(14)
-        .background(SyllabusTheme.card, in: .rect(cornerRadius: 14))
+        .padding(16)
+        .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
     }
 
     private var summaryBanner: some View {
@@ -108,8 +107,8 @@ struct SyllabusReviewView: View {
             }
             Spacer()
         }
-        .padding(14)
-        .background(SyllabusTheme.mutedCard, in: .rect(cornerRadius: 14))
+        .padding(16)
+        .background(SyllabusTheme.mutedCard, in: .rect(cornerRadius: 20))
         .accessibilityElement(children: .combine)
     }
 

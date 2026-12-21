@@ -8,9 +8,9 @@ struct SyllabusOutlineView: View {
     @State private var questions: [QuizQuestion] = []
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 16) {
             ForEach(syllabus.semesters) { semester in
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 12) {
                     Text(semester.title ?? "Semester not stated")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(semester.title == nil ? SyllabusTheme.secondaryText : SyllabusTheme.heading)
@@ -49,18 +49,17 @@ private struct SubjectCard: View {
             Button {
                 withAnimation(.snappy) { isExpanded.toggle() }
             } label: {
-                HStack(spacing: 14) {
+                HStack(spacing: 12) {
                     Image(systemName: "book.closed")
                         .font(.title3)
-                        .foregroundStyle(CaseWisePalette.ink.opacity(0.75))
-                        .frame(width: 44, height: 44)
-                        .background(SyllabusTheme.iconTile, in: .rect(cornerRadius: 10))
+                        .foregroundStyle(CaseWisePalette.accent)
+                        .scaledFrame(width: 44, height: 44)
+                        .background(CaseWisePalette.accent.opacity(0.12), in: .rect(cornerRadius: 10))
 
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: 4) {
                         if let code = subject.code {
                             Text(code)
-                                .font(.caption2.weight(.semibold))
-                                .tracking(0.5)
+                                .font(.caption.weight(.semibold))
                                 .foregroundStyle(SyllabusTheme.secondaryText)
                         }
                         Text(subject.title ?? "Subject title not stated")
@@ -77,7 +76,7 @@ private struct SubjectCard: View {
                     Spacer()
                     Image(systemName: "chevron.down")
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(Color.gray.opacity(0.5))
+                        .foregroundStyle(Color.secondary)
                         .rotationEffect(.degrees(isExpanded ? 180 : 0))
                 }
                 .padding(12)
@@ -87,17 +86,17 @@ private struct SubjectCard: View {
             .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
             if isExpanded {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 12) {
                     ForEach(subject.units) { unit in
                         UnitSection(subject: subject, unit: unit, isInteractive: isInteractive, questions: questions)
                     }
                 }
-                .padding(.horizontal, 14)
-                .padding(.bottom, 14)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
                 .transition(.opacity)
             }
         }
-        .background(SyllabusTheme.card, in: .rect(cornerRadius: 14))
+        .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
     }
 }
 
@@ -114,7 +113,7 @@ private struct UnitSection: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 if let title = unit.title {
                     Text(title)
@@ -124,15 +123,14 @@ private struct UnitSection: View {
                 Spacer(minLength: 4)
                 if isInteractive, !unitQuestionIDs.isEmpty {
                     NavigationLink("Practice unit") { QuizQuestionsView(questionIDs: unitQuestionIDs) }
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(SyllabusTheme.accent)
+                        .buttonStyle(TextLinkButtonStyle())
                 }
             }
             if isInteractive {
                 MappedCompletionText(caseIDsKey: .unit(unit.id))
             }
             ForEach(unit.topics) { topic in
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 4) {
                     if isInteractive {
                         NavigationLink {
                             SyllabusTopicDetailView(location: SyllabusTopicLocation(subject: subject, unit: unit, topic: topic, order: 0))
@@ -147,14 +145,14 @@ private struct UnitSection: View {
                                 let count = store.caseIDs(inTopic: topic.id).count
                                 if count > 0 {
                                     Text(count == 1 ? "1 case" : "\(count) cases")
-                                        .font(.caption2.weight(.semibold))
+                                        .font(.caption.weight(.semibold))
                                         .foregroundStyle(SyllabusTheme.accent)
                                 }
                                 Image(systemName: "chevron.right")
-                                    .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(Color.gray.opacity(0.5))
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(Color.secondary)
                             }
-                            .padding(.vertical, 6)
+                            .frame(minHeight: 44)
                             .contentShape(.rect) // the gap between title and chevron is tappable too
                         }
                         .buttonStyle(.plain)
@@ -173,7 +171,7 @@ private struct UnitSection: View {
                                 .font(.caption)
                                 .foregroundStyle(SyllabusTheme.secondaryText)
                         }
-                        .padding(.leading, 14)
+                        .padding(.leading, 16)
                     }
                 }
             }
@@ -196,7 +194,7 @@ struct SyllabusDetailsCard: View {
             Divider().padding(.leading, 16)
             row(title: "Programme", value: syllabus.programme)
         }
-        .background(SyllabusTheme.card, in: .rect(cornerRadius: 14))
+        .background(SyllabusTheme.card, in: .rect(cornerRadius: 20))
     }
 
     private func row(title: String, value: String?) -> some View {
@@ -235,7 +233,7 @@ private struct MappedCompletionText: View {
             Text(completion.isComplete
                  ? "All \(completion.mappedCases) mapped case studies read"
                  : "\(completion.completedCases) of \(completion.mappedCases) mapped case studies read")
-                .font(.caption2.weight(.medium))
+                .font(.caption.weight(.medium))
                 .foregroundStyle(completion.isComplete ? SyllabusTheme.successText : SyllabusTheme.secondaryText)
         }
     }
