@@ -1,7 +1,7 @@
 import Foundation
 import Combine
 
-struct QuizAttempt: Codable, Identifiable {
+nonisolated struct QuizAttempt: Codable, Identifiable, Sendable {
     let id: UUID
     let quizID: String
     let correctAnswers: Int
