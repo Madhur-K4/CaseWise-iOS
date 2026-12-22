@@ -19,6 +19,7 @@ private struct QuizTopicGroup: Identifiable {
 
 struct SubjectWiseQuizSelectionView: View {
     @EnvironmentObject private var progress: ProgressStore
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @Environment(\.dismiss) private var dismiss
     @State private var questions: [QuizQuestion] = []
     @State private var cases: [LegalCase] = []
@@ -79,7 +80,7 @@ struct SubjectWiseQuizSelectionView: View {
                     ContentUnavailableView("Unable to Load Quiz Topics", systemImage: "exclamationmark.triangle", description: Text(errorMessage))
                 } else if topicGroups.isEmpty {
                     ContentUnavailableView("No Questions Here", systemImage: "questionmark.circle",
-                                           description: Text("No bundled questions match this subject and difficulty. Try another filter."))
+                                           description: Text("No generated questions match this subject and difficulty yet. Open a case study to generate its questions, or try another filter."))
                 } else {
                     Text("\(topicGroups.count) case\(topicGroups.count == 1 ? "" : "s") · \(topicGroups.map(\.questions.count).reduce(0, +)) questions")
                         .font(.footnote.weight(.medium))
@@ -214,18 +215,24 @@ struct SubjectWiseQuizSelectionView: View {
     }
 
     private func loadContent() {
+        questions = CriticalThinkingQuestionPool.studied(quizStore.allQuestions, completedCaseIDs: progress.completedCaseIDs)
         do {
             cases = try CaseRepository.loadCases()
-            let bundled = try CaseRepository.loadQuizQuestions()
-            questions = CriticalThinkingQuestionPool.studied(bundled, completedCaseIDs: progress.completedCaseIDs)
-            if initialTopic != nil, let first = topicGroups.first {
-                selectedCaseID = first.caseID
-                questionCount = max(1, first.questions.count)
-            }
-        } catch { errorMessage = error.localizedDescription }
+        } catch {
+            errorMessage = error.localizedDescription
+            return
+        }
+        if initialTopic != nil, let first = topicGroups.first {
+            selectedCaseID = first.caseID
+            questionCount = max(1, first.questions.count)
+        }
     }
 }
 
 #Preview {
-    NavigationStack { SubjectWiseQuizSelectionView().environmentObject(ProgressStore()) }
+    NavigationStack {
+        SubjectWiseQuizSelectionView()
+            .environmentObject(ProgressStore())
+            .environment(GeneratedQuizStore())
+    }
 }

@@ -6,6 +6,7 @@ private enum CriticalThinkingMode { case random, ipcToBNS }
 
 struct CriticalThinkingQuizView: View {
     @EnvironmentObject private var progress: ProgressStore
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @Environment(\.dismiss) private var dismiss
     @State private var allQuestions: [QuizQuestion] = []
     @State private var casesByID: [String: LegalCase] = [:]
@@ -65,6 +66,12 @@ struct CriticalThinkingQuizView: View {
                                 .padding(16)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
+                            } else if allQuestions.isEmpty {
+                                Text("Open a case study to generate its questions first — Critical Thinking draws on cases you've already practised.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                                    .padding(16)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
                             } else {
                                 AdaptiveRow(spacing: 12) {
                                     stat("\(allQuestions.count)", "Questions")
@@ -204,16 +211,21 @@ struct CriticalThinkingQuizView: View {
     }
 
     private func loadQuestions() {
+        allQuestions = CriticalThinkingQuestionPool.studied(quizStore.allQuestions, completedCaseIDs: progress.completedCaseIDs)
         do {
-            let bundled = try CaseRepository.loadQuizQuestions()
-            allQuestions = CriticalThinkingQuestionPool.studied(bundled, completedCaseIDs: progress.completedCaseIDs)
             casesByID = Dictionary(uniqueKeysWithValues: try CaseRepository.loadCases().map { ($0.id, $0) })
-            if allQuestions.isEmpty { errorMessage = "There are no bundled quiz questions yet." }
-            if !countChoices.contains(selectedQuestionCount) { selectedQuestionCount = countChoices.first ?? 0 }
-        } catch { errorMessage = error.localizedDescription }
+        } catch {
+            errorMessage = error.localizedDescription
+            return
+        }
+        if !countChoices.contains(selectedQuestionCount) { selectedQuestionCount = countChoices.first ?? 0 }
     }
 }
 
 #Preview {
-    NavigationStack { CriticalThinkingQuizView().environmentObject(ProgressStore()) }
+    NavigationStack {
+        CriticalThinkingQuizView()
+            .environmentObject(ProgressStore())
+            .environment(GeneratedQuizStore())
+    }
 }
