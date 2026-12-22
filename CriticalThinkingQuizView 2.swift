@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Sets up a mixed critical-thinking quiz, then runs it one question at a time with
 /// answers revealed at the end.
+private enum CriticalThinkingMode { case random, ipcToBNS }
+
 struct CriticalThinkingQuizView: View {
     @EnvironmentObject private var progress: ProgressStore
     @Environment(\.dismiss) private var dismiss
@@ -11,6 +13,10 @@ struct CriticalThinkingQuizView: View {
     @State private var selectedQuestionCount = 10
     @State private var session: QuizSessionConfig?
     @State private var navigateToSubjectSelection = false
+    @State private var mode: CriticalThinkingMode = .random
+    @State private var isGeneratingIPCBNS = false
+    @State private var ipcBNSError: String?
+    var statuteComparisonGenerator: any StatuteComparisonQuestionGenerating = AIStatuteComparisonQuestionGenerator()
 
     private var countChoices: [Int] {
         let choices = [5, 10, 15, 20].filter { $0 <= allQuestions.count }
@@ -18,6 +24,16 @@ struct CriticalThinkingQuizView: View {
     }
 
     private var caseCount: Int { Set(allQuestions.map(\.caseID)).count }
+
+    private var startDisabled: Bool { mode == .ipcToBNS ? ipcBNSCandidateCases.isEmpty : allQuestions.isEmpty }
+
+    /// Cases citing a statute from the IPC/BNS transition, preferring ones already studied;
+    /// falls back to the whole catalogue before anything has been studied.
+    private var ipcBNSCandidateCases: [LegalCase] {
+        let withEra = casesByID.values.filter { ($0.relevantStatutes ?? []).contains { StatuteReference($0).era != nil } }
+        let studied = withEra.filter { progress.completedCaseIDs.contains($0.id) }
+        return Array(studied.isEmpty ? withEra : studied)
+    }
 
     var body: some View {
         ZStack {
@@ -29,22 +45,44 @@ struct CriticalThinkingQuizView: View {
                         if let errorMessage {
                             ContentUnavailableView("Unable to Load Questions", systemImage: "exclamationmark.triangle", description: Text(errorMessage))
                         } else {
-                            AdaptiveRow(spacing: 12) {
-                                stat("\(allQuestions.count)", "Questions")
-                                stat("\(caseCount)", "Cases")
-                                stat(progress.averageQuizScore.map { "\($0)%" } ?? "—", "Your average")
+                            HStack(spacing: 0) {
+                                modeButton("Random mix", selected: mode == .random) { mode = .random }
+                                modeButton("IPC → BNS", selected: mode == .ipcToBNS) { mode = .ipcToBNS }
                             }
+                            .padding(4)
+                            .background(CaseWisePalette.chip, in: Capsule())
 
-                            VStack(alignment: .leading, spacing: 12) {
-                                Text("Number of questions").font(.subheadline.weight(.semibold))
-                                Picker("Number of questions", selection: $selectedQuestionCount) {
-                                    ForEach(countChoices, id: \.self) { Text("\($0)").tag($0) }
+                            if mode == .ipcToBNS {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text("Generates AI questions on the transition from IPC/CrPC/Evidence Act to "
+                                         + "BNS/BNSS/BSA, anchored on cases you've studied.")
+                                        .font(.footnote).foregroundStyle(.secondary)
+                                    stat("\(ipcBNSCandidateCases.count)", "Eligible cases")
+                                    if let ipcBNSError {
+                                        Text(ipcBNSError).font(.caption2).foregroundStyle(.secondary)
+                                    }
                                 }
-                                .pickerStyle(.segmented)
-                                .controlSize(.large)
+                                .padding(16)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
+                            } else {
+                                AdaptiveRow(spacing: 12) {
+                                    stat("\(allQuestions.count)", "Questions")
+                                    stat("\(caseCount)", "Cases")
+                                    stat(progress.averageQuizScore.map { "\($0)%" } ?? "—", "Your average")
+                                }
+
+                                VStack(alignment: .leading, spacing: 12) {
+                                    Text("Number of questions").font(.subheadline.weight(.semibold))
+                                    Picker("Number of questions", selection: $selectedQuestionCount) {
+                                        ForEach(countChoices, id: \.self) { Text("\($0)").tag($0) }
+                                    }
+                                    .pickerStyle(.segmented)
+                                    .controlSize(.large)
+                                }
+                                .padding(16)
+                                .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
                             }
-                            .padding(16)
-                            .background(CaseWisePalette.softCard, in: RoundedRectangle(cornerRadius: 20))
 
                             Button { navigateToSubjectSelection = true } label: {
                                 HStack(spacing: 12) {
@@ -79,13 +117,19 @@ struct CriticalThinkingQuizView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                Button(action: start) {
-                    Label("Start Quiz", systemImage: "play.fill")
-                        .font(.headline)
-                        .foregroundStyle(.white).frame(maxWidth: .infinity).frame(minHeight: 50)
-                        .background(allQuestions.isEmpty ? Color.primary.opacity(0.35) : CaseWisePalette.primaryFill, in: Capsule())
+                Button {
+                    if mode == .ipcToBNS { Task { await startIPCBNS() } } else { start() }
+                } label: {
+                    if isGeneratingIPCBNS {
+                        ProgressView().tint(.white).frame(maxWidth: .infinity).frame(minHeight: 50)
+                    } else {
+                        Label("Start Quiz", systemImage: "play.fill")
+                            .font(.headline)
+                            .foregroundStyle(.white).frame(maxWidth: .infinity).frame(minHeight: 50)
+                            .background(startDisabled ? Color.primary.opacity(0.35) : CaseWisePalette.primaryFill, in: Capsule())
+                    }
                 }
-                .disabled(allQuestions.isEmpty)
+                .disabled(startDisabled || isGeneratingIPCBNS)
                 .padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
@@ -102,6 +146,42 @@ struct CriticalThinkingQuizView: View {
     private func start() {
         let questions = Array(allQuestions.shuffled().prefix(selectedQuestionCount))
         session = QuizSessionConfig(title: "Critical Thinking", questions: questions, quizID: "criminal-law-critical-thinking")
+    }
+
+    /// Generates a handful of IPC/BNS transition questions across a few eligible cases.
+    /// Each case's own generator call is independent, so one case failing doesn't block the rest.
+    private func startIPCBNS() async {
+        isGeneratingIPCBNS = true
+        ipcBNSError = nil
+        defer { isGeneratingIPCBNS = false }
+        let candidates = Array(ipcBNSCandidateCases.shuffled().prefix(3))
+        guard !candidates.isEmpty else {
+            ipcBNSError = "No studied case cites a statute from the IPC/BNS transition yet."
+            return
+        }
+        var generated: [QuizQuestion] = []
+        var lastError: String?
+        for legalCase in candidates {
+            do {
+                generated += try await statuteComparisonGenerator.generateQuestions(for: legalCase, count: 2)
+            } catch {
+                lastError = error.localizedDescription
+            }
+        }
+        guard !generated.isEmpty else {
+            ipcBNSError = lastError ?? "Couldn't generate any IPC/BNS questions."
+            return
+        }
+        session = QuizSessionConfig(title: "IPC \u{2192} BNS", questions: generated, quizID: "ipc-bns-critical-thinking")
+    }
+
+    private func modeButton(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.subheadline.weight(.semibold))
+                .foregroundStyle(selected ? Color.white : CaseWisePalette.ink)
+                .frame(maxWidth: .infinity).frame(height: 40)
+                .background(selected ? CaseWisePalette.primaryFill : Color.clear, in: Capsule())
+        }.buttonStyle(.plain)
     }
 
     private func stat(_ value: String, _ label: String) -> some View {
