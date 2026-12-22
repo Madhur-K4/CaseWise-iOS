@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CaseStudyView: View {
     @EnvironmentObject private var progress: ProgressStore
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @Environment(\.dismiss) private var dismiss
     @State private var questions: [QuizQuestion] = []
     @State private var quizSession: QuizSessionConfig?
@@ -9,12 +10,12 @@ struct CaseStudyView: View {
     @State private var hasPromptedForQuiz = false
     @State private var quizFinished = false
     @State private var reachedEnd = false
-    @State private var isGeneratingQuestions = false
     @State private var questionGenerationError: String?
     let legalCase: LegalCase
     /// Part of today's study plan: the case study leads straight into its quiz.
     var guidedPlan = false
-    var questionGenerator: any CaseQuestionGenerating = AICaseQuestionGenerator()
+
+    private var isGeneratingQuestions: Bool { quizStore.isGenerating(legalCase.id) }
 
     var body: some View {
         ZStack {
@@ -58,8 +59,7 @@ struct CaseStudyView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .task {
-            do { questions = try CaseRepository.loadQuizQuestions().filter { $0.caseID == legalCase.id } }
-            catch { questions = [] }
+            await loadQuestions()
             promptForQuizIfNeeded()
         }
         .alert("Ready for the quiz?", isPresented: $askForQuiz) {
@@ -89,7 +89,8 @@ extension CaseStudyView {
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(quizFinished ? Color(red: 0.15, green: 0.65, blue: 0.55) : CaseWisePalette.ink)
             Text(questions.isEmpty
-                 ? "You've finished reading this case. Mark it as read to track your progress."
+                 ? (isGeneratingQuestions ? "Preparing a quiz for this case…"
+                    : "You've finished reading this case. Mark it as read to track your progress.")
                  : (quizFinished ? "Your quiz result has been saved. You can retake it any time."
                                  : "Test what you've learned with \(questions.count) question\(questions.count == 1 ? "" : "s") on this case."))
                 .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -161,13 +162,20 @@ extension CaseStudyView {
         quizSession = QuizSessionConfig(title: legalCase.title, questions: questions, quizID: "case-\(legalCase.id)")
     }
 
-    func generateMoreQuestions() async {
-        isGeneratingQuestions = true
+    func loadQuestions() async {
         questionGenerationError = nil
-        defer { isGeneratingQuestions = false }
         do {
-            let generated = try await questionGenerator.generateQuestions(for: legalCase, count: 4)
-            questions.append(contentsOf: generated)
+            questions = try await quizStore.ensureQuestions(for: legalCase)
+        } catch {
+            questions = []
+            questionGenerationError = error.localizedDescription
+        }
+    }
+
+    func generateMoreQuestions() async {
+        questionGenerationError = nil
+        do {
+            questions = try await quizStore.generateMore(for: legalCase)
         } catch {
             questionGenerationError = error.localizedDescription
         }
@@ -178,5 +186,6 @@ extension CaseStudyView {
     NavigationStack {
         CaseStudyView(legalCase: try! CaseRepository.loadCases().first!)
             .environmentObject(ProgressStore())
+            .environment(GeneratedQuizStore())
     }
 }

@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Loads bundled questions (all, or the given IDs in order) and runs them as one quiz.
-/// Answers are reviewed at the end; see `QuizSessionView`.
+/// Loads AI-generated questions already saved by `GeneratedQuizStore` (all, or the given IDs in
+/// order) and runs them as one quiz. Answers are reviewed at the end; see `QuizSessionView`.
 struct QuizQuestionsView: View {
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @State private var questions: [QuizQuestion] = []
     @State private var casesByID: [String: LegalCase] = [:]
     @State private var errorMessage: String?
@@ -52,7 +53,7 @@ struct QuizQuestionsView: View {
     private func loadQuiz() {
         guard !isLoaded else { return }
         do {
-            let allQuestions = try CaseRepository.loadQuizQuestions()
+            let allQuestions = quizStore.allQuestions
             if let ids = requestedQuestionIDs {
                 let byID = Dictionary(uniqueKeysWithValues: allQuestions.map { ($0.id, $0) })
                 questions = ids.compactMap { byID[$0] }
@@ -60,12 +61,16 @@ struct QuizQuestionsView: View {
                 questions = allQuestions
             }
             casesByID = Dictionary(uniqueKeysWithValues: try CaseRepository.loadCases().map { ($0.id, $0) })
-            if questions.isEmpty { errorMessage = "There are no bundled questions for this selection." }
+            if questions.isEmpty { errorMessage = "There are no generated questions for this selection yet." }
             isLoaded = true
         } catch { errorMessage = error.localizedDescription }
     }
 }
 
 #Preview {
-    NavigationStack { QuizQuestionsView().environmentObject(ProgressStore()) }
+    NavigationStack {
+        QuizQuestionsView()
+            .environmentObject(ProgressStore())
+            .environment(GeneratedQuizStore())
+    }
 }
