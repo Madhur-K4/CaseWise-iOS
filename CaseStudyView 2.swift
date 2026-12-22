@@ -9,9 +9,12 @@ struct CaseStudyView: View {
     @State private var hasPromptedForQuiz = false
     @State private var quizFinished = false
     @State private var reachedEnd = false
+    @State private var isGeneratingQuestions = false
+    @State private var questionGenerationError: String?
     let legalCase: LegalCase
     /// Part of today's study plan: the case study leads straight into its quiz.
     var guidedPlan = false
+    var questionGenerator: any CaseQuestionGenerating = AICaseQuestionGenerator()
 
     var body: some View {
         ZStack {
@@ -92,6 +95,19 @@ extension CaseStudyView {
                         .background(CaseWisePalette.primaryFill, in: Capsule())
                 }
             }
+            Button { Task { await generateMoreQuestions() } } label: {
+                if isGeneratingQuestions {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Label("Generate more questions with AI", systemImage: "sparkles")
+                }
+            }
+            .font(.footnote.weight(.semibold))
+            .buttonStyle(.bordered)
+            .disabled(isGeneratingQuestions)
+            if let questionGenerationError {
+                Text(questionGenerationError).font(.caption2).foregroundStyle(.secondary)
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -137,6 +153,18 @@ extension CaseStudyView {
 
     func startQuiz() {
         quizSession = QuizSessionConfig(title: legalCase.title, questions: questions, quizID: "case-\(legalCase.id)")
+    }
+
+    func generateMoreQuestions() async {
+        isGeneratingQuestions = true
+        questionGenerationError = nil
+        defer { isGeneratingQuestions = false }
+        do {
+            let generated = try await questionGenerator.generateQuestions(for: legalCase, count: 4)
+            questions.append(contentsOf: generated)
+        } catch {
+            questionGenerationError = error.localizedDescription
+        }
     }
 }
 
