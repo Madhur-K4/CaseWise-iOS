@@ -46,14 +46,14 @@ struct AIChatClientTests {
         }
     }
 
-    @Test("Decodes the first choice's content on success")
+    @Test("Decodes the first choice's content on success, using a pinned model")
     func successfulCompletion() async throws {
         StubURLProtocol.handler = { request in
             #expect(request.url?.absoluteString == "http://localhost:8000/v1/chat/completions")
             let json = #"{"choices":[{"message":{"content":"the answer"}}]}"#
             return (Data(json.utf8), 200)
         }
-        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", session: stubbedSession())
+        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", model: "test-model", session: stubbedSession())
         let result = try await client.complete(system: "sys", user: "hello")
         #expect(result == "the answer")
     }
@@ -61,7 +61,7 @@ struct AIChatClientTests {
     @Test("Surfaces an empty-completion error instead of returning blank text")
     func emptyCompletion() async throws {
         StubURLProtocol.handler = { _ in (Data(#"{"choices":[{"message":{"content":""}}]}"#.utf8), 200) }
-        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", session: stubbedSession())
+        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", model: "test-model", session: stubbedSession())
         await #expect(throws: AIChatError.emptyCompletion) {
             try await client.complete(system: "sys", user: "hello")
         }
@@ -70,9 +70,60 @@ struct AIChatClientTests {
     @Test("Surfaces an invalid-response error instead of crashing on malformed JSON")
     func malformedResponse() async throws {
         StubURLProtocol.handler = { _ in (Data("not json".utf8), 200) }
-        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", session: stubbedSession())
+        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", model: "test-model", session: stubbedSession())
         await #expect(throws: AIChatError.invalidResponse) {
             try await client.complete(system: "sys", user: "hello")
         }
+    }
+
+    @Test("Builds the models URL with or without a trailing slash")
+    func modelsURLBuilding() {
+        #expect(OpenAICompatibleChatClient.modelsURL(for: "http://localhost:8000/v1")?.absoluteString
+                == "http://localhost:8000/v1/models")
+        #expect(OpenAICompatibleChatClient.modelsURL(for: "http://localhost:8000/v1/")?.absoluteString
+                == "http://localhost:8000/v1/models")
+    }
+
+    @Test("Asks the server what it's serving when no model is pinned, and uses that model in the request")
+    func discoversModelWhenUnpinned() async throws {
+        StubURLProtocol.handler = { request in
+            if request.url?.path.hasSuffix("/models") == true {
+                return (Data(#"{"data":[{"id":"GSMS-B/Indian-Legal-Llama-3.2-3B"}]}"#.utf8), 200)
+            }
+            let body = (try? JSONSerialization.jsonObject(with: request.httpBodyStreamData() ?? Data())) as? [String: Any]
+            #expect(body?["model"] as? String == "GSMS-B/Indian-Legal-Llama-3.2-3B")
+            return (Data(#"{"choices":[{"message":{"content":"the answer"}}]}"#.utf8), 200)
+        }
+        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", model: nil, session: stubbedSession())
+        let result = try await client.complete(system: "sys", user: "hello")
+        #expect(result == "the answer")
+    }
+
+    @Test("Surfaces a clear error when the server serves no model at all")
+    func noModelAvailable() async throws {
+        StubURLProtocol.handler = { _ in (Data(#"{"data":[]}"#.utf8), 200) }
+        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", model: nil, session: stubbedSession())
+        await #expect(throws: AIChatError.noModelAvailable) {
+            try await client.complete(system: "sys", user: "hello")
+        }
+    }
+}
+
+private extension URLRequest {
+    /// `httpBody` is nil once `URLSession` hands the request to a `URLProtocol`; read the
+    /// stream instead so stubbed tests can still inspect what was sent.
+    func httpBodyStreamData() -> Data? {
+        guard let stream = httpBodyStream else { return nil }
+        stream.open()
+        defer { stream.close() }
+        var data = Data()
+        let bufferSize = 4096
+        var buffer = [UInt8](repeating: 0, count: bufferSize)
+        while stream.hasBytesAvailable {
+            let read = stream.read(&buffer, maxLength: bufferSize)
+            guard read > 0 else { break }
+            data.append(buffer, count: read)
+        }
+        return data
     }
 }
