@@ -107,6 +107,33 @@ struct AIChatClientTests {
             try await client.complete(system: "sys", user: "hello")
         }
     }
+
+    @Test("completeStructured sends a response_format schema, not just prompt wording")
+    func structuredRequestIncludesSchema() async throws {
+        StubURLProtocol.handler = { request in
+            let body = (try? JSONSerialization.jsonObject(with: request.httpBodyStreamData() ?? Data())) as? [String: Any]
+            let responseFormat = body?["response_format"] as? [String: Any]
+            #expect(responseFormat?["type"] as? String == "json_schema")
+            let jsonSchema = responseFormat?["json_schema"] as? [String: Any]
+            #expect(jsonSchema?["name"] as? String == "test_schema")
+            let schema = jsonSchema?["schema"] as? [String: Any]
+            #expect(schema?["type"] as? String == "object")
+            return (Data(#"{"choices":[{"message":{"content":"ok"}}]}"#.utf8), 200)
+        }
+        let client = OpenAICompatibleChatClient(baseURL: "http://localhost:8000/v1", model: "test-model", session: stubbedSession())
+        let schema = AIJSONSchema.object(properties: [("field", .string)], required: ["field"])
+        let result = try await client.completeStructured(system: "sys", user: "hello", schemaName: "test_schema", schema: schema)
+        #expect(result == "ok")
+    }
+
+    @Test("A fake client without completeStructured falls back to plain complete")
+    func defaultCompleteStructuredFallsBack() async throws {
+        struct FakeClient: AIChatClient {
+            func complete(system: String, user: String) async throws -> String { "fallback" }
+        }
+        let result = try await FakeClient().completeStructured(system: "sys", user: "hello", schemaName: "x", schema: .string)
+        #expect(result == "fallback")
+    }
 }
 
 private extension URLRequest {
