@@ -33,16 +33,6 @@ struct CaseCatalogueTests {
         #expect(punnayya.allCitations.count == 3)
     }
 
-    @Test("Every bundled quiz refers to an existing case and has a valid answer")
-    func quizRelationships() throws {
-        let caseIDs = Set(try CaseRepository.loadCases().map(\.id))
-        let questions = try CaseRepository.loadQuizQuestions()
-        #expect(questions.count == 70)
-        #expect(Set(questions.map(\.caseID)) == caseIDs) // every case has practice questions
-        #expect(questions.allSatisfy { caseIDs.contains($0.caseID) })
-        #expect(questions.allSatisfy { $0.options.indices.contains($0.correctAnswerIndex) })
-    }
-
     private func makeQuestion(_ fields: [String: any Sendable] = [:]) throws -> QuizQuestion {
         var record: [String: any Sendable] = [
             "id": "q1", "caseID": "case001", "question": "Q?",

@@ -10,16 +10,10 @@ enum CaseRepository {
         }
     }
 
-    static func loadQuizQuestions(from bundle: Bundle = .main) throws -> [QuizQuestion] {
-        let questions: [QuizQuestion] = try decode("Quizzes", from: bundle)
-        try validateUniqueIDs(questions.map(\.id), collection: "quiz questions")
-        let caseIDs = Set(try loadCases(from: bundle).map(\.id))
-        try validate(questions, caseIDs: caseIDs)
-        return questions
-    }
-
-    /// Checks each question so new (hand-written or AI-generated) questions can't enter the
-    /// library with a dangling case reference, an unusable answer index, or blank hint/citation text.
+    /// Checks a case's AI-generated questions (from `AICaseQuestionGenerator`, via
+    /// `GeneratedQuizStore`) so a dangling case reference, an unusable answer index, or blank
+    /// hint/citation text never reaches the student. Quizzes aren't bundled — every question
+    /// is generated on demand — so there's no `loadQuizQuestions()` to pair this with.
     ///
     /// `nonisolated` so AI generators (which run off the main actor) can validate their own
     /// output before returning it.
