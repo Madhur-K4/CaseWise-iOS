@@ -15,7 +15,7 @@ nonisolated enum AIConfig {
     static let productionBaseURL: String? = nil
 
     static var baseURL: String? {
-        if let override = localOverrideBaseURL, !override.isEmpty {
+        if let override = localConfig?["AI_BASE_URL"], !override.isEmpty {
             return override
         }
         #if DEBUG
@@ -25,12 +25,19 @@ nonisolated enum AIConfig {
         #endif
     }
 
-    private static var localOverrideBaseURL: String? {
+    /// Pins a specific model name when `Config.local.json` sets `AI_MODEL`. Otherwise `nil`,
+    /// meaning `OpenAICompatibleChatClient` asks the server what it's serving — the model name
+    /// is as machine-specific as the port, so it's never hardcoded here either.
+    static var modelOverride: String? {
+        let override = localConfig?["AI_MODEL"]
+        return (override?.isEmpty ?? true) ? nil : override
+    }
+
+    private static var localConfig: [String: String]? {
         guard let url = Bundle.main.url(forResource: "Config.local", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: String] else {
+              let data = try? Data(contentsOf: url) else {
             return nil
         }
-        return json["AI_BASE_URL"]
+        return try? JSONSerialization.jsonObject(with: data) as? [String: String]
     }
 }
