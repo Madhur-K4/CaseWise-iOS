@@ -5,6 +5,7 @@ struct com_srmist_casewiseApp: App {
     @StateObject private var progressStore = ProgressStore()
     @State private var syllabusStore = SyllabusStore()
     @State private var vaultStore = VaultStore()
+    @State private var generatedQuizStore = GeneratedQuizStore()
     @State private var dailyCase = DailyCaseController()
     @State private var deepLinkRouter = CaseDeepLinkRouter()
     @Environment(\.scenePhase) private var scenePhase
@@ -17,6 +18,7 @@ struct com_srmist_casewiseApp: App {
             _progressStore = StateObject(wrappedValue: ProgressStore())
             _syllabusStore = State(initialValue: SyllabusStore())
             _vaultStore = State(initialValue: VaultStore())
+            _generatedQuizStore = State(initialValue: GeneratedQuizStore())
         }
         #endif
     }
@@ -27,6 +29,7 @@ struct com_srmist_casewiseApp: App {
                 .environmentObject(progressStore)
                 .environment(syllabusStore)
                 .environment(vaultStore)
+                .environment(generatedQuizStore)
                 .environment(dailyCase)
                 .environment(deepLinkRouter)
                 .task {
@@ -65,7 +68,7 @@ enum UITestSupport {
         if let bundleID = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: bundleID)
         }
-        for directory in [SyllabusFileStorage.defaultDirectory, VaultStore.defaultDirectory] {
+        for directory in [SyllabusFileStorage.defaultDirectory, VaultStore.defaultDirectory, GeneratedQuizFileStorage.defaultDirectory] {
             try? FileManager.default.removeItem(at: directory)
         }
         DailyCaseWidgetStore().clear()
