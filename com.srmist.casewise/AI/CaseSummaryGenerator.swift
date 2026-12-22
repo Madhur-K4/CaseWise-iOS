@@ -39,19 +39,32 @@ struct AICaseSummaryGenerator: CaseSummaryGenerating {
     var client: any AIChatClient = OpenAICompatibleChatClient()
 
     func generateSummary(for legalCase: LegalCase) async throws -> GeneratedCaseSummary {
-        let raw = try await client.complete(system: Self.systemPrompt, user: Self.userPrompt(for: legalCase))
+        let raw = try await client.completeStructured(system: Self.systemPrompt, user: Self.userPrompt(for: legalCase),
+                                                        schemaName: "case_summary", schema: Self.outputSchema)
         return try Self.parse(raw)
     }
 
     static let systemPrompt = """
     You summarise one law-school case study strictly from the text given to you. Never invent \
     facts, statutory provisions, judicial reasoning or a conclusion that isn't supported by that \
-    text. Respond with a JSON object only, no prose, no markdown fences, with exactly these keys: \
-    "issues" (array of strings, the legal issue(s) before the court), "rule" (string, the legal \
-    test or principle applied), "statute" (string, the statutory provisions relied on, or "Not \
-    specified in the judgment" if none are given), "application" (string, how the court applied \
-    the rule/statute to these facts), "conclusion" (string, the court's actual decision).
+    text. "issues" is the legal issue(s) before the court, "rule" is the legal test or principle \
+    applied, "statute" is the statutory provisions relied on (or "Not specified in the judgment" \
+    if none are given), "application" is how the court applied the rule/statute to these facts, \
+    "conclusion" is the court's actual decision.
     """
+
+    /// Mirrors `GeneratedSummaryPayload` exactly, so a schema-constrained server (e.g. vLLM's
+    /// `response_format: json_schema`) can't return anything `parse` would reject.
+    static let outputSchema = AIJSONSchema.object(
+        properties: [
+            ("issues", .array(items: .string)),
+            ("rule", .string),
+            ("statute", .string),
+            ("application", .string),
+            ("conclusion", .string),
+        ],
+        required: ["issues", "rule", "statute", "application", "conclusion"]
+    )
 
     static func userPrompt(for legalCase: LegalCase) -> String {
         var sections: [String] = [

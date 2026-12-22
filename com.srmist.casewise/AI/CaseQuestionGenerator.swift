@@ -26,7 +26,8 @@ struct AICaseQuestionGenerator: CaseQuestionGenerating {
     var client: any AIChatClient = OpenAICompatibleChatClient()
 
     func generateQuestions(for legalCase: LegalCase, count: Int = 4) async throws -> [QuizQuestion] {
-        let raw = try await client.complete(system: Self.systemPrompt, user: Self.userPrompt(for: legalCase, count: count))
+        let raw = try await client.completeStructured(system: Self.systemPrompt, user: Self.userPrompt(for: legalCase, count: count),
+                                                        schemaName: "case_questions", schema: Self.outputSchema(count: count))
         let questions = try Self.parse(raw, caseID: legalCase.id)
         guard questions.count == count else { throw CaseQuestionGeneratorError.countMismatch }
         try CaseRepository.validate(questions, caseIDs: [legalCase.id])
@@ -36,12 +37,27 @@ struct AICaseQuestionGenerator: CaseQuestionGenerating {
     static let systemPrompt = """
     You write multiple-choice questions for law students, based strictly on one case study. \
     Every fact, issue, statute and conclusion you reference must come from the case text given \
-    to you — never invent facts, provisions, reasoning or outcomes that aren't there. Respond \
-    with a JSON array only, no prose, no markdown fences. Each element has exactly these keys: \
-    "question" (string), "options" (array of exactly 4 strings), "correctAnswerIndex" (integer \
-    0-3), "explanation" (string), "hint" (string), "citation" (string referencing the case's own \
-    facts/judgment text, not an invented paragraph number).
+    to you — never invent facts, provisions, reasoning or outcomes that aren't there. "options" \
+    has exactly 4 strings, "correctAnswerIndex" is 0-3, "hint" nudges towards the right approach, \
+    "citation" references the case's own facts/judgment text, never an invented paragraph number.
     """
+
+    /// Mirrors `GeneratedQuestionPayload` exactly, with exactly `count` items, so a
+    /// schema-constrained server can't return anything `parse` would reject.
+    static func outputSchema(count: Int) -> AIJSONSchema {
+        let item = AIJSONSchema.object(
+            properties: [
+                ("question", .string),
+                ("options", .array(items: .string, minItems: 4, maxItems: 4)),
+                ("correctAnswerIndex", .integer),
+                ("explanation", .string),
+                ("hint", .string),
+                ("citation", .string),
+            ],
+            required: ["question", "options", "correctAnswerIndex", "explanation", "hint", "citation"]
+        )
+        return .array(items: item, minItems: count, maxItems: count)
+    }
 
     static func userPrompt(for legalCase: LegalCase, count: Int) -> String {
         var sections: [String] = [

@@ -18,7 +18,8 @@ struct AIStatuteComparisonQuestionGenerator: StatuteComparisonQuestionGenerating
         guard statutes.contains(where: { $0.era != nil }) else {
             throw StatuteComparisonQuestionGeneratorError.noComparableStatutes
         }
-        let raw = try await client.complete(system: Self.systemPrompt, user: Self.userPrompt(for: legalCase, statutes: statutes, count: count))
+        let raw = try await client.completeStructured(system: Self.systemPrompt, user: Self.userPrompt(for: legalCase, statutes: statutes, count: count),
+                                                        schemaName: "statute_comparison_questions", schema: AICaseQuestionGenerator.outputSchema(count: count))
         let questions = try AICaseQuestionGenerator.parse(raw, caseID: legalCase.id)
         guard questions.count == count else { throw CaseQuestionGeneratorError.countMismatch }
         try CaseRepository.validate(questions, caseIDs: [legalCase.id])
@@ -32,10 +33,7 @@ struct AIStatuteComparisonQuestionGenerator: StatuteComparisonQuestionGenerating
     If you are not certain of the exact corresponding section in the other code, write a question \
     about what changed in substance instead of naming an invented section number — never invent a \
     section number you are not sure of. Clearly distinguish "the law when this case was decided" \
-    from "the law today". Respond with a JSON array only, no prose, no markdown fences. Each \
-    element has exactly these keys: "question" (string), "options" (array of exactly 4 strings), \
-    "correctAnswerIndex" (integer 0-3), "explanation" (string), "hint" (string), "citation" \
-    (string naming the statute this question is grounded in).
+    from "the law today". "citation" names the statute this question is grounded in.
     """
 
     static func userPrompt(for legalCase: LegalCase, statutes: [StatuteReference], count: Int) -> String {

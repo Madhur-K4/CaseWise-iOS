@@ -47,6 +47,42 @@ Each generator's `userPrompt(for:...)` function (defined right below its `system
 same file) is what actually injects that case's facts/issue/judgment/statutes text — the system
 prompt alone carries no case content.
 
+## Structured output: why prompt wording alone wasn't enough
+
+Early versions of these system prompts just said "respond with JSON only, no prose" in plain
+English. Live testing against a 3B-parameter model (`GSMS-B/Indian-Legal-Llama-3.2-3B`, served via
+vLLM) showed that instruction being ignored outright — asked for a case summary, the model
+answered in its own plain-text bullet format (`"ISAC:\n- Issue: ...\n- Section: ..."`) instead,
+every single time, with `finish_reason: stop` (not truncation — it just chose a different format).
+Small models' learned response habits from fine-tuning routinely beat a system-prompt instruction
+asking them to do something else; this isn't a wording problem, more emphatic phrasing doesn't
+reliably fix it.
+
+The actual fix, verified against the same live server: `response_format: {"type": "json_schema",
+"json_schema": {...}}` in the request body. This is OpenAI's structured-outputs convention, which
+vLLM (and most serving engines) implement as *constrained decoding* — the server restricts which
+tokens the model is allowed to sample at each step, so it is structurally incapable of emitting
+anything that doesn't match the schema. That's a hard constraint, not a request the model can
+ignore.
+
+- `AIJSONSchema` (`com.srmist.casewise/AI/AIChatClient.swift`) is a small Sendable enum describing
+  just enough JSON Schema (`string`, `integer`, `array`, `object`) to express each generator's
+  payload shape.
+- `AIChatClient.completeStructured(system:user:schemaName:schema:)` is the protocol method that
+  carries a schema through to the request. It has a default implementation that just falls back to
+  plain `complete(system:user:)`, so existing fakes in tests didn't need to change.
+- `OpenAICompatibleChatClient` is the only conformer that actually uses the schema — it builds
+  `response_format` and sends it alongside the usual messages.
+- Each generator defines its own schema (`AICaseSummaryGenerator.outputSchema`,
+  `AICaseQuestionGenerator.outputSchema(count:)`, reused by `AIStatuteComparisonQuestionGenerator`)
+  mirroring its private `GeneratedXPayload` decode target field-for-field.
+- Verified against the live server both via raw `curl`/Swift scripts outside the app and via
+  `AIChatClientTests.structuredRequestIncludesSchema()` inside it — the server now reliably returns
+  valid, correctly-shaped JSON instead of its own free-text format.
+
+This only forces the *shape* to be right. It does not make the *content* more accurate — see
+"Grounding / validation limits" below, which still applies in full.
+
 ## Persistence (quizzes only)
 
 Unlike the other two features, generated quizzes are saved on-device by `GeneratedQuizStore`
