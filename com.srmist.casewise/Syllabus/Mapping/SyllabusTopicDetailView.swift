@@ -4,14 +4,14 @@ import SwiftUI
 struct SyllabusTopicDetailView: View {
     @EnvironmentObject private var progress: ProgressStore
     @Environment(SyllabusStore.self) private var store
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @State private var cases: [LegalCase] = []
-    @State private var questions: [QuizQuestion] = []
     @State private var errorMessage: String?
     let location: SyllabusTopicLocation
 
     private var mappedCaseIDs: Set<String> { store.caseIDs(inTopic: location.topic.id) }
     private var mappedCases: [LegalCase] { cases.filter { mappedCaseIDs.contains($0.id) } }
-    private var questionIDs: [String] { questions.filter { mappedCaseIDs.contains($0.caseID) }.map(\.id) }
+    private var questionIDs: [String] { quizStore.allQuestions.filter { mappedCaseIDs.contains($0.caseID) }.map(\.id) }
 
     var body: some View {
         ZStack {
@@ -61,7 +61,6 @@ struct SyllabusTopicDetailView: View {
         .task {
             do {
                 cases = try CaseRepository.loadCases()
-                questions = try CaseRepository.loadQuizQuestions()
             } catch {
                 errorMessage = error.localizedDescription
             }

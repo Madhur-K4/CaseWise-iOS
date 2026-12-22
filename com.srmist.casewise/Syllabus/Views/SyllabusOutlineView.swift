@@ -2,10 +2,10 @@ import SwiftUI
 
 /// Read-only display of a syllabus hierarchy, shared by review and settings.
 struct SyllabusOutlineView: View {
+    @Environment(GeneratedQuizStore.self) private var quizStore
     let syllabus: Syllabus
     /// When true (saved syllabus), topics link to mapped case studies and units to practice.
     var isInteractive = false
-    @State private var questions: [QuizQuestion] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -17,14 +17,10 @@ struct SyllabusOutlineView: View {
                         .accessibilityAddTraits(.isHeader)
 
                     ForEach(semester.subjects) { subject in
-                        SubjectCard(subject: subject, isInteractive: isInteractive, questions: questions)
+                        SubjectCard(subject: subject, isInteractive: isInteractive, questions: quizStore.allQuestions)
                     }
                 }
             }
-        }
-        .task {
-            guard isInteractive else { return }
-            questions = (try? CaseRepository.loadQuizQuestions()) ?? []
         }
     }
 }

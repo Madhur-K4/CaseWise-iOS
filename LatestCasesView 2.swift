@@ -9,8 +9,8 @@ struct LatestCasesView: View {
     @Environment(SyllabusStore.self) private var syllabusStore
     @Environment(VaultStore.self) private var vault
     @Environment(DailyCaseController.self) private var dailyCase
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @State private var cases: [LegalCase] = []
-    @State private var questionCounts: [String: Int] = [:]
     @State private var searchText = ""
     @State private var selectedFilter: LatestCasesFilter = .all
     @State private var sortNewestFirst = true
@@ -372,10 +372,13 @@ struct LatestCasesView: View {
         return "No bundled cases match this filter or search. Try another selection."
     }
 
+    private var questionCounts: [String: Int] {
+        Dictionary(grouping: quizStore.allQuestions, by: \.caseID).mapValues(\.count)
+    }
+
     private func loadCases() {
         do {
             cases = try CaseRepository.loadCases()
-            questionCounts = Dictionary(grouping: (try? CaseRepository.loadQuizQuestions()) ?? [], by: \.caseID).mapValues(\.count)
             errorMessage = nil
         }
         catch { errorMessage = error.localizedDescription }
