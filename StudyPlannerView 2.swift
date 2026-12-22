@@ -2,13 +2,14 @@ import SwiftUI
 
 struct StudyPlannerView: View {
     @EnvironmentObject private var progress: ProgressStore
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @Environment(\.dismiss) private var dismiss
     @AppStorage("casewise.plan.weeklyGoalDays") private var weeklyGoal = 5
     @AppStorage("casewise.plan.day") private var planDay = ""
     @AppStorage("casewise.plan.caseID") private var planCaseID = ""
     @State private var cases: [LegalCase] = []
-    @State private var questions: [QuizQuestion] = []
     @State private var errorMessage: String?
+    @State private var planQuestionsError: String?
     @State private var openPlanCase = false
     @State private var quizSession: QuizSessionConfig?
     @State private var showCriticalQuiz = false
@@ -22,16 +23,20 @@ struct StudyPlannerView: View {
 
     /// Today's case: chosen once per day so the plan doesn't change after you finish it.
     private var planCase: LegalCase? { cases.first { $0.id == planCaseID } }
-    private var planQuestions: [QuizQuestion] { questions.filter { $0.caseID == planCaseID } }
+    private var planQuestions: [QuizQuestion] { quizStore.questions(for: planCaseID) }
+    private var isGeneratingPlanQuiz: Bool { quizStore.isGenerating(planCaseID) }
     private var caseStepDone: Bool { planCase.map { progress.isCompleted($0.id) } ?? false }
     private var quizStepDone: Bool { progress.completedQuizToday("case-\(planCaseID)") }
-    private var planComplete: Bool { caseStepDone && (planQuestions.isEmpty || quizStepDone) }
+    /// Complete once the quiz is done, or — if generating one for this case failed outright —
+    /// once the case itself is read, the same way a case with no bundled quiz used to close out.
+    private var planComplete: Bool {
+        caseStepDone && (quizStepDone || (planQuestions.isEmpty && planQuestionsError != nil))
+    }
 
     /// The weak-subject-revision and critical-thinking steps of the AI-powered daily plan.
     /// The case + quiz steps above stay on their own tracked flow; these two are additive.
     private var extraPlanTasks: [StudyTask] {
-        DailyStudyPlanGenerator.plan(cases: cases, questions: questions,
-                                      completedCaseIDs: progress.completedCaseIDs, quizAttempts: progress.quizAttempts)
+        DailyStudyPlanGenerator.plan(cases: cases, completedCaseIDs: progress.completedCaseIDs, quizAttempts: progress.quizAttempts)
             .tasks
             .filter {
                 switch $0.kind {
@@ -109,6 +114,7 @@ struct StudyPlannerView: View {
         .navigationTitle("Study Plan")
         .navigationBarTitleDisplayMode(.inline)
         .task { load() }
+        .task(id: planCaseID) { await loadPlanQuestions() }
         .navigationDestination(isPresented: $openPlanCase) {
             if let planCase { CaseStudyView(legalCase: planCase, guidedPlan: true) }
         }
@@ -221,12 +227,15 @@ struct StudyPlannerView: View {
                 }.buttonStyle(.plain)
                 Button { startPlanQuiz() } label: {
                     planRow(step: 2, icon: "questionmark", title: "Take the case quiz",
-                            subtitle: planQuestions.isEmpty ? "No questions for this case yet"
+                            subtitle: planQuestions.isEmpty
+                                ? (isGeneratingPlanQuiz ? "Preparing questions…"
+                                   : (planQuestionsError != nil ? "No quiz could be generated for this case"
+                                      : "Tap to generate questions with AI"))
                                 : "\(planQuestions.count) questions · answers at the end",
                             done: quizStepDone)
                 }
                 .buttonStyle(.plain)
-                .disabled(planQuestions.isEmpty)
+                .disabled(planQuestions.isEmpty && planQuestionsError != nil)
                 if planComplete {
                     Label("Today's plan is complete. Come back tomorrow for the next case.", systemImage: "checkmark.seal.fill")
                         .font(.caption.weight(.medium))
@@ -303,27 +312,41 @@ struct StudyPlannerView: View {
     }
 
     private func startPlanQuiz() {
-        guard let planCase, !planQuestions.isEmpty else { return }
+        guard let planCase else { return }
         progress.markCaseCompleted(planCase.id)
-        quizSession = QuizSessionConfig(title: planCase.title, questions: planQuestions, quizID: "case-\(planCase.id)")
+        Task {
+            do {
+                let generated = try await quizStore.ensureQuestions(for: planCase)
+                guard !generated.isEmpty else { return }
+                quizSession = QuizSessionConfig(title: planCase.title, questions: generated, quizID: "case-\(planCase.id)")
+            } catch {
+                planQuestionsError = error.localizedDescription
+            }
+        }
+    }
+
+    private func loadPlanQuestions() async {
+        guard let planCase else { return }
+        planQuestionsError = nil
+        do {
+            try await quizStore.ensureQuestions(for: planCase)
+        } catch {
+            planQuestionsError = error.localizedDescription
+        }
     }
 
     private func load() {
         do {
             cases = try CaseRepository.loadCases()
-            questions = try CaseRepository.loadQuizQuestions()
             choosePlanCase()
         } catch { errorMessage = error.localizedDescription }
     }
 
-    /// Picks today's case once per day: the first unread case that has questions, else any unread case.
+    /// Picks today's case once per day: the first unread case, else any unread case.
     private func choosePlanCase() {
         let today = Date.now.formatted(.iso8601.year().month().day())
         if planDay == today, cases.contains(where: { $0.id == planCaseID }) { return }
-        let withQuestions = Set(questions.map(\.caseID))
-        let pick = unreadCases.first { withQuestions.contains($0.id) } ?? unreadCases.first
-            ?? cases.filter { withQuestions.contains($0.id) }.randomElement() ?? cases.first
-        planCaseID = pick?.id ?? ""
+        planCaseID = unreadCases.first?.id ?? cases.first?.id ?? ""
         planDay = today
     }
 }
@@ -341,5 +364,9 @@ struct MetricCard: View {
 }
 
 #Preview {
-    NavigationStack { StudyPlannerView().environmentObject(ProgressStore()) }
+    NavigationStack {
+        StudyPlannerView()
+            .environmentObject(ProgressStore())
+            .environment(GeneratedQuizStore())
+    }
 }

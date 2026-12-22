@@ -32,21 +32,21 @@ nonisolated struct DailyStudyPlan: Equatable, Sendable {
 /// left off, surface the weakest subject from their own quiz history, and close with a
 /// Critical Thinking assessment — all derived from syllabus progress and performance, pure
 /// and synchronous so it needs no AI endpoint and is trivially testable.
+///
+/// A case's MCQs are generated on demand by `GeneratedQuizStore`, not known ahead of time, so
+/// this generator doesn't take a question list — the case-practice task is always offered
+/// alongside its case, not gated on a pre-existing question count.
 nonisolated enum DailyStudyPlanGenerator {
-    static func plan(cases: [LegalCase], questions: [QuizQuestion],
-                     completedCaseIDs: Set<String>, quizAttempts: [QuizAttempt]) -> DailyStudyPlan {
+    static func plan(cases: [LegalCase], completedCaseIDs: Set<String>, quizAttempts: [QuizAttempt]) -> DailyStudyPlan {
         var tasks: [StudyTask] = []
-        let questionsByCaseID = Dictionary(grouping: questions, by: \.caseID)
 
-        if let nextCase = nextCase(cases, questionsByCaseID: questionsByCaseID, completedCaseIDs: completedCaseIDs) {
+        if let nextCase = cases.first(where: { !completedCaseIDs.contains($0.id) }) {
             tasks.append(StudyTask(kind: .readCase(caseID: nextCase.id),
                                     title: "Study a case on \(nextCase.displayCategory)", detail: nextCase.title))
             tasks.append(StudyTask(kind: .readSummaries(caseID: nextCase.id),
                                     title: "Read its IRAC and ISAC summaries", detail: nextCase.title))
-            if let count = questionsByCaseID[nextCase.id]?.count, count > 0 {
-                tasks.append(StudyTask(kind: .casePractice(caseID: nextCase.id),
-                                        title: "Attempt \(count) case-based MCQ\(count == 1 ? "" : "s")", detail: nextCase.title))
-            }
+            tasks.append(StudyTask(kind: .casePractice(caseID: nextCase.id),
+                                    title: "Attempt case-based MCQs", detail: nextCase.title))
         }
 
         if let weak = weakestSubject(cases: cases, completedCaseIDs: completedCaseIDs, quizAttempts: quizAttempts) {
@@ -59,13 +59,6 @@ nonisolated enum DailyStudyPlanGenerator {
                                     detail: "Drawing on everything you've studied so far"))
         }
         return DailyStudyPlan(tasks: tasks)
-    }
-
-    /// The first unread case with practice questions, else any unread case.
-    private static func nextCase(_ cases: [LegalCase], questionsByCaseID: [String: [QuizQuestion]],
-                                  completedCaseIDs: Set<String>) -> LegalCase? {
-        let unread = cases.filter { !completedCaseIDs.contains($0.id) }
-        return unread.first { !(questionsByCaseID[$0.id]?.isEmpty ?? true) } ?? unread.first
     }
 
     /// The subject with the lowest average score across completed cases' quiz attempts.
