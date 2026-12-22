@@ -49,5 +49,9 @@ Syllabus subjects, units, topics and mappings are per student. They are saved on
 `CaseRepository.loadCases()` rejects the whole catalogue if any record has an empty or
 duplicate ID, a missing required field, a non-https source URL, a malformed judgment date,
 a `courtType` that contradicts `court`, an unknown `caseStatus`, or an empty citation.
-`loadQuizQuestions()` additionally rejects quizzes that refer to a missing case.
 The unit tests (`CaseLibraryTests`) run this validation on the bundled file.
+
+Quizzes are no longer bundled: each case's practice questions are generated on demand by
+`AICaseQuestionGenerator` and persisted on-device by `GeneratedQuizStore`, not stored in this
+repository. `CaseRepository.validate(_:caseIDs:)` still rejects a generated question that
+refers to a missing case, has an invalid answer index, or has blank hint/citation text.
