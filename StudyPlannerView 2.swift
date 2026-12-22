@@ -12,6 +12,7 @@ struct StudyPlannerView: View {
     @State private var openPlanCase = false
     @State private var quizSession: QuizSessionConfig?
     @State private var showCriticalQuiz = false
+    @State private var reviseSubject: LegalSubject?
 
     private var completedCount: Int { cases.filter { progress.isCompleted($0.id) }.count }
     private var unreadCases: [LegalCase] { cases.filter { !progress.isCompleted($0.id) } }
@@ -25,6 +26,20 @@ struct StudyPlannerView: View {
     private var caseStepDone: Bool { planCase.map { progress.isCompleted($0.id) } ?? false }
     private var quizStepDone: Bool { progress.completedQuizToday("case-\(planCaseID)") }
     private var planComplete: Bool { caseStepDone && (planQuestions.isEmpty || quizStepDone) }
+
+    /// The weak-subject-revision and critical-thinking steps of the AI-powered daily plan.
+    /// The case + quiz steps above stay on their own tracked flow; these two are additive.
+    private var extraPlanTasks: [StudyTask] {
+        DailyStudyPlanGenerator.plan(cases: cases, questions: questions,
+                                      completedCaseIDs: progress.completedCaseIDs, quizAttempts: progress.quizAttempts)
+            .tasks
+            .filter {
+                switch $0.kind {
+                case .reviseWeakSubject, .criticalThinkingAssessment: true
+                case .readCase, .readSummaries, .casePractice: false
+                }
+            }
+    }
 
     var body: some View {
         ZStack {
@@ -98,6 +113,9 @@ struct StudyPlannerView: View {
             if let planCase { CaseStudyView(legalCase: planCase, guidedPlan: true) }
         }
         .navigationDestination(isPresented: $showCriticalQuiz) { CriticalThinkingQuizView() }
+        .navigationDestination(item: $reviseSubject) { subject in
+            SubjectWiseQuizSelectionView(initialTopic: subject.rawValue)
+        }
         .fullScreenCover(item: $quizSession) { config in
             QuizSessionView(title: config.title, questions: config.questions, quizID: config.quizID,
                             casesByID: planCase.map { [$0.id: $0] } ?? [:], doneTitle: "Finish Plan")
@@ -218,6 +236,29 @@ struct StudyPlannerView: View {
             } else if errorMessage == nil {
                 Text("No case studies are available yet.").font(.footnote).foregroundStyle(.secondary)
             }
+
+            ForEach(Array(extraPlanTasks.enumerated()), id: \.element.id) { offset, task in
+                let step = (planCase == nil ? 0 : 2) + offset + 1
+                Button { start(task) } label: {
+                    planRow(step: step, icon: icon(for: task), title: task.title, subtitle: task.detail, done: false)
+                }.buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func icon(for task: StudyTask) -> String {
+        switch task.kind {
+        case .reviseWeakSubject(let subject): subject.symbol
+        case .criticalThinkingAssessment: "lightbulb.max.fill"
+        case .readCase, .readSummaries, .casePractice: "book"
+        }
+    }
+
+    private func start(_ task: StudyTask) {
+        switch task.kind {
+        case .reviseWeakSubject(let subject): reviseSubject = subject
+        case .criticalThinkingAssessment: showCriticalQuiz = true
+        case .readCase, .readSummaries, .casePractice: break
         }
     }
 
