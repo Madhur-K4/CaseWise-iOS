@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CaseDetailView: View {
     @EnvironmentObject private var progress: ProgressStore
+    @Environment(GeneratedQuizStore.self) private var quizStore
     @State private var questionIDs: [String] = []
     @State private var showFullSummary = false
     let legalCase: LegalCase
@@ -46,7 +47,7 @@ struct CaseDetailView: View {
         .navigationTitle("Case Study")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            questionIDs = (try? CaseRepository.loadQuizQuestions().filter { $0.caseID == legalCase.id }.map(\.id)) ?? []
+            questionIDs = ((try? await quizStore.ensureQuestions(for: legalCase)) ?? []).map(\.id)
         }
         .onAppear { progress.beginStudySession(category: "Case Analysis & Summaries") }
         .onDisappear { progress.endStudySession() }
