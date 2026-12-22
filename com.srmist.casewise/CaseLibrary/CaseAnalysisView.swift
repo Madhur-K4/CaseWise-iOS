@@ -28,22 +28,27 @@ struct CaseAnalysisStep: Identifiable {
     let body: Body
     var id: String { letter + title }
 
-    static func steps(for legalCase: LegalCase, framework: CaseAnalysisFramework) -> [CaseAnalysisStep] {
-        let issue: Body = legalCase.issues.map { .points($0) } ?? .prose(legalCase.legalIssue)
-        let application: Body = legalCase.application.map { .prose($0) } ?? .unavailable
+    /// `aiDraft`, when present, supplies every field instead of the statically-authored ones —
+    /// the AI summary is generated from the same case text, so both frameworks still stay
+    /// consistent with each other. Structured statute references still come from the case's own
+    /// `relevantStatutes`, never from the AI's text, so citations stay tied to verified data.
+    static func steps(for legalCase: LegalCase, framework: CaseAnalysisFramework,
+                       aiDraft: GeneratedCaseSummary? = nil) -> [CaseAnalysisStep] {
+        let issue: Body = aiDraft.map { .points($0.issues) } ?? legalCase.issues.map { .points($0) } ?? .prose(legalCase.legalIssue)
+        let application: Body = (aiDraft?.application ?? legalCase.application).map { .prose($0) } ?? .unavailable
         let issueStep = CaseAnalysisStep(letter: "I", title: "Issue", subtitle: "Question of law", symbol: "questionmark.bubble", body: issue)
         let applicationStep = CaseAnalysisStep(letter: "A", title: "Application", subtitle: "Facts applied", symbol: "arrow.triangle.branch", body: application)
         let conclusionStep = CaseAnalysisStep(letter: "C", title: "Conclusion", subtitle: "Outcome", symbol: "checkmark.seal",
-                                              body: .prose(legalCase.conclusion ?? legalCase.judgment))
+                                              body: .prose(aiDraft?.conclusion ?? legalCase.conclusion ?? legalCase.judgment))
         switch framework {
         case .irac:
             let rule = CaseAnalysisStep(letter: "R", title: "Rule", subtitle: "Legal test", symbol: "scalemass",
-                                        body: .prose(legalCase.rule ?? legalCase.legalPrinciple))
+                                        body: .prose(aiDraft?.rule ?? legalCase.rule ?? legalCase.legalPrinciple))
             return [issueStep, rule, applicationStep, conclusionStep]
         case .isac:
             let references = legalCase.statuteReferences
-            let statuteBody: Body = (legalCase.statute == nil && references.isEmpty)
-                ? .unavailable : .statutes(note: legalCase.statute, references)
+            let note = aiDraft?.statute ?? legalCase.statute
+            let statuteBody: Body = (note == nil && references.isEmpty) ? .unavailable : .statutes(note: note, references)
             let statute = CaseAnalysisStep(letter: "S", title: "Statute", subtitle: "Applicable provisions", symbol: "text.book.closed", body: statuteBody)
             return [issueStep, statute, applicationStep, conclusionStep]
         }
@@ -93,12 +98,16 @@ enum SentenceSplitter {
 /// Each step leads with its key sentence; the rest is a short bullet list behind "Show more".
 struct CaseAnalysisView: View {
     let legalCase: LegalCase
+    var summaryGenerator: any CaseSummaryGenerating = AICaseSummaryGenerator()
     @State private var framework: CaseAnalysisFramework = .irac
     @State private var selectedIndex = 0
     @State private var isExpanded = false
+    @State private var aiDraft: GeneratedCaseSummary?
+    @State private var isGenerating = false
+    @State private var generationError: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var steps: [CaseAnalysisStep] { CaseAnalysisStep.steps(for: legalCase, framework: framework) }
+    private var steps: [CaseAnalysisStep] { CaseAnalysisStep.steps(for: legalCase, framework: framework, aiDraft: aiDraft) }
     private var step: CaseAnalysisStep { steps[min(selectedIndex, steps.count - 1)] }
 
     var body: some View {
@@ -113,6 +122,8 @@ struct CaseAnalysisView: View {
                 .pickerStyle(.segmented)
                 .fixedSize()
             }
+
+            aiDraftControls
 
             stepRail
             stepCard
@@ -315,6 +326,49 @@ struct CaseAnalysisView: View {
         withAnimation(reduceMotion ? nil : .snappy(duration: 0.28)) {
             selectedIndex = index
             isExpanded = false
+        }
+    }
+
+    // MARK: AI draft
+
+    private var aiDraftControls: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 10) {
+                Button { Task { await generateDraft() } } label: {
+                    if isGenerating {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Label(aiDraft == nil ? "Generate with AI" : "Regenerate with AI", systemImage: "sparkles")
+                    }
+                }
+                .font(.caption.weight(.semibold))
+                .buttonStyle(.bordered)
+                .disabled(isGenerating)
+
+                if aiDraft != nil {
+                    Text("AI DRAFT")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(CaseWisePalette.accent, in: .capsule)
+                    Button("Use verified summary") { aiDraft = nil }
+                        .font(.caption)
+                }
+            }
+            if let generationError {
+                Text(generationError).font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func generateDraft() async {
+        isGenerating = true
+        generationError = nil
+        defer { isGenerating = false }
+        do {
+            aiDraft = try await summaryGenerator.generateSummary(for: legalCase)
+        } catch {
+            generationError = error.localizedDescription
         }
     }
 }
